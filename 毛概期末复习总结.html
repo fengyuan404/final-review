@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>毛泽东思想和中国特殊社会主义理论体现概论核心背诵知识点总结</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+
+    :root {
+      --bg: #faf8f5;
+      --bg-warm: #f5f0ea;
+      --bg-card: #ffffff;
+      --ink: #2c2825;
+      --ink-secondary: #5a534c;
+      --muted: #9a928a;
+      --rule: #e8e2da;
+      --rule-strong: #d4cdc4;
+      --accent: #c2553a;
+      --accent-soft: #e8d4cf;
+      --accent-deep: #a0422e;
+      --teal: #3a8c7c;
+      --teal-soft: #d4eae5;
+      --slate: #4a6670;
+      --slate-soft: #dde8ec;
+      --gold: #b8860b;
+      --gold-soft: #f0e6cc;
+      --code-bg: #2c2825;
+      --code-ink: #e0dbd5;
+      --code-muted: #7a746c;
+      --code-keyword: #c2553a;
+      --code-string: #3a8c7c;
+      --code-comment: #7a746c;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(44,40,37,0.06);
+      --shadow-md: 0 4px 16px rgba(44,40,37,0.08);
+      --shadow-lg: 0 8px 32px rgba(44,40,37,0.1);
+      --shadow-card: 0 1px 0 var(--rule), var(--shadow-md);
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Noto Sans SC', 'PingFang SC', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection { background: var(--accent-soft); color: var(--accent-deep); }
+
+    /* ═══════════════════════════ NAVBAR ═══════════════════════════ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(250,248,245,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--rule);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(0);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease;
+    }
+    .navbar.hidden {
+      transform: translateY(-100%);
+      box-shadow: none;
+    }
+    .navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.6rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+    }
+    .navbar-nav {
+      display: flex;
+      gap: 0.25rem;
+    }
+    .navbar-link {
+      padding: 0.5rem 1.25rem;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: all var(--transition);
+      white-space: nowrap;
+      position: relative;
+    }
+    .navbar-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: var(--accent-soft);
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: -1;
+    }
+    .navbar-link:hover {
+      color: var(--accent);
+    }
+    .navbar-link:hover::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .navbar-link.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .navbar-link.active::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ═══════════════════════════ HERO ═══════════════════════════ */
+    .hero {
+      position: relative;
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(194,85,58,0.05) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 20% 80%, rgba(58,140,124,0.04) 0%, transparent 50%),
+        var(--bg);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c2553a' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.4;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif SC', 'STSong', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-bottom: 1rem;
+      position: relative;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 300;
+      position: relative;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      position: relative;
+    }
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .hero-meta-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .hero-meta-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ═══════════════════════════ TOC SIDEBAR ═══════════════════════════ */
+    .page-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 4.5rem;
+    }
+    .sidebar-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 400;
+      transition: all var(--transition);
+      border-left: 2px solid transparent;
+    }
+    .sidebar-link:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+    }
+    .sidebar-link .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 1.6rem;
+    }
+
+    /* ═══════════════════════════ SECTIONS ═══════════════════════════ */
+    .content { min-width: 0; }
+
+    .section {
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 4.5rem;
+      transition: box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--teal), var(--gold));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .section:hover::before { opacity: 1; }
+    .section:hover { box-shadow: 0 1px 0 var(--rule-strong), var(--shadow-lg); }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--bg);
+      background: var(--accent);
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+    .section h2 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* ═══════════════════════════ TYPOGRAPHY ═══════════════════════════ */
+    h3 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 1.8rem 0 0.6rem;
+      padding-left: 0.9rem;
+      border-left: 3px solid var(--accent);
+      line-height: 1.5;
+    }
+    h4 {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--slate);
+      margin: 1.2rem 0 0.5rem;
+    }
+    p { margin-bottom: 0.8rem; color: var(--ink-secondary); }
+    strong { color: var(--accent-deep); font-weight: 600; }
+    mark.key {
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 1rem 1.5rem;
+      color: var(--ink-secondary);
+    }
+    li { margin-bottom: 0.35rem; }
+
+    /* ═══════════════════════════ CALLOUT ═══════════════════════════ */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .callout-default {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+    }
+    .callout-warning {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+    }
+    .callout-success {
+      background: var(--teal-soft);
+      border-left: 4px solid var(--teal);
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+    }
+    .callout-default .callout-title { color: var(--accent-deep); }
+    .callout-warning .callout-title { color: var(--gold); }
+    .callout-success .callout-title { color: var(--teal); }
+    .callout ul { margin-bottom: 0; }
+
+    /* ═══════════════════════════ STEPS ═══════════════════════════ */
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      margin-left: 0;
+      padding-left: 0;
+    }
+    .steps > li {
+      position: relative;
+      padding-left: 2.8rem;
+      margin-bottom: 1rem;
+      color: var(--ink-secondary);
+    }
+    .steps > li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0.15rem;
+      width: 1.6rem;
+      height: 1.6rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(194,85,58,0.25);
+    }
+    .steps > li::after {
+      content: '';
+      position: absolute;
+      left: 0.78rem;
+      top: 2rem;
+      bottom: -0.8rem;
+      width: 1.5px;
+      background: var(--rule);
+    }
+    .steps > li:last-child::after { display: none; }
+
+    /* ═══════════════════════════ TAGS ═══════════════════════════ */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      background: var(--bg-warm);
+      color: var(--slate);
+      border: 1px solid var(--rule);
+      transition: all var(--transition);
+    }
+    .tag:hover {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    /* ═══════════════════════════ FOOTER ═══════════════════════════ */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--rule);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    footer span { color: var(--accent); }
+
+    /* ═══════════════════════════ ANIMATIONS ═══════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .section {
+      animation: fadeUp 0.5s ease both;
+    }
+    .section:nth-child(1)  { animation-delay: 0.05s; }
+    .section:nth-child(2)  { animation-delay: 0.10s; }
+    .section:nth-child(3)  { animation-delay: 0.15s; }
+    .section:nth-child(4)  { animation-delay: 0.20s; }
+    .section:nth-child(5)  { animation-delay: 0.25s; }
+    .section:nth-child(6)  { animation-delay: 0.30s; }
+    .section:nth-child(7)  { animation-delay: 0.35s; }
+    .section:nth-child(8)  { animation-delay: 0.40s; }
+    .section:nth-child(9)  { animation-delay: 0.45s; }
+    .section:nth-child(10) { animation-delay: 0.50s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .section { animation: none; }
+    }
+
+    /* ═══════════════════════════ RESPONSIVE ═══════════════════════════ */
+    @media (max-width: 900px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 0 1rem 3rem;
+      }
+      .sidebar {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 0.3rem;
+      }
+      .sidebar-link { border-left: none; border-bottom: 1px solid transparent; }
+      .sidebar-link:hover { border-left: none; border-bottom-color: var(--accent); }
+      .section { padding: 1.5rem; }
+      .hero { padding: 3rem 1.5rem 2.5rem; }
+      .navbar-inner { padding: 0.5rem 1rem; }
+      .navbar-link { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-meta { gap: 1rem; }
+      .hero h1 { font-size: 1.6rem; }
+      .section { padding: 1.25rem; }
+      body { font-size: 15px; }
+    }
+
+    @media print {
+      .navbar { display: none; }
+      .hero { padding: 2rem 1rem; }
+      .sidebar { display: none; }
+      .page-layout { padding: 0 1rem 2rem; }
+      .section { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+      .section::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="JavaWeb期末复习总结.html" class="navbar-link">JavaWeb</a>
+      <a href="数据库期末复习总结.html" class="navbar-link">数据库</a>
+      <a href="毛概期末复习总结.html" class="navbar-link active">毛概</a>
+      <a href="网络241_网络242_考试安排.html" class="navbar-link">考试安排</a>
+      <a href="关于本站.html" class="navbar-link">关于本站</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════ HERO ═══════════════════════ -->
+  <header class="hero">
+    <div class="hero-eyebrow">期末速查手册</div>
+    <h1>毛概核心知识点总结</h1>
+    <p class="hero-subtitle">论述题 &middot; 简答题 &middot; 材料分析 &middot; 核心背诵</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-num">8</span>
+        <span class="hero-meta-label">核心考点</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-num">3</span>
+        <span class="hero-meta-label">题型分类</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-num">1</span>
+        <span class="hero-meta-label">完整背诵</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════ MAIN LAYOUT ═══════════════════════ -->
+  <div class="page-layout">
+
+    <!-- Sidebar TOC -->
+    <aside class="sidebar">
+      <div class="sidebar-title">目录导航</div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link" href="#q1"><span class="num">01</span>过渡时期总路线</a>
+        <a class="sidebar-link" href="#q2"><span class="num">02</span>保护民族工商业</a>
+        <a class="sidebar-link" href="#q3"><span class="num">03</span>理论体系国际背景</a>
+        <a class="sidebar-link" href="#q4"><span class="num">04</span>时代主题判断</a>
+        <a class="sidebar-link" href="#q5"><span class="num">05</span>转变经济发展方式</a>
+        <a class="sidebar-link" href="#q6"><span class="num">06</span>一国两制内涵</a>
+        <a class="sidebar-link" href="#q7"><span class="num">07</span>祖国统一必要性</a>
+        <a class="sidebar-link" href="#q8"><span class="num">08</span>三个代表贡献</a>
+      </nav>
+    </aside>
+
+    <!-- Content -->
+    <main class="content">
+
+      <!-- Q1 -->
+      <section class="section" id="q1">
+        <div class="section-head">
+          <span class="section-num">论述2</span>
+          <h2>结合1952年经济恢复后的形势，论述党提出过渡时期总路线的历史必然性</h2>
+        </div>
+
+        <div class="callout callout-default">
+          <div class="callout-title">关键词速记</div>
+          <ul>
+            <li>① 1952 经济恢复 + 新矛盾→必须过渡</li>
+            <li>② 农村：小农分散、缺粮、两极分化</li>
+            <li>③ 城市：劳资斗争、私企自由 vs 国家计划</li>
+            <li>④ 根本：富强、农业转工业、工业化必走社会主义</li>
+          </ul>
+        </div>
+
+        <h3>二、精简背诵</h3>
+        <ol class="steps">
+          <li>1952 年国民经济恢复、民主革命遗留任务完成，但社会积累大量新矛盾，向社会主义过渡刻不容缓。</li>
+          <li>土改后个体小农经济分散落后，无法供应工业化所需农产品；农村贫富分化加剧，小农模式走不通。</li>
+          <li>工人与资产阶级限制、反限制斗争突出；私人资本主义自由扩张，和国家计划经济建设产生尖锐矛盾。</li>
+          <li>改变落后面貌、强国富民，必须完成国家工业化；唯有走社会主义过渡道路，才能实现独立富强。</li>
+        </ol>
+
+        <h3>三、标准简答</h3>
+        <ol>
+          <li>1952 年国民经济全面恢复，民主革命遗留任务基本完成，但社会内部涌现诸多新矛盾，单纯新民主主义体制无法解决问题，向社会主义过渡成为客观要求。</li>
+          <li>农村领域，土地改革后个体小农生产规模小、技术落后，难以持续为城市工业提供充足粮食、原料；同时农村自发出现贫富差距、两极分化，个体农业模式制约发展。</li>
+          <li>城市领域，国营经济与私人资本主义矛盾凸显，限制与反限制斗争持续；私营资本追求无约束的自由生产流通，与国家即将开展的有计划经济建设形成根本冲突。</li>
+          <li>近代中国积贫积弱，要实现民族富强、人民富裕，核心任务是完成国家工业化，把落后农业国改造为先进工业国；只有通过社会主义改造、走过渡时期总路线，才能集中力量推进工业化，实现民族自立。</li>
+        </ol>
+        <p>综上，国内外经济社会现实矛盾与国家长远发展需求，共同决定了过渡时期总路线提出具有历史必然性。</p>
+      </section>
+
+      <!-- Q2 -->
+      <section class="section" id="q2">
+        <div class="section-head">
+          <span class="section-num">简答1</span>
+          <h2>新民主主义经济纲领之"保护民族工商业"的原因</h2>
+        </div>
+
+        <div class="callout callout-default">
+          <div class="callout-title">关键词速记</div>
+          <ul>
+            <li>① 根源：生产力落后、新民主主义革命性质决定</li>
+            <li>② 对象：反帝反封反官僚资本，不消灭民族资本</li>
+            <li>③ 作用：代表先进生产力，推动现代技术、经济发展</li>
+          </ul>
+        </div>
+
+        <h3>二、背诵短句</h3>
+        <ol class="steps">
+          <li>客观国情层面：近代中国生产力落后，加之新民主主义革命自身性质，决定必须保护民族工商业、允许资本主义适度发展。</li>
+          <li>革命任务层面：新民主主义革命打击对象是帝国主义、封建主义、官僚资本主义，并非全部资本主义；民族资产阶级能够参与反帝反封建斗争，不予消灭。</li>
+          <li>经济发展层面：民族资本主义依托近代先进生产力，有利于引进现代技术、提升整体社会生产力，具备积极进步作用。</li>
+        </ol>
+
+        <h3>三、标准简答</h3>
+        <p>保护民族工商业是新民主主义经济纲领重要内容，原因有三：</p>
+        <ol>
+          <li>由近代中国落后的生产力水平和新民主主义革命的性质共同决定。我国经济基础薄弱，不具备立刻消灭资本主义的条件，革命阶段允许民族资本主义存在发展。</li>
+          <li>新民主主义革命的斗争对象是帝国主义、封建主义和官僚资本主义，并非所有资本主义。民族资产阶级能够参与反帝反封建革命，不属于革命打倒对象。</li>
+          <li>民族资本主义代表近代先进生产方式，关联新式生产力，能够推动近代工业、现代技术发展，对恢复和发展社会生产力有显著积极意义。</li>
+        </ol>
+      </section>
+
+      <!-- Q3 -->
+      <section class="section" id="q3">
+        <div class="section-head">
+          <span class="section-num">简答5</span>
+          <h2>中国特色社会主义理论体系形成发展的国际背景</h2>
+        </div>
+
+        <div class="callout callout-default">
+          <div class="callout-title">关键词速记</div>
+          <ul>
+            <li>① 70 年代：和平发展时代主题，多极化、全球化、综合国力竞争</li>
+            <li>② 80 末 90 初：国际共产主义运动严重曲折</li>
+            <li>③ 21 世纪：世界大发展大变革大调整，多极化不可逆、全球化、科技革命、各国依存加深</li>
+            <li>④ 十八大以来：世界、历史、时代之变，百年未有之大变局加速演进</li>
+          </ul>
+        </div>
+
+        <h3>二、背诵短句</h3>
+        <ol class="steps">
+          <li>20 世纪 70 年代，和平与发展成为时代主题，世界多极化、经济全球化不断发展，各国综合国力竞争加剧。</li>
+          <li>20 世纪 80 年代末 90 年代初，苏东剧变，国际共产主义运动遭遇重大挫折。</li>
+          <li>进入 21 世纪，全球处于大发展大变革大调整阶段，多极化、全球化持续推进，科技飞速发展，各国联系更加紧密，和平力量持续壮大。</li>
+          <li>党的十八大以来，世界、历史、时代发生深刻变革，世界百年未有之大变局加速演变。</li>
+        </ol>
+
+        <h3>三、标准简答</h3>
+        <p>中国特色社会主义理论体系形成发展的国际背景分为四个阶段：</p>
+        <ol>
+          <li>20 世纪 70 年代，国际局势发生重大转变，和平与发展逐步成为时代主题；世界多极化、经济全球化持续推进，各国之间综合国力的竞争愈发激烈。</li>
+          <li>20 世纪 80 年代末 90 年代初，苏东剧变发生，国际共产主义运动遭遇严重曲折，为我国发展提供深刻借鉴。</li>
+          <li>进入 21 世纪，世界处在大发展大变革大调整时期，世界多极化趋势不可逆转，经济全球化持续深化，新一轮科技革命加速发展；各国相互联系、相互依存程度加深，国际力量对比更利于世界和平。</li>
+          <li>党的十八大以来，世界之变、时代之变、历史之变以前所未有的态势显现，世界百年未有之大变局加速演进，成为理论创新全新国际环境。</li>
+        </ol>
+      </section>
+
+      <!-- Q4 -->
+      <section class="section" id="q4">
+        <div class="section-head">
+          <span class="section-num">简答6</span>
+          <h2>邓小平对时代主题的判断，其基本点是</h2>
+        </div>
+
+        <div class="callout callout-default">
+          <div class="callout-title">关键词速记</div>
+          <ul>
+            <li>① 长期避免世界大战，可争取长期和平环境</li>
+            <li>② 和平与发展是全球性战略问题，集中体现各类国际矛盾</li>
+            <li>③ 二者相辅相成：和平促发展，发展保和平</li>
+            <li>④ 主题≠问题解决，需要各国长期共同努力</li>
+          </ul>
+        </div>
+
+        <h3>二、背诵短句</h3>
+        <ol class="steps">
+          <li>较长时期内世界大战能够避免，我国可以争取长期稳定的和平外部环境。</li>
+          <li>和平与发展是具有全球意义的两大战略问题，集中反映东西方、南北国家之间的整体矛盾。</li>
+          <li>和平与发展互为条件、相辅相成；和平是各国共同发展的前提，共同发展是持久和平的基础。</li>
+          <li>和平与发展成为时代主题，不代表两大问题已经彻底解决，仍需世界各国长期共同奋斗。</li>
+        </ol>
+
+        <h3>三、标准简答</h3>
+        <p>邓小平关于和平与发展时代主题判断的四个基本点：</p>
+        <ol>
+          <li>从战争形势来看，在相当长一段时期内世界大战可以避免，我们能够争取到较长时间的和平建设环境。</li>
+          <li>从全球主要矛盾来看，和平与发展是当今世界两大带有全球性的战略问题，集中体现东西方、发达国家与发展中国家之间的整体矛盾。</li>
+          <li>从二者内在联系来看，和平与发展相辅相成、辩证统一。世界和平是各国共同发展的前提条件，各国共同发展又是维护世界持久和平的重要基础。</li>
+          <li>从现实状况来看，和平与发展成为时代主题，并不意味着两大问题已经得到根本解决，还需要世界各国人民长期不懈共同努力。</li>
+        </ol>
+      </section>
+
+      <!-- Q5 -->
+      <section class="section" id="q5">
+        <div class="section-head">
+          <span class="section-num">简答8</span>
+          <h2>科学发展观关于加快转变经济发展方式的主要思想</h2>
+        </div>
+
+        <div class="callout callout-default">
+          <div class="callout-title">关键词速记</div>
+          <ul>
+            <li>① 关键：深化经济体制改革；重大举措：创新驱动发展战略</li>
+            <li>② 主攻方向：经济结构战略性调整；配套：区域协调、稳妥城镇化</li>
+            <li>③ 发展动力：同步推进工业化、信息化、城镇化、农业现代化</li>
+          </ul>
+        </div>
+
+        <h3>二、背诵短句</h3>
+        <ol class="steps">
+          <li>全面深化经济体制改革是转方式的关键，实施创新驱动发展战略是重大战略选择。</li>
+          <li>经济结构战略性调整是主攻方向，同时要推动区域协调发展，稳步推进城镇化。</li>
+          <li>同步实现工业化、信息化、城镇化、农业现代化，是构建新型发展方式、稳定经济增长的重要动力。</li>
+        </ol>
+
+        <h3>三、标准简答</h3>
+        <p>科学发展观提出加快转变经济发展方式的主要思想：</p>
+        <ol>
+          <li>把握一个关键：全面深化经济体制改革是加快转变经济发展方式的关键，实施创新驱动发展战略，是转变经济发展方式的重大战略决策。</li>
+          <li>明确主攻方向：推动经济结构战略性调整是主攻方向，同时促进区域协调发展，积极稳妥推进城镇化作为配套重要措施。</li>
+          <li>培育发展动力：同步推进工业化、信息化、城镇化、农业现代化，是塑造新经济发展模式、实现经济持续健康发展的重要动力。</li>
+        </ol>
+      </section>
+
+      <!-- Q6 -->
+      <section class="section" id="q6">
+        <div class="section-head">
+          <span class="section-num">材料2</span>
+          <h2>"一国两制"的科学内涵</h2>
+        </div>
+
+        <div class="callout callout-default">
+          <div class="callout-title">关键词速记</div>
+          <ul>
+            <li>① 核心前提：一个中国</li>
+            <li>② 制度安排：祖国主体社会主义，港澳台原有制度、生活方式长期不变</li>
+            <li>③ 管理权限：特别行政区，高度自治，合法权益受保障</li>
+            <li>④ 统一方针：争取和平统一，不放弃武力；解决台湾问题寄希望台湾人民</li>
+          </ul>
+        </div>
+
+        <h3>二、背诵短句</h3>
+        <ol class="steps">
+          <li>坚持一个中国原则，这是一国两制的根本基础。</li>
+          <li>两制并存：祖国大陆主体实行社会主义，港澳台原有社会制度与生活方式长期不变。</li>
+          <li>港澳台设立特别行政区，受中央管辖，享有高度自治权，民众合法权益得到保障。</li>
+          <li>以和平统一为最优选择，但不承诺放弃使用武力；解决台湾问题依靠台湾人民。</li>
+        </ol>
+
+        <h3>三、标准简答</h3>
+        <p>"一国两制" 的科学内涵包含四层内容：</p>
+        <ol>
+          <li>坚持一个中国。世界上只有一个中国，大陆和台湾同属一个中国，中国主权与领土完整不容分割，这是实现统一的根本前提。</li>
+          <li>两制长期并存。在祖国统一前提下，国家主体大陆实行社会主义制度，香港、澳门、台湾保留原有资本主义制度和生活方式，长期保持不变。</li>
+          <li>实行高度自治。统一后港澳台设立中央管辖下的特别行政区，享有高度自治权，当地民众各项合法权益都会得到充分尊重与维护。</li>
+          <li>统一方式与依靠力量：尽最大努力争取和平统一，但绝不承诺放弃使用武力；解决台湾问题、完成祖国统一大业，寄希望于广大台湾人民。</li>
+        </ol>
+      </section>
+
+      <!-- Q7 -->
+      <section class="section" id="q7">
+        <div class="section-head">
+          <span class="section-num">材料分析</span>
+          <h2>分析祖国统一的必要性，并阐述新时代大学生如何推进祖国统一事业</h2>
+        </div>
+
+        <div class="callout callout-default">
+          <div class="callout-title">关键词速记</div>
+          <p><strong>【必要性】</strong></p>
+          <ul>
+            <li>1. 复兴层面：统一是民族复兴必然要求，统强分乱</li>
+            <li>2. 国家安全：统一捍卫主权安全利益，粉碎外部干涉、杜绝台独分裂隐患</li>
+            <li>3. 人民福祉：统一造福两岸同胞，实现台海和平、台湾同胞共享发展与尊严</li>
+            <li>4. 历史大势：国家实力持续增强，统一是不可逆转的历史潮流</li>
+          </ul>
+          <p><strong>【大学生做法】</strong></p>
+          <ul>
+            <li>1. 铸思想：坚定认同，认清一中法理事实</li>
+            <li>2. 促交流：两岸青年交往，推动心灵契合</li>
+            <li>3. 敢斗争：坚决反对台独分裂言行</li>
+            <li>4. 强本领：勤学本领，助力国家发展（统一根本动力）</li>
+            <li>5. 传舆论：新媒体发声，讲好统一故事</li>
+          </ul>
+        </div>
+
+        <h3>二、背诵短句</h3>
+        <p><strong>【必要性】</strong></p>
+        <ol class="steps">
+          <li>统一是民族复兴必然要求，统强分乱，台湾问题随复兴而解决。</li>
+          <li>统一捍卫主权安全利益，粉碎外部干涉、杜绝台独分裂隐患。</li>
+          <li>统一造福两岸同胞，实现台海和平、台湾同胞共享发展与尊严。</li>
+          <li>国家实力持续增强，统一是不可逆转的历史潮流。</li>
+        </ol>
+        <p><strong>【大学生做法】</strong></p>
+        <ol class="steps">
+          <li>坚定认同，认清一中法理事实</li>
+          <li>两岸青年交往，推动心灵契合</li>
+          <li>坚决反对台独分裂言行</li>
+          <li>勤学本领，助力国家发展</li>
+          <li>新媒体发声，讲好统一故事</li>
+        </ol>
+
+        <h3>三、标准简答</h3>
+        <h4>一、祖国完全统一的必要性</h4>
+        <ol>
+          <li><strong>民族复兴的必然要求</strong>。追求统一是中华民族历史主流，统则强、分必乱。台湾问题因民族弱乱而生，必将随民族复兴实现解决。</li>
+          <li><strong>国家安全的根本需要</strong>。实现祖国统一，能够维护国家主权、安全和发展利益，抵御外部势力干涉，根除台独分裂风险。</li>
+          <li><strong>两岸人民的共同福祉</strong>。祖国统一能够实现台海持久和平，拓宽台湾发展空间，保障两岸同胞共同利益与民族尊严。</li>
+          <li><strong>不可逆转的历史大势</strong>。我国综合国力不断增强，奠定统一坚实基础，任何势力都无法阻挡祖国统一的历史潮流。</li>
+        </ol>
+
+        <h4>二、新时代大学生的担当与做法</h4>
+        <ol>
+          <li><strong>坚定政治认同，筑牢统一思想根基</strong>。深入学习对台方略，牢固树立一个中国原则，增强国家与民族文化认同。</li>
+          <li><strong>促进两岸交流，推动同胞心灵契合</strong>。积极参与两岸青年交流活动，增进两岸青年互信互通。</li>
+          <li><strong>坚持原则立场，坚决反对台独分裂</strong>。认清台独危害，敢于同分裂言行作斗争，自觉维护领土主权完整。</li>
+          <li><strong>锤炼过硬本领，夯实统一国力基础</strong>。努力学习知识、提升能力，以自身奋斗助力国家发展，筑牢统一根本保障。</li>
+          <li><strong>主动正面发声，营造良好舆论环境</strong>。利用新媒体传播一个中国原则，讲好中国故事，争取国际社会理解与支持。</li>
+        </ol>
+      </section>
+
+      <!-- Q8 -->
+      <section class="section" id="q8">
+        <div class="section-head">
+          <span class="section-num">论述</span>
+          <h2>结合经济体制问题的重要性，"三个代表"重要思想对建立社会主义市场经济体制所作的历史性贡献</h2>
+        </div>
+
+        <div class="callout callout-default">
+          <div class="callout-title">关键词速记</div>
+          <p>总述：经济体制是改革开放关键问题，初级阶段计划转市场经济，破解发展难题，夯实发展与稳定根基。</p>
+          <ol>
+            <li>确立完善基本经济制度：公有制为主体、多种所有制共同发展</li>
+            <li>拓宽公有制、国有经济多种有效实现形式</li>
+            <li>体制本质：市场机制作用 + 国家宏观调控有机结合</li>
+            <li>健全适配市场经济的分配关系</li>
+            <li>构建完善社会保障体系，是市场经济重要配套内容</li>
+          </ol>
+        </div>
+
+        <h3>二、背诵短句</h3>
+        <h4>开篇总述</h4>
+        <p>经济体制是改革开放重大关键问题。社会主义初级阶段由计划经济转向社会主义市场经济，既能破解经济社会发展突出矛盾，也为经济长远发展、国家长治久安筑牢根基。</p>
+        <h4>五大历史性贡献</h4>
+        <ol class="steps">
+          <li>确立并完善公有制为主体、多种所有制经济共同发展的基本经济制度。</li>
+          <li>立足市场经济需求，不断探索公有制尤其是国有经济多样化有效实现形式。</li>
+          <li>明确社会主义市场经济本质要求：统筹发挥市场机制作用与国家宏观调控。</li>
+          <li>调整、完善适配社会主义市场经济体制的分配关系。</li>
+          <li>健全社会保障体系，将其作为构建市场经济体制不可或缺的重要内容。</li>
+        </ol>
+
+        <h3>三、标准简答</h3>
+        <p>经济体制改革是改革开放进程中需要解决的核心重大问题。我国处在社会主义初级阶段，推动计划经济体制向社会主义市场经济体制转型，一方面能够化解经济社会发展各类突出矛盾，另一方面为经济长期稳定发展、国家长治久安奠定坚实制度基础。"三个代表" 重要思想对构建社会主义市场经济体制作出五大历史性贡献：</p>
+        <ol>
+          <li>在所有制层面，坚持并完善公有制为主体、多种所有制经济共同发展的社会主义基本经济制度。</li>
+          <li>在国企改革层面，顺应市场经济规律，深入探索公有制、国有经济多样化、高效的实现形式。</li>
+          <li>在运行机制层面，指出市场经济体制的内在本质，要同时发挥市场调节作用与政府宏观调控作用。</li>
+          <li>在收入分配层面，不断调整优化分配制度，形成适配市场经济发展的分配格局。</li>
+          <li>在民生配套层面，把建立健全社会保障体系，视作完善社会主义市场经济体制的重要组成部分。</li>
+        </ol>
+
+        <div class="callout callout-success">
+          <div class="callout-title">知识延伸</div>
+          <p>"三个代表"重要思想的历史地位：是中国特色社会主义理论体系的丰富发展、是加强和改进党的建设、推进中国特色社会主义事业的强大理论武器。</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <p>毛概期末考试知识点总结 &middot; <span>祝你考试顺利！</span></p>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+
+    function updateNavbar() {
+      const currentScrollY = window.scrollY;
+      const scrollDirection = currentScrollY > lastScrollY ? 'down' : 'up';
+      
+      if (scrollDirection === 'down' && currentScrollY > 100) {
+        navbar.classList.add('hidden');
+      } else {
+        navbar.classList.remove('hidden');
+      }
+      
+      lastScrollY = currentScrollY;
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function() {
+      if (!ticking) {
+        window.requestAnimationFrame(updateNavbar);
+        ticking = true;
+      }
+    });
+  </script>
+</body>
+}
+</html>
