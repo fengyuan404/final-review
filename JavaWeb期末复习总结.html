@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="于丰源">
   <title>JavaWeb 期末考试知识点总结</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
@@ -598,6 +599,22 @@
       margin: 0 auto;
     }
     footer span { color: var(--accent); }
+    .easter-egg {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      font-size: 0.65rem;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-family: 'JetBrains Mono', monospace;
+      writing-mode: vertical-rl;
+      letter-spacing: 0.3em;
+      z-index: 50;
+    }
+    .easter-egg.visible {
+      opacity: 1;
+    }
 
     /* ═══════════════════════════ ANIMATIONS ═══════════════════════════ */
     @keyframes fadeUp {
@@ -1231,8 +1248,9 @@ flowchart TD
   </div>
 
   <footer>
-    <p>JavaWeb 期末考试知识点总结 &middot; <span>于丰源祝你考试顺利！</span></p>
+    <p>JavaWeb 期末考试知识点总结 &middot; <span>祝你考试顺利！</span></p>
   </footer>
+  <div class="easter-egg" id="easterEgg">YU FENGYUAN</div>
 
   <script src="./_shared/js/mermaid.min.js"></script>
   <script>
@@ -1282,6 +1300,29 @@ flowchart TD
         ticking = true;
       }
     });
+  </script>
+  <script>
+    (function() {
+      const easterEgg = document.getElementById('easterEgg');
+      let hideTimer = null;
+      const hideDelay = 50;
+
+      function showEgg() {
+        easterEgg.classList.add('visible');
+        if (hideTimer) clearTimeout(hideTimer);
+      }
+
+      function hideEgg() {
+        hideTimer = setTimeout(() => {
+          easterEgg.classList.remove('visible');
+        }, hideDelay);
+      }
+
+      window.addEventListener('scroll', function() {
+        showEgg();
+        hideEgg();
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>

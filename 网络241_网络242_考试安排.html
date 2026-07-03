@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="于丰源">
   <title>网络241 / 网络242 考试安排</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
@@ -330,6 +331,22 @@
       margin: 0 auto;
     }
     footer span { color: var(--accent); }
+    .easter-egg {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      font-size: 0.65rem;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-family: 'JetBrains Mono', monospace;
+      writing-mode: vertical-rl;
+      letter-spacing: 0.3em;
+      z-index: 50;
+    }
+    .easter-egg.visible {
+      opacity: 1;
+    }
 
     /* ═══════════════════════════ ANIMATIONS ═══════════════════════════ */
     @keyframes fadeUp {
@@ -545,6 +562,7 @@
   <footer>
     <p>整理自《2025-2026学年第二学期期末考试安排表（考生核对版）》 &middot; <span>祝你好运！</span></p>
   </footer>
+  <div class="easter-egg" id="easterEgg">YU FENGYUAN</div>
 
   <script>
     const navbar = document.getElementById('navbar');
@@ -571,6 +589,29 @@
         ticking = true;
       }
     });
+  </script>
+  <script>
+    (function() {
+      const easterEgg = document.getElementById('easterEgg');
+      let hideTimer = null;
+      const hideDelay = 50;
+
+      function showEgg() {
+        easterEgg.classList.add('visible');
+        if (hideTimer) clearTimeout(hideTimer);
+      }
+
+      function hideEgg() {
+        hideTimer = setTimeout(() => {
+          easterEgg.classList.remove('visible');
+        }, hideDelay);
+      }
+
+      window.addEventListener('scroll', function() {
+        showEgg();
+        hideEgg();
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>
