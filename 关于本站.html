@@ -438,6 +438,58 @@
       color: var(--muted);
       line-height: 1.5;
     }
+
+    .contributor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .contributor-card {
+      background: var(--bg-warm);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      padding: 1.3rem;
+      transition: all var(--transition);
+    }
+    .contributor-card:hover {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+    .contributor-name {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .contributor-name::before {
+      content: '';
+      width: 3px;
+      height: 1.2rem;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .contribution-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.4rem;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+    .contribution-item::before {
+      content: '✦';
+      font-size: 0.7rem;
+      color: var(--teal);
+    }
   </style>
 </head>
 <body>
@@ -484,6 +536,26 @@
       <div class="callout callout-default">
         <div class="callout-title">GitHub Issues</div>
         <p>访问 <a href="https://github.com/fengyuan404/final-review/issues" target="_blank" style="color:var(--accent); text-decoration:none;">github.com/fengyuan404/final-review/issues</a> 提交你的想法和建议</p>
+      </div>
+    </section>
+
+    <section class="section" id="s3">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2>贡献</h2>
+      </div>
+
+      <div class="contributor-grid">
+        <div class="contributor-card">
+          <div class="contributor-name">于丰源</div>
+          <div class="contribution-item">网站搭建</div>
+          <div class="contribution-item">内容整合</div>
+        </div>
+      </div>
+
+      <div class="callout callout-success">
+        <div class="callout-title">期待你的贡献</div>
+        <p>欢迎提交 PR 或 issue，一起完善这个复习网站！</p>
       </div>
     </section>
 
