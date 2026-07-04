@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="于丰源">
+<meta name="description" content="路由交换期末复习 - 于丰源整理">
+<title>路由交换期末复习</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #faf8f5;
+  --bg-warm: #f5f0ea;
+  --bg-card: #ffffff;
+  --ink: #2c2825;
+  --ink-secondary: #5a534c;
+  --muted: #9a928a;
+  --rule: #e8e2da;
+  --accent: #c2553a;
+  --accent-soft: #e8d4cf;
+  --accent-deep: #a0422e;
+  --teal: #3a8c7c;
+  --teal-soft: #d4eae5;
+  --danger: #c2553a;
+  --warning: #b8860b;
+  --success: #3a8c7c;
+  --code-bg: #2c2825;
+  --code-ink: #e0dbd5;
+  --code-muted: #7a746c;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(44,40,37,0.06);
+  --shadow-md: 0 4px 16px rgba(44,40,37,0.08);
+  --shadow-lg: 0 8px 32px rgba(44,40,37,0.1);
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Noto Sans SC', 'PingFang SC', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.8;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: var(--accent-soft); color: var(--accent-deep); }
+
+a { color: var(--accent); text-decoration: none; }
+ul, ol { padding-left: 1.5em; }
+li { margin-bottom: 0.5em; }
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(250,248,245,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(0);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease;
+}
+.navbar.hidden {
+  transform: translateY(-100%);
+  box-shadow: none;
+}
+.navbar-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0.6rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+.navbar-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+.navbar-link {
+  padding: 0.5rem 1.25rem;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: all var(--transition);
+  white-space: nowrap;
+  position: relative;
+}
+.navbar-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+.navbar-link:hover {
+  color: var(--accent);
+}
+.navbar-link:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+.navbar-link.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+.navbar-link.active::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero {
+  position: relative;
+  padding: 5rem 2rem 3rem;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(194,85,58,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 20% 80%, rgba(58,140,124,0.04) 0%, transparent 50%),
+    var(--bg);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c2553a' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.4;
+}
+
+.hero h1 {
+  font-family: 'Noto Serif SC', 'STSong', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 1rem;
+  position: relative;
+  letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--muted);
+  font-weight: 300;
+  position: relative;
+  letter-spacing: 0.08em;
+}
+
+.search-bar {
+  display: none;
+  padding: 10px 2rem;
+  background: var(--bg-warm);
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 3.5rem;
+  z-index: 99;
+}
+.search-bar.visible {
+  display: block;
+}
+.search-input-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: 0 1rem;
+  transition: border-color var(--transition);
+}
+.search-input-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.search-input {
+  flex: 1;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+  outline: none;
+  font-family: inherit;
+}
+.search-input::placeholder {
+  color: var(--muted);
+}
+.search-clear {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition);
+}
+.search-clear:hover {
+  color: var(--accent);
+}
+.search-clear.visible {
+  display: flex;
+}
+.search-results {
+  max-width: 900px;
+  margin: 0.5rem auto 0;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.search-result-item {
+  padding: 0.75rem 1rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.35rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--rule);
+}
+.search-result-item:hover {
+  background: var(--bg-warm);
+  transform: translateX(4px);
+}
+.search-result-item .result-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.search-result-item .result-excerpt {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+  line-height: 1.5;
+}
+.search-result-item .result-module {
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin-top: 0.25rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+mark {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+.app-main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem 6rem;
+}
+.view {
+  display: none;
+}
+.view.active {
+  display: block;
+}
+
+.home-hero {
+  padding: 0 0 1.5rem;
+  text-align: center;
+}
+.home-hero h2 {
+  font-size: 1.1rem;
+  color: var(--muted);
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+  font-family: 'Noto Serif SC', serif;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.module-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+.module-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--teal));
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.module-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.module-card:hover::before {
+  opacity: 1;
+}
+.module-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.module-card-icon.c1 {
+  background: rgba(194,85,58,0.12);
+  color: var(--accent);
+}
+.module-card-icon.c2 {
+  background: rgba(184,134,11,0.12);
+  color: var(--warning);
+}
+.module-card-icon.c3 {
+  background: rgba(58,140,124,0.12);
+  color: var(--success);
+}
+.module-card-icon.c4 {
+  background: rgba(194,85,58,0.12);
+  color: var(--danger);
+}
+.module-card-icon.c5 {
+  background: rgba(156,39,176,0.12);
+  color: #9c27b0;
+}
+.module-card-icon.c6 {
+  background: rgba(184,134,11,0.12);
+  color: var(--warning);
+}
+.module-card-body {
+  flex: 1;
+  min-width: 0;
+}
+.module-card-body h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+  font-family: 'Noto Serif SC', serif;
+}
+.module-card-body p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.module-card-arrow {
+  color: var(--muted);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  transition: color var(--transition);
+}
+.module-card:hover .module-card-arrow {
+  color: var(--accent);
+}
+
+.quick-links {
+  margin-top: 2rem;
+}
+.quick-links h3 {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: 'JetBrains Mono', monospace;
+}
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+.quick-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: 1rem 0.75rem;
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all var(--transition);
+  min-height: 80px;
+}
+.quick-btn:hover {
+  background: var(--bg-warm);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+.quick-btn .q-icon {
+  font-size: 1.4rem;
+}
+.quick-btn .q-label {
+  font-size: 0.82rem;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.module-header {
+  padding: 0 0 1.5rem;
+  text-align: center;
+}
+.module-header h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-family: 'Noto Serif SC', serif;
+}
+.module-header p {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+.section-group {
+  margin-bottom: 2rem;
+}
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Noto Serif SC', serif;
+}
+.section-title .st-icon {
+  font-size: 1rem;
+}
+
+.knowledge-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 0.75rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: all var(--transition);
+  border: 1px solid var(--rule);
+}
+.knowledge-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+.knowledge-card .kc-content {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+.knowledge-card .kc-content h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+.knowledge-card .kc-content p,
+.knowledge-card .kc-content ul,
+.knowledge-card .kc-content ol {
+  color: var(--ink-secondary);
+}
+
+.progress-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--rule);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+.progress-dot:hover {
+  transform: scale(1.1);
+}
+.progress-dot.state-seen {
+  border-color: var(--warning);
+  background: var(--warning);
+  opacity: 0.6;
+}
+.progress-dot.state-mastered {
+  border-color: var(--success);
+  background: var(--success);
+}
+.progress-dot.state-mastered::after {
+  content: '\2713';
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.code-block {
+  background: var(--code-bg);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin: 0.75rem 0;
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--code-ink);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.code-block .prompt {
+  color: var(--code-muted);
+  user-select: none;
+}
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  background: rgba(44,40,37,0.08);
+  color: var(--accent);
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9em;
+}
+
+.tip-block {
+  background: var(--teal-soft);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.7;
+}
+.tip-block strong {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.commands-view {
+  padding-top: 0.5rem;
+}
+.command-group {
+  margin-bottom: 1.5rem;
+}
+.cmd-group-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Noto Serif SC', serif;
+}
+.cmd-group-count {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 400;
+  font-family: 'JetBrains Mono', monospace;
+}
+.cmd-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  margin-bottom: 0.5rem;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  transition: all var(--transition);
+}
+.cmd-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+.cmd-card-header {
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--transition);
+}
+.cmd-card-header:hover {
+  background: var(--bg-warm);
+}
+.cmd-card-header .cmd-name {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 0.9rem;
+  color: var(--accent);
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+}
+.cmd-card-header .cmd-expand {
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: transform var(--transition);
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+}
+.cmd-card.open .cmd-expand {
+  transform: rotate(180deg);
+}
+.cmd-card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.cmd-card-body-inner {
+  padding: 0 1.25rem 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.7;
+}
+.cmd-card-body-inner .code-block {
+  margin-top: 0.5rem;
+}
+
+.compare-view {
+  padding-top: 0.5rem;
+}
+.compare-section {
+  margin-bottom: 2rem;
+}
+.compare-section h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-family: 'Noto Serif SC', serif;
+}
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--rule);
+}
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 320px;
+}
+.compare-table th,
+.compare-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.6;
+}
+.compare-table th {
+  background: var(--bg-warm);
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--ink);
+  font-family: 'Noto Serif SC', serif;
+  white-space: nowrap;
+}
+.compare-table td {
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+}
+.compare-table tr:nth-child(even) td {
+  background: var(--bg-warm);
+}
+.compare-table tr:last-child td {
+  border-bottom: none;
+}
+
+.flashcards-view {
+  padding: 1rem 0;
+}
+.flashcard-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+.flashcard-counter {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+.flashcard-filter {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.flashcard-filter-btn {
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--rule);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  border-radius: 20px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.flashcard-filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.flashcard-filter-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.flashcard-container {
+  perspective: 1000px;
+  margin: 0 auto;
+  max-width: 400px;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flashcard {
+  width: 100%;
+  height: 300px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--rule);
+  overflow-y: auto;
+}
+.flashcard-front {
+  background: var(--bg-card);
+  z-index: 2;
+}
+.flashcard-back {
+  background: var(--bg-warm);
+  transform: rotateY(180deg);
+  border-color: var(--accent);
+}
+.flashcard-front .fc-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+.flashcard-front .fc-question {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--ink);
+  font-family: 'Noto Serif SC', serif;
+}
+.flashcard-back .fc-answer {
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  line-height: 1.8;
+  font-weight: 500;
+  text-align: left;
+  width: 100%;
+}
+.flashcard-back .fc-answer ol,
+.flashcard-back .fc-answer ul {
+  padding-left: 1.5em;
+  margin-top: 0.5rem;
+}
+.flashcard-back .fc-answer li {
+  margin-bottom: 0.35rem;
+}
+.flashcard-back .fc-label {
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+.fc-tip {
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+}
+.fc-swipe-area {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.fc-nav-btn {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--rule);
+  background: var(--bg-card);
+  color: var(--ink);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+.fc-nav-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.fc-progress-dots {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.fc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rule);
+  transition: all var(--transition);
+}
+.fc-dot.active {
+  background: var(--accent);
+  transform: scale(1.3);
+}
+
+.cmd-highlight {
+  display: inline-block;
+  background: rgba(44,40,37,0.08);
+  color: var(--accent);
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--radius-sm);
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 0.9em;
+  margin: 0 2px;
+}
+
+.priority-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-right: 0.35rem;
+  line-height: 1.5;
+}
+.priority-3 {
+  background: rgba(194,85,58,0.1);
+  color: var(--danger);
+  border: 1px solid rgba(194,85,58,0.2);
+}
+.priority-2 {
+  background: rgba(184,134,11,0.1);
+  color: var(--warning);
+  border: 1px solid rgba(184,134,11,0.2);
+}
+.priority-1 {
+  background: rgba(58,140,124,0.1);
+  color: var(--success);
+  border: 1px solid rgba(58,140,124,0.2);
+}
+
+.qa-block {
+  background: var(--bg-warm);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  margin: 0.75rem 0;
+  box-shadow: var(--shadow-sm);
+}
+.qa-block .qa-q {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-family: 'Noto Serif SC', serif;
+}
+.qa-block .qa-a {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.8;
+}
+.qa-block .qa-a ul,
+.qa-block .qa-a ol {
+  padding-left: 1.5em;
+  margin-top: 0.35rem;
+}
+.qa-block .qa-a li {
+  margin-bottom: 0.35rem;
+}
+.qa-block .qa-a strong {
+  color: var(--ink);
+}
+
+.checklist {
+  list-style: none;
+  padding-left: 0;
+}
+.checklist li {
+  padding: 0.75rem 0.8rem 0.75rem 2.25rem;
+  position: relative;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1px solid var(--rule);
+  color: var(--ink-secondary);
+}
+.checklist li:hover {
+  background: var(--bg-warm);
+}
+.checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--rule);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+.checklist li.checked {
+  color: var(--success);
+  background: rgba(58,140,124,0.06);
+  border-color: var(--success);
+}
+.checklist li.checked::before {
+  background: var(--success);
+  border-color: var(--success);
+}
+.checklist li.checked::after {
+  content: '\2713';
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.pri-list {
+  list-style: none;
+  padding-left: 0;
+}
+.pri-list li {
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  color: var(--ink-secondary);
+  line-height: 1.7;
+  box-shadow: var(--shadow-sm);
+}
+.pri-list li.pri-3 {
+  border-left: 4px solid var(--danger);
+  background: rgba(194,85,58,0.06);
+}
+.pri-list li.pri-2 {
+  border-left: 4px solid var(--warning);
+  background: rgba(184,134,11,0.06);
+}
+.pri-list li.pri-1 {
+  border-left: 4px solid var(--success);
+  background: rgba(58,140,124,0.06);
+}
+
+.step-list {
+  counter-reset: step;
+  list-style: none;
+  padding-left: 0;
+}
+.step-list li {
+  counter-increment: step;
+  padding: 0.75rem 1rem 0.75rem 3.25rem;
+  margin-bottom: 0.5rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  color: var(--ink-secondary);
+  line-height: 1.7;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+.step-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+.step-list li ul,
+.step-list li ol {
+  margin-top: 0.35rem;
+  padding-left: 1.5em;
+  font-size: 0.9rem;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 0.4s ease;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <div class="navbar-nav">
+     
+      <a href="JavaWeb期末复习总结.html" class="navbar-link">JavaWeb</a>
+      <a href="数据库期末复习总结.html" class="navbar-link">数据库</a>
+      <a href="路由交换期末复习.html" class="navbar-link active">路由交换</a>
+      <a href="毛概期末复习总结.html" class="navbar-link">毛概</a>
+      <a href="网络241_网络242_考试安排.html" class="navbar-link">考试安排</a>
+      <a href="关于本站.html" class="navbar-link">关于本站</a>
+    </div>
+  </div>
+</nav>
+
+<div class="search-bar" id="searchBar">
+  <div class="search-input-wrap">
+    <input type="text" class="search-input" id="searchInput" placeholder="搜索知识点（如 VLAN、OSPF、ACL）..." autocomplete="off">
+    <button class="search-clear" id="searchClear">&times;</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<header class="hero">
+  <div class="hero-eyebrow">Routing & Switching</div>
+  <h1>路由交换期末复习</h1>
+  <p class="hero-subtitle">OSI模型 · VLAN · STP · RIP/OSPF · ACL/NAT · VRRP</p>
+</header>
+
+<main class="app-main" id="appMain"></main>
+
+<script>
+/* ================================================================
+   数据层 - 6大模块 + 命令速查表 + 翻转卡片
+   ================================================================ */
+const APP_DATA={modules:[
+// ===== 模块1：网络基础与以太网 =====
+{id:'m1',title:'网络基础与以太网',icon:'LAN',iconClass:'c1',
+desc:'OSI模型、以太网帧、VLAN、交换机原理、STP选举规则、CSMA/CD',
+sections:[
+{id:'m1s1',title:'OSI七层参考模型（含设备举例）',type:'content',content:'<p>OSI（开放系统互连）参考模型将网络通信划分为七个层次，自下而上：</p><ol><li><strong>物理层</strong>：比特流传输，电气/机械特性。<em>设备：集线器(Hub)、中继器、网线</em></li><li><strong>数据链路层</strong>：帧封装，MAC寻址，差错检测。<em>设备：交换机、网卡</em></li><li><strong>网络层</strong>：逻辑寻址(IP)，路由选择。<em>设备：路由器、三层交换机</em></li><li><strong>传输层</strong>：端到端可靠传输(TCP/UDP)，端口寻址。</li><li><strong>会话层</strong>：建立/管理/终止会话。</li><li><strong>表示层</strong>：数据格式转换、加密解密、压缩。</li><li><strong>应用层</strong>：提供网络服务接口(HTTP/FTP/DNS)。</li></ol><div class="tip-block"><strong>记忆口诀：</strong>物数网传会表应 (Please Do Not Throw Sausage Pizza Away)</div>'},
+{id:'m1s2',title:'以太网帧结构',type:'content',content:'<p>标准以太网帧(IEEE 802.3)：</p><ol><li><strong>前导码</strong>(7B)：时钟同步</li><li><strong>帧起始定界符</strong>(SFD, 1B)</li><li><strong>目的MAC</strong>(6B) + <strong>源MAC</strong>(6B)</li><li><strong>类型/长度</strong>(2B)：>=0x0600表示上层协议</li><li><strong>数据</strong>(46~1500B)：不足46B需填充</li><li><strong>FCS校验</strong>(4B)：CRC</li></ol><p>帧长范围：<strong>64~1518字节</strong>(不含前导码)。802.1Q标签<strong>4字节</strong>，VLAN ID占<strong>12位</strong>，有效范围<strong>1~4094</strong>。</p><p>以太网三种传输方式：<strong>单播、广播、组播</strong>。组播MAC地址只能作为<strong>目的地址</strong>，不能做源MAC。以太网防冲突机制：<strong>CSMA/CD</strong>。</p>'},
+{id:'m1s3',title:'交换机工作原理',type:'content',content:'<p>交换机基于MAC地址表转发，三种行为：</p><ul><li><strong>泛洪</strong>：收到未知单播帧或广播帧，向除接收口外所有端口转发</li><li><strong>转发</strong>：目的MAC在MAC表中，从对应端口发出</li><li><strong>过滤</strong>：源和目的在同一端口，丢弃</li></ul><p>MAC地址表通过<strong>源MAC学习</strong>自动建立，老化时间默认300s。交换机默认转发方式：<strong>存储转发</strong>。</p><p>二层环路危害：<strong>广播风暴、MAC漂移、帧重复</strong>（注意：路由收敛慢不属于二层环路危害）。华为交换机默认二层环网协议：<strong>MSTP</strong>。</p>'},
+{id:'m1s4',title:'VLAN虚拟局域网',type:'content',content:'<p>VLAN将物理局域网逻辑划分为多个广播域。</p><ul><li><strong>VLAN ID</strong>：1~4094(0和4095保留)，<strong>最大有效值4094</strong></li><li><strong>VLAN 1</strong>：交换机默认VLAN</li><li><strong>划分VLAN意义</strong>：缩小广播域，提升网络安全性与稳定性</li><li><strong>VLAN间通信</strong>：需三层设备(路由器子接口或三层交换机VLANIF)</li></ul><div class="tip-block"><strong>Access</strong>：仅属一个VLAN，收发无Tag帧，连接PC终端。<br><strong>Trunk</strong>：允许多VLAN通过，收发带802.1Q Tag。<br><strong>Hybrid</strong>：华为特有，灵活控制Tag添加/剥离。</div>'},
+{id:'m1s5',title:'STP生成树协议 —— 基础概念',type:'content',content:'<p>STP(IEEE 802.1D)消除二层环路，通过阻塞冗余链路实现无环拓扑。</p><ul><li><strong>桥ID(BID)</strong> = 优先级(16位，默认32768，步长4096) + MAC地址(48位)</li><li><strong>选举原则</strong>：值越小越优。优先级相同比较MAC地址。</li><li><strong>端口状态</strong>：Disabled -> Blocking(20s) -> Listening(15s) -> Learning(15s) -> Forwarding</li><li><strong>端口角色</strong>：根端口(RP)、指定端口(DP)、替代端口(Alternate)、备份端口(Backup)</li><li><strong>RSTP(802.1w)</strong>：快速收敛；<strong>MSTP(802.1s)</strong>：多实例负载分担</li></ul><div class="tip-block"><strong>关键原则：</strong>STP只能破除环路，<strong>无法屏蔽所有广播流量</strong>。</div>'},
+{id:'m1s6',title:'STP三大核心选举规则（特重点）',type:'content',content:'<div style="margin-bottom:12px"><span class="priority-badge priority-3">必考 简答题高频</span></div><p><strong>第一步：根桥选举</strong></p><ol class="step-list"><li>比较<strong>桥优先级</strong>(数值越小越优先，默认32768)</li><li>优先级相同 -> 比较<strong>MAC地址</strong>(越小当选根桥)</li></ol><p style="margin-top:8px">根桥所有端口默认为<strong>指定端口</strong>，正常转发数据。</p><p style="margin-top:14px"><strong>第二步：根端口选举</strong>(每台非根交换机有且仅有一个RP)</p><ol><li><strong>RPC(根路径开销)</strong>最小</li><li>开销一致 -> 比较<strong>对端桥ID</strong>(越小越优)</li><li>仍一致 -> 比较<strong>对端端口ID</strong>(越小越优)</li></ol><p style="margin-top:14px"><strong>第三步：指定端口选举</strong>(每个物理网段一个DP)</p><ol><li>该网段内设备到根桥<strong>路径开销</strong>最小</li><li>开销一致 -> 比较<strong>本端桥ID</strong></li><li>仍一致 -> 比较<strong>本端端口ID</strong></li></ol><p style="margin-top:14px"><strong>第四步：阻塞端口</strong></p><p>既非根端口、也非指定端口的端口 -> <strong>被阻塞</strong>，阻断二层环路。</p>'},
+{id:'m1s7',title:'冲突域与广播域',type:'content',content:'<ul><li><strong>集线器(Hub)</strong>：工作在物理层，仅放大信号，<strong>不能隔离冲突域、广播域</strong></li><li><strong>交换机</strong>：隔离冲突域，但不能隔离广播域(同一VLAN内广播泛洪)</li><li><strong>路由器</strong>：隔离冲突域和广播域(不转发广播)</li></ul><p>路由器转发数据的核心依据：<strong>路由表</strong>。负责不同网段间转发的设备：<strong>路由器</strong>。不属于三层设备的是：<strong>集线器</strong>(路由器、三层交换机、防火墙均为三层设备)。</p>'},
+{id:'m1s8',title:'关键速记 —— 网络基础',type:'content',content:'<ul class="pri-list"><li class="pri-3"><span class="priority-badge priority-3">必考</span>STP根桥选举：桥ID=优先级+MAC，越小越优</li><li class="pri-3"><span class="priority-badge priority-3">必考</span>组播MAC只能作目的地址，不能作源MAC</li><li class="pri-3"><span class="priority-badge priority-3">必考</span>划分VLAN可缩小广播域，提升安全性</li><li class="pri-2"><span class="priority-badge priority-2">重要</span>集线器在物理层，不隔离冲突域/广播域</li><li class="pri-2"><span class="priority-badge priority-2">重要</span>二层环路危害：广播风暴、MAC漂移、帧重复</li><li class="pri-2"><span class="priority-badge priority-2">重要</span>不属于路由度量值：MAC地址</li><li class="pri-1"><span class="priority-badge priority-1">了解</span>交换机默认转发：存储转发；华为默认环网协议：MSTP</li></ul>'}
+]},
+// ===== 模块2：路由协议（RIP/OSPF） =====
+{id:'m2',title:'路由协议（RIP/OSPF）',icon:'ROUTE',iconClass:'c2',
+desc:'静态路由、RIP距离矢量、OSPF链路状态、邻居建立条件、适用场景对比',
+sections:[
+{id:'m2s1',title:'路由基础概念',type:'content',content:'<p><strong>路由优先级(华为)</strong>：数值越小优先级越高。直连(0) > OSPF内部(10) > 静态(60) > RIP(100) > OSPF外部(150)。</p><p><strong>最长匹配原则</strong>：多条路由匹配时，选掩码最长(最精确)的。路由转发核心依据：<strong>路由表</strong>。</p>'},
+{id:'m2s2',title:'RIP协议详解 + 适用场景',type:'content',content:'<p>RIP(路由信息协议)是<strong>距离矢量</strong>型内部网关协议：</p><ul><li><strong>度量值</strong>：跳数，最大<strong>15跳</strong>，16跳不可达</li><li><strong>更新方式</strong>：周期广播整张路由表，每<strong>30秒</strong></li><li><strong>传输</strong>：UDP端口<strong>520</strong></li><li><strong>华为RIP默认优先级</strong>：<strong>100</strong>；静态路由默认优先级：<strong>60</strong></li><li><strong>防环</strong>：水平分割、毒性反转、触发更新</li></ul><div class="tip-block"><strong>核心特点：</strong>配置简单、维护成本低、以跳数作度量。<br><strong>适用场景：</strong>仅适用于规模小、拓扑简单的小型企业局域网、分支网络。</div>'},
+{id:'m2s3',title:'OSPF协议详解',type:'content',content:'<p>OSPF是<strong>链路状态</strong>协议，使用SPF(Dijkstra)算法，<strong>基本不产生路由环路</strong>。</p><ul><li><strong>协议号</strong>：IP协议号<strong>89</strong></li><li><strong>度量值</strong>：Cost = 参考带宽(100Mbps)/接口带宽</li><li><strong>Hello报文</strong>：发现和保活邻居，默认10s(广播网络)</li><li><strong>五种报文</strong>：Hello、DD(数据库描述)、LSR(链路状态请求)、LSU(链路状态更新)、LSAck(确认)</li><li><strong>DR/BDR</strong>：广播网络减少邻接关系，比较优先级(默认1)->Router ID</li><li><strong>Area 0骨干区域</strong>：所有非骨干区域必须直连Area 0，防止路由环路</li></ul>'},
+{id:'m2s4',title:'OSPF邻居建立5个必备条件（重点问答）',type:'content',content:'<div style="margin-bottom:8px"><span class="priority-badge priority-3">必考 填空/简答高频</span></div><p>OSPF邻居建立需要同时满足以下5个条件：</p><ul class="checklist" id="chk_ospf"><li>接口物理、协议状态均Up，且IP属于同一网段</li><li>设备Router-ID唯一不冲突</li><li>Hello报文间隔、死亡时间配置一致</li><li>接口所属OSPF区域号相同</li><li>接口认证配置(密码、模式)完全一致</li></ul>'},
+{id:'m2s5',title:'RIP vs OSPF 对比',type:'table',content:'',tableData:{headers:['对比项','RIP','OSPF'],rows:[['算法','距离矢量(Bellman-Ford)','链路状态(SPF/Dijkstra)'],['度量值','跳数(最大15)','Cost(带宽相关)'],['收敛速度','慢(逐跳传播)','快(泛洪LSA，全网同步)'],['更新方式','周期广播整张路由表','触发更新，仅发送变化LSA'],['环路风险','有(依赖防环机制)','基本无(全网拓扑一致)'],['网络规模','小型(<=15跳)','中大型(分层区域)'],['协议开销','低','高(CPU/内存)']]}},
+{id:'m2s6',title:'静态路由 vs OSPF 适用场景对比',type:'table',content:'',tableData:{headers:['对比项','静态路由','OSPF动态路由'],rows:[['配置方式','手动配置','自动学习路由'],['协议开销','无','有(Hello/LSA等)'],['收敛速度','不收敛(需人工修改)','快速收敛(秒级)'],['适用网络','小型网络、拓扑固定','中大型、拓扑复杂、设备多'],['稳定性','稳定可靠','动态适应拓扑变更'],['选路','人工指定','自动计算最优路径']]}},
+{id:'m2s7',title:'关键速记 —— 路由协议',type:'content',content:'<ul class="pri-list"><li class="pri-3"><span class="priority-badge priority-3">必考</span>OSPF是链路状态协议，基本不产生路由环路</li><li class="pri-3"><span class="priority-badge priority-3">必考</span>华为路由优先级：数值越小越优先</li><li class="pri-3"><span class="priority-badge priority-3">必考</span>OSPF邻居建立需5条件(IP同段/Router-ID唯一/Hello一致/区域相同/认证一致)</li><li class="pri-2"><span class="priority-badge priority-2">重要</span>RIP华为优先级100，静态60</li><li class="pri-2"><span class="priority-badge priority-2">重要</span>RIP最大15跳，16跳不可达，适用小型网络</li><li class="pri-1"><span class="priority-badge priority-1">了解</span>OSPF Area 0是骨干枢纽，所有非骨干须直连</li></ul>'}
+]},
+
+// ===== 模块3：华为VRP系统命令 =====
+{id:'m3',title:'华为VRP系统命令',icon:'CMD',iconClass:'c3',
+desc:'基础/VLAN/路由/STP/VRRP/ACL+NAT+DHCP 六大类配置命令',
+sections:[
+{id:'m3s1',title:'系统基础命令',type:'codeblock',content:'',codeTexts:[
+'<span class="prompt">&lt;Huawei&gt;</span> system-view            <em style="color:var(--text-muted)">// 进入系统视图</em>',
+'<span class="prompt">[Huawei]</span> sysname wangong            <em style="color:var(--text-muted)">// 修改设备名称</em>',
+'<span class="prompt">[R1]</span> save                          <em style="color:var(--text-muted)">// 保存配置(修改后必须执行，否则重启丢失)</em>',
+'<span class="prompt">[R1]</span> reboot                        <em style="color:var(--text-muted)">// 重启设备(生产环境慎用，需确认已save)</em>',
+'<span class="prompt">[R1]</span> display current-configuration  <em style="color:var(--text-muted)">// 查看当前配置</em>',
+'<span class="prompt">[R1]</span> display ip interface brief     <em style="color:var(--text-muted)">// 查看接口IP摘要</em>',
+'<span class="prompt">[R1]</span> display version               <em style="color:var(--text-muted)">// 查看系统版本</em>',
+'<span class="prompt">[R1]</span> display this                  <em style="color:var(--text-muted)">// 查看当前视图下配置</em>',
+'<span class="prompt">[R1]</span> display clock                 <em style="color:var(--text-muted)">// 查看系统时间</em>',
+'<span class="prompt">[R1]</span> display mac-address            <em style="color:var(--text-muted)">// 查看MAC地址表</em>',
+'<span class="prompt">[R1]</span> reset saved-configuration     <em style="color:var(--text-muted)">// 清除已保存配置</em>'
+]},
+{id:'m3s2',title:'VLAN + Trunk + 链路聚合配置',type:'codeblock',content:'',codeTexts:[
+'<span class="prompt">[SW1]</span> vlan batch 10 to 20                 <em style="color:var(--text-muted)">// 批量创建连续VLAN</em>',
+'<span class="prompt">[SW1-GE0/0/1]</span> port link-type access                   <em style="color:var(--text-muted)">// 接口设为Access模式</em>',
+'<span class="prompt">[SW1-GE0/0/1]</span> port default vlan 100                  <em style="color:var(--text-muted)">// Access口划入VLAN</em>',
+'<span class="prompt">[SW1-GE0/0/2]</span> port link-type trunk                    <em style="color:var(--text-muted)">// 接口设为Trunk模式</em>',
+'<span class="prompt">[SW1-GE0/0/2]</span> port trunk allow-pass vlan 200 all     <em style="color:var(--text-muted)">// Trunk允许VLAN透传</em>',
+'<span class="prompt">[SW1]</span> interface Eth-Trunk 1                     <em style="color:var(--text-muted)">// 创建链路聚合组</em>',
+'<span class="prompt">[SW1-Eth-Trunk1]</span> mode lacp-static                    <em style="color:var(--text-muted)">// 配置LACP静态模式</em>',
+'<span class="prompt">[SW1-GE0/0/3]</span> eth-trunk 1                              <em style="color:var(--text-muted)">// 物理接口加入聚合组</em>',
+'<span class="prompt">[SW1]</span> display vlan                                <em style="color:var(--text-muted)">// 查看VLAN信息</em>',
+'<span class="prompt">[SW1]</span> display eth-trunk                          <em style="color:var(--text-muted)">// 查看Eth-Trunk状态</em>'
+]},
+{id:'m3s3',title:'路由配置命令',type:'codeblock',content:'',codeTexts:[
+'<span class="prompt">[R1]</span> ip route-static 0.0.0.0 0.0.0.0 1.1.1.254   <em style="color:var(--text-muted)">// 配置默认路由</em>',
+'<span class="prompt">[R1]</span> ospf 1 router-id 1.1.1.1                      <em style="color:var(--text-muted)">// 创建OSPF进程+指定Router-ID</em>',
+'<span class="prompt">[R1-ospf-1]</span> area 0                                  <em style="color:var(--text-muted)">// 进入OSPF骨干区域</em>',
+'<span class="prompt">[R1-ospf-1-area-0.0.0.0]</span> network 192.168.10.0 0.0.0.255  <em style="color:var(--text-muted)">// OSPF宣告直连网段(网段+反掩码)</em>',
+'<span class="prompt">[R1]</span> rip                                            <em style="color:var(--text-muted)">// 进入RIP视图</em>',
+'<span class="prompt">[R1-rip-1]</span> version 2                               <em style="color:var(--text-muted)">// 设置RIP版本2</em>',
+'<span class="prompt">[R1-rip-1]</span> network 10.0.0.0                        <em style="color:var(--text-muted)">// RIP宣告网络</em>',
+'<span class="prompt">[R1]</span> display ip routing-table                       <em style="color:var(--text-muted)">// 查看路由表</em>',
+'<span class="prompt">[R1]</span> display ospf peer                               <em style="color:var(--text-muted)">// 查看OSPF邻居</em>'
+]},
+{id:'m3s4',title:'STP配置命令',type:'codeblock',content:'',codeTexts:[
+'<span class="prompt">[SW1]</span> stp mode {stp|rstp|mstp}               <em style="color:var(--text-muted)">// 设置生成树模式</em>',
+'<span class="prompt">[SW1]</span> stp priority 4096                      <em style="color:var(--text-muted)">// 设置桥优先级(步长4096)</em>',
+'<span class="prompt">[SW1]</span> stp root primary                       <em style="color:var(--text-muted)">// 指定为根桥</em>',
+'<span class="prompt">[SW1-GE0/0/1]</span> stp cost 200                             <em style="color:var(--text-muted)">// 设置端口路径开销</em>',
+'<span class="prompt">[SW1-GE0/0/1]</span> stp edged-port enable                   <em style="color:var(--text-muted)">// 配置边缘端口</em>',
+'<span class="prompt">[SW1]</span> display stp brief                         <em style="color:var(--text-muted)">// 查看STP摘要</em>'
+]},
+{id:'m3s5',title:'VRRP配置命令',type:'codeblock',content:'',codeTexts:[
+'<span class="prompt">[R1-GE0/0/0]</span> vrrp vrid 1 virtual-ip 192.168.1.254       <em style="color:var(--text-muted)">// 创建VRRP备份组</em>',
+'<span class="prompt">[R1-GE0/0/0]</span> vrrp vrid 1 priority 120                  <em style="color:var(--text-muted)">// 设置优先级(默认100)</em>',
+'<span class="prompt">[R1-GE0/0/0]</span> vrrp vrid 1 preempt-mode disable          <em style="color:var(--text-muted)">// 关闭抢占</em>',
+'<span class="prompt">[R1-GE0/0/0]</span> vrrp vrid 1 track interface GE0/0/1 reduced 30  <em style="color:var(--text-muted)">// 上行接口跟踪</em>',
+'<span class="prompt">[R1]</span> display vrrp brief                      <em style="color:var(--text-muted)">// 查看VRRP状态</em>'
+]},
+{id:'m3s6',title:'ACL + NAT + DHCP 配置命令（新增重点）',type:'codeblock',content:'',codeTexts:[
+'<span class="prompt">[R1]</span> acl number 2000                           <em style="color:var(--text-muted)">// 创建基本ACL(2000~2999)</em>',
+'<span class="prompt">[R1]</span> acl number 3000                           <em style="color:var(--text-muted)">// 创建高级ACL(3000~3999)</em>',
+'<span class="prompt">[R1-acl-xxx]</span> rule deny protocol 源网段 反掩码 destination 目的IP 反掩码 eq 端口   <em style="color:var(--text-muted)">// 拒绝流量规则</em>',
+'<span class="prompt">[R1-acl-xxx]</span> rule permit protocol 目的IP 反掩码 destination-port eq 端口   <em style="color:var(--text-muted)">// 允许流量规则</em>',
+'<span class="prompt">[R1-GE0/0/0]</span> nat server protocol tcp global 公网IP 端口 inside 内网IP 端口  <em style="color:var(--text-muted)">// NAT Server端口映射</em>',
+'<span class="prompt">[R1]</span> dhcp enable                               <em style="color:var(--text-muted)">// 开启DHCP功能</em>',
+'<span class="prompt">[R1]</span> ip pool wangti                            <em style="color:var(--text-muted)">// 创建DHCP地址池</em>',
+'<span class="prompt">[R1-ip-pool-wangti]</span> network 网段 mask 子网掩码        <em style="color:var(--text-muted)">// 配置地址池网段</em>',
+'<span class="prompt">[R1-ip-pool-wangti]</span> gateway-list 192.168.1.254     <em style="color:var(--text-muted)">// 配置网关</em>',
+'<span class="prompt">[R1-ip-pool-wangti]</span> dns-list 8.8.8.8              <em style="color:var(--text-muted)">// 配置DNS服务器</em>',
+'<span class="prompt">[R1-ip-pool-wangti]</span> lease day 100                  <em style="color:var(--text-muted)">// 配置租期(天)</em>',
+'<span class="prompt">[R1-GE0/0/0]</span> traffic-filter inbound acl 3000       <em style="color:var(--text-muted)">// 接口上应用ACL(入方向)</em>'
+]}
+]},
+// ===== 模块4：主流协议与技术 =====
+{id:'m4',title:'主流协议与技术',icon:'PROTO',iconClass:'c4',
+desc:'GVRP、LACP、VRRP、DHCP中继、ACL、NAT、三层交换机跨VLAN通信',
+sections:[
+{id:'m4s1',title:'GVRP协议',type:'content',content:'<p>GVRP基于GARP协议，跨交换机<strong>动态同步VLAN</strong>，自动注册/注销VLAN信息，简化VLAN配置。</p><ul><li><strong>注册模式</strong>：Normal(正常)、Fixed(静态不可注销)、Forbidden(禁止)</li><li><strong>报文</strong>：Join(注册)、Leave(注销)、LeaveAll</li></ul><div class="tip-block"><strong>注意</strong>：GVRP只在Trunk接口工作，依赖VLAN 1传输协议报文。</div>'},
+{id:'m4s2',title:'LACP链路聚合',type:'content',content:'<p>将多个物理接口捆绑为一个逻辑接口(Eth-Trunk)，实现带宽叠加和链路冗余。</p><ul><li><strong>标准</strong>：IEEE 802.3ad</li><li><strong>优势</strong>：提升链路带宽、链路冗余备份、流量负载分担、自动检测故障切换链路</li><li><strong>最大成员</strong>：8个</li><li><strong>LACP系统优先级</strong>：默认32768，越小越优先</li></ul><div class="tip-block"><strong>适用场景：</strong>高带宽+链路冗余需求 -> 选LACP链路聚合。</div>'},
+{id:'m4s3',title:'LACP vs 手工聚合',type:'table',content:'',tableData:{headers:['对比项','LACP静态聚合','手工负载分担'],rows:[['协议支持','IEEE 802.3ad','无标准协议'],['链路检测','支持(LACPDU心跳)','不支持'],['自动协商','支持','不支持'],['防环能力','强(自动排除故障链路)','弱'],['配置复杂度','较高','较低'],['推荐场景','生产环境，高可靠性要求','简单环境，快速部署']]}},
+{id:'m4s4',title:'VRRP网关冗余',type:'content',content:'<p>VRRP将多台路由器组成一个虚拟路由器，对外提供虚拟IP作网关。<strong>网关故障秒级切换</strong>。</p><ul><li><strong>VRID</strong>：1~255</li><li><strong>Master选举</strong>：优先级高者(默认100)，相同时比IP大者。IP拥有者=255</li><li><strong>抢占模式</strong>：默认开启</li><li><strong>协议号</strong>：112，组播224.0.0.18</li><li><strong>切换时间</strong>：几秒钟</li></ul>'},
+{id:'m4s5',title:'DHCP中继',type:'content',content:'<p>跨网段转发DHCP广播报文，实现多网段共用一台DHCP服务器。</p><ul><li><strong>原理</strong>：DHCP Discover是广播报文(255.255.255.255)，无法跨路由器。中继代理将广播转为单播发送。</li><li><strong>GIADDR</strong>：由中继代理填写，指示客户端所在网段</li><li><strong>DHCP默认租期</strong>：1天；到期未续约自动释放IP</li></ul>'},
+{id:'m4s6',title:'ACL访问控制列表',type:'content',content:'<p>ACL用于报文过滤和流量分类。</p><ul><li><strong>基本ACL</strong>(2000~2999)：仅匹配<strong>源IP</strong></li><li><strong>高级ACL</strong>(3000~3999)：匹配五元组(源/目的IP+端口+协议)</li><li><strong>规则</strong>：按编号从小到大顺序匹配；默认步长5</li><li><strong>调用方向</strong>：<strong>入(inbound)和出(outbound)双向</strong>均可调用</li></ul>'},
+{id:'m4s7',title:'Easy IP vs NAT Server',type:'table',content:'',tableData:{headers:['对比项','Easy IP','NAT Server'],rows:[['用途','多对一，内网上网','一对多，发布内网服务器'],['转换方式','接口IP+端口动态转换','静态映射(内网IP:Port -> 公网IP:Port)'],['流量方向','内网->外网发起','外网->内网主动访问'],['典型场景','企业员工日常办公上网','对外提供Web/邮件服务']]}},
+{id:'m4s8',title:'Access / Trunk / Hybrid 接口对比',type:'table',content:'',tableData:{headers:['对比项','Access','Trunk','Hybrid'],rows:[['所属VLAN','仅一个','允许多个','允许多个'],['收帧处理','打PVID Tag','允许列表内则收','允许列表内则收'],['发帧处理','剥离Tag','匹配PVID则剥离Tag','可配tagged/untagged'],['典型用途','连接终端PC','交换机间互联','灵活VLAN处理场景']]}},
+{id:'m4s9',title:'三层交换机跨VLAN通信（重点问答）',type:'content',content:'<div style="margin-bottom:8px"><span class="priority-badge priority-3">必考</span></div><p><strong>工作原理：</strong>为每个VLAN创建对应的<strong>VLANIF</strong>三层接口作为网关，依靠三层路由转发，实现不同VLAN互通。</p><p><strong>部署优势：</strong></p><ol><li>硬件ASIC转发，转发速率远高于传统路由器</li><li>配置简单，运维成本低</li><li>适配园区网多VLAN、大量终端的场景</li></ol><div class="tip-block"><strong>二层交换机无三层功能，不能直接跨VLAN通信。</strong></div>'},
+{id:'m4s10',title:'二层交换机核心工作原理',type:'content',content:'<ol><li><strong>学习源MAC地址</strong>，生成MAC地址表</li><li><strong>根据目的MAC地址精准转发</strong>数据帧</li><li><strong>隔离冲突域</strong>，泛洪广播帧与未知单播帧</li><li>配合冗余链路，结合<strong>STP防止二层环路</strong></li></ol>'},
+{id:'m4s11',title:'关键速记 —— 协议与技术',type:'content',content:'<ul class="pri-list"><li class="pri-3"><span class="priority-badge priority-3">必考</span>三层交换机通过VLANIF接口实现跨VLAN通信</li><li class="pri-3"><span class="priority-badge priority-3">必考</span>VRRP网关故障秒级切换，实现网关冗余</li><li class="pri-3"><span class="priority-badge priority-3">必考</span>LACP可自动检测故障、切换链路</li><li class="pri-3"><span class="priority-badge priority-3">必考</span>ACL支持入、出双向调用</li><li class="pri-2"><span class="priority-badge priority-2">重要</span>GVRP可动态同步VLAN，简化配置</li><li class="pri-2"><span class="priority-badge priority-2">重要</span>DHCP租期到期未续约，自动释放IP</li><li class="pri-2"><span class="priority-badge priority-2">重要</span>高带宽+链路冗余：选LACP链路聚合</li><li class="pri-1"><span class="priority-badge priority-1">了解</span>DHCP默认IP租期：1天</li></ul>'}
+]},
+
+// ===== 模块5：重点问答（8道大题） =====
+{id:'m5',title:'重点问答（8道大题）',icon:'QA',iconClass:'c5',
+desc:'PDF标注的重点对比/论述大题，考试高频考点',
+sections:[
+{id:'m5s1',title:'Q1：LACP链路聚合 vs 手工聚合',type:'content',content:'<div class="qa-block"><div class="qa-q">核心区别</div><div class="qa-a"><ol><li><strong>手工聚合</strong>：纯静态配置，无协议协商，无法自动检测链路故障</li><li><strong>LACP聚合</strong>：依靠协议报文自动协商，可实时检测链路状态</li></ol></div></div><div class="qa-block"><div class="qa-q">应用价值</div><div class="qa-a"><ol><li>叠加链路带宽，实现<strong>流量负载分担</strong></li><li>链路故障<strong>自动切换</strong>，提供冗余备份</li><li>提升<strong>双核心园区网整体可靠性</strong></li></ol></div></div>'},
+{id:'m5s2',title:'Q2：OSPF邻居建立5个必备条件',type:'content',content:'<ul class="checklist"><li>接口物理、协议状态均Up，且IP属于同一网段</li><li>设备Router-ID唯一不冲突</li><li>Hello报文间隔、死亡时间配置一致</li><li>接口所属OSPF区域号相同</li><li>接口认证配置(密码、模式)完全一致</li></ul>'},
+{id:'m5s3',title:'Q3：三层交换机跨VLAN通信原理+优势',type:'content',content:'<div class="qa-block"><div class="qa-q">工作原理</div><div class="qa-a"><p>为每一个VLAN创建对应的<strong>VLANIF</strong>三层接口作为网关，依靠<strong>三层路由转发</strong>，实现不同VLAN互通。</p></div></div><div class="qa-block"><div class="qa-q">部署优势</div><div class="qa-a"><ol><li><strong>硬件ASIC转发</strong>，转发速率远高于传统路由器</li><li>配置简单，运维成本低</li><li>适配园区网多VLAN、大量终端的场景</li></ol></div></div>'},
+{id:'m5s4',title:'Q4：Easy IP vs NAT Server 区别+分工',type:'content',content:'<div class="qa-block"><div class="qa-q">核心区别</div><div class="qa-a"><ol><li><strong>流量方向</strong>：Easy IP是内网访问外网；NAT Server是外网访问内网</li><li><strong>用途</strong>：Easy IP用于终端共享上网；NAT Server用于发布内网业务服务器</li><li><strong>映射方式</strong>：二者地址转换逻辑不同</li></ol></div></div><div class="qa-block"><div class="qa-q">场景分工</div><div class="qa-a"><ol><li><strong>Easy IP</strong>：供企业员工日常办公上网</li><li><strong>NAT Server</strong>：对内网Web、业务服务器做外网发布</li></ol></div></div>'},
+{id:'m5s5',title:'Q5：RIP协议特点 + 适用场景',type:'content',content:'<div class="qa-block"><div class="qa-q">核心特点</div><div class="qa-a"><ol><li>属于<strong>距离矢量</strong>型动态路由协议</li><li><strong>配置简单</strong>，维护成本低</li><li>以<strong>跳数</strong>作为路由选路度量值</li></ol></div></div><div class="qa-block"><div class="qa-q">适用场景</div><div class="qa-a"><p>仅适用于<strong>规模小、拓扑简单</strong>的小型企业局域网、分支网络。</p></div></div>'},
+{id:'m5s6',title:'Q6：静态路由 & OSPF动态路由 适用场景',type:'content',content:'<div class="qa-block"><div class="qa-q">静态路由</div><div class="qa-a"><p>手动配置，无协议开销，稳定可靠；适合<strong>小型网络、拓扑固定</strong>的场景。</p></div></div><div class="qa-block"><div class="qa-q">OSPF动态路由</div><div class="qa-a"><p>自动学习路由、快速收敛、无路由环路；适合<strong>中大型、拓扑复杂、设备数量多</strong>的园区网。拓扑变更时路由自动收敛，响应速度快；选路更合理。</p></div></div>'},
+{id:'m5s7',title:'Q7：Access / Trunk / Hybrid 三种接口作用',type:'content',content:'<div class="qa-block"><div class="qa-q">Access</div><div class="qa-a"><p>连接PC终端；仅属于一个VLAN，转发无标签帧。</p></div></div><div class="qa-block"><div class="qa-q">Trunk</div><div class="qa-a"><p>交换机之间互联；透传多个VLAN，转发带802.1Q标签帧。</p></div></div><div class="qa-block"><div class="qa-q">Hybrid</div><div class="qa-a"><p>使用灵活，可接终端/交换机；可自定义是否携带VLAN标签转发。</p></div></div>'},
+{id:'m5s8',title:'Q8：二层交换机核心工作原理 & 作用',type:'content',content:'<ol class="step-list"><li><strong>学习源MAC地址</strong>，生成MAC地址表</li><li><strong>根据目的MAC地址精准转发</strong>数据帧</li><li><strong>隔离冲突域</strong>，泛洪广播帧与未知单播帧</li><li>配合冗余链路，结合<strong>STP防止二层环路</strong></li></ol>'}
+]},
+
+// ===== 模块6：重点速记（30条，按优先级分级） =====
+{id:'m6',title:'重点速记（30条必背）',icon:'STAR',iconClass:'c6',
+desc:'按必考/重要/了解三档分级，覆盖PDF所有重点记忆内容',
+sections:[
+{id:'m6s1',title:'必考级（11条）—— 简答/论述高频考点',type:'content',content:'<ul class="pri-list"><li class="pri-3"><span class="priority-badge priority-3">1</span>OSPF是链路状态协议，基本不会产生路由环路</li><li class="pri-3"><span class="priority-badge priority-3">2</span>三层交换机通过VLANIF接口实现跨VLAN三层通信</li><li class="pri-3"><span class="priority-badge priority-3">3</span>VRRP网关故障可秒级切换，实现网关冗余</li><li class="pri-3"><span class="priority-badge priority-3">4</span>LACP链路聚合可自动检测故障、切换链路</li><li class="pri-3"><span class="priority-badge priority-3">5</span>组播MAC地址只能作为目的地址，不能做源MAC</li><li class="pri-3"><span class="priority-badge priority-3">6</span>划分VLAN可缩小广播域，提升网络安全性</li><li class="pri-3"><span class="priority-badge priority-3">7</span>静态路由手动配置，无协议开销，适合小型网络</li><li class="pri-3"><span class="priority-badge priority-3">8</span>华为路由优先级：数值越小，优先级越高</li><li class="pri-3"><span class="priority-badge priority-3">9</span>ACL支持入、出双向调用</li><li class="pri-3"><span class="priority-badge priority-3">10</span>二层交换机无三层功能，不能直接跨VLAN通信</li><li class="pri-3"><span class="priority-badge priority-3">11</span>STP只能破除环路，无法屏蔽所有广播流量</li></ul>'},
+{id:'m6s2',title:'重要级（9条）—— 选择/填空高频考点',type:'content',content:'<ul class="pri-list"><li class="pri-2"><span class="priority-badge priority-2">12</span>DHCP租期到期未续约，会自动释放IP地址</li><li class="pri-2"><span class="priority-badge priority-2">13</span>GVRP可动态同步VLAN，简化配置</li><li class="pri-2"><span class="priority-badge priority-2">14</span>集线器(Hub)工作在物理层，不能隔离冲突域、广播域</li><li class="pri-2"><span class="priority-badge priority-2">15</span>高带宽+链路冗余：选LACP链路聚合</li><li class="pri-2"><span class="priority-badge priority-2">16</span>不属于路由度量值：MAC地址(度量值=跳数/带宽/开销)</li><li class="pri-2"><span class="priority-badge priority-2">17</span>不属于三层设备：集线器</li><li class="pri-2"><span class="priority-badge priority-2">18</span>不属于二层环路危害：路由收敛慢</li><li class="pri-2"><span class="priority-badge priority-2">19</span>连接PC终端的交换机接口模式：Access</li><li class="pri-2"><span class="priority-badge priority-2">20</span>动态路由协议：RIP(静态/默认/直连均为静态路由)</li></ul>'},
+{id:'m6s3',title:'了解级（10条）—— 基础知识点',type:'content',content:'<ul class="pri-list"><li class="pri-1"><span class="priority-badge priority-1">21</span>交换机默认转发方式：存储转发</li><li class="pri-1"><span class="priority-badge priority-1">22</span>华为交换机默认二层环网协议：MSTP</li><li class="pri-1"><span class="priority-badge priority-1">23</span>VRRP主备切换时间：几秒钟</li><li class="pri-1"><span class="priority-badge priority-1">24</span>DHCP默认IP租期：1天</li><li class="pri-1"><span class="priority-badge priority-1">25</span>VLAN ID最大有效值：4094</li><li class="pri-1"><span class="priority-badge priority-1">26</span>路由器转发数据核心依据：路由表</li><li class="pri-1"><span class="priority-badge priority-1">27</span>交换机默认VLAN编号：1</li><li class="pri-1"><span class="priority-badge priority-1">28</span>以太网三种传输方式：单播、广播、组播</li><li class="pri-1"><span class="priority-badge priority-1">29</span>物理层设备/仅放大信号：集线器(Hub)</li><li class="pri-1"><span class="priority-badge priority-1">30</span>查看系统时间命令：display clock</li></ul>'}
+]}
+],
+/* ---- 命令速查表 ---- */
+commands:[
+{group:'系统基础',items:[
+{cmd:'system-view',desc:'进入系统视图(用户->系统)',view:'用户视图'},
+{cmd:'sysname <name>',desc:'修改设备名称',view:'系统视图'},
+{cmd:'save',desc:'保存当前配置(修改后必须执行)',view:'用户视图'},
+{cmd:'reboot',desc:'重启设备(生产环境慎用，需已save)',view:'用户视图'},
+{cmd:'display current-configuration',desc:'查看当前配置',view:'任意'},
+{cmd:'display ip interface brief',desc:'查看接口IP摘要',view:'任意'},
+{cmd:'display version',desc:'查看版本信息',view:'任意'},
+{cmd:'display clock',desc:'查看系统时间',view:'任意'},
+{cmd:'display mac-address',desc:'查看MAC地址表',view:'任意'},
+{cmd:'display this',desc:'查看当前视图下配置',view:'任意'}
+]},
+{group:'VLAN + Trunk + 链路聚合',items:[
+{cmd:'vlan batch <start> to <end>',desc:'批量创建连续VLAN',view:'系统视图'},
+{cmd:'port link-type access',desc:'接口设为Access模式',view:'接口视图'},
+{cmd:'port default vlan <id>',desc:'Access口划入VLAN',view:'接口视图'},
+{cmd:'port link-type trunk',desc:'接口设为Trunk模式',view:'接口视图'},
+{cmd:'port trunk allow-pass vlan <list>',desc:'Trunk口允许VLAN透传',view:'接口视图'},
+{cmd:'interface Eth-Trunk <id>',desc:'创建链路聚合组',view:'系统视图'},
+{cmd:'mode lacp-static',desc:'配置LACP静态模式',view:'Eth-Trunk视图'},
+{cmd:'eth-trunk <id>',desc:'物理接口加入聚合组',view:'物理接口视图'},
+{cmd:'display vlan',desc:'查看VLAN信息',view:'任意'},
+{cmd:'display eth-trunk',desc:'查看Eth-Trunk状态',view:'任意'}
+]},
+{group:'路由配置',items:[
+{cmd:'ip route-static 0.0.0.0 0.0.0.0 <next>',desc:'配置默认路由',view:'系统视图'},
+{cmd:'ospf <id> router-id <rid>',desc:'创建OSPF进程+指定Router-ID',view:'系统视图'},
+{cmd:'area 0',desc:'进入OSPF骨干区域',view:'OSPF视图'},
+{cmd:'network <ip> <wildcard>',desc:'宣告OSPF直连网段(网段+反掩码)',view:'OSPF区域视图'},
+{cmd:'rip',desc:'进入RIP视图',view:'系统视图'},
+{cmd:'version 2',desc:'设置RIP版本2',view:'RIP视图'},
+{cmd:'network <net>',desc:'RIP宣告网络',view:'RIP视图'},
+{cmd:'display ip routing-table',desc:'查看IP路由表',view:'任意'},
+{cmd:'display ospf peer',desc:'查看OSPF邻居状态',view:'任意'}
+]},
+{group:'STP配置',items:[
+{cmd:'stp mode {stp|rstp|mstp}',desc:'设置生成树模式',view:'系统视图'},
+{cmd:'stp priority <val>',desc:'设置桥优先级(步长4096)',view:'系统视图'},
+{cmd:'stp root primary',desc:'指定为根桥',view:'系统视图'},
+{cmd:'stp cost <val>',desc:'设置端口路径开销',view:'接口视图'},
+{cmd:'stp edged-port enable',desc:'配置边缘端口',view:'接口视图'},
+{cmd:'display stp brief',desc:'查看STP状态摘要',view:'任意'}
+]},
+{group:'VRRP配置',items:[
+{cmd:'vrrp vrid <id> virtual-ip <ip>',desc:'创建VRRP备份组',view:'接口视图'},
+{cmd:'vrrp vrid <id> priority <p>',desc:'设置VRRP优先级(默认100)',view:'接口视图'},
+{cmd:'vrrp vrid <id> preempt-mode disable',desc:'关闭抢占模式',view:'接口视图'},
+{cmd:'vrrp vrid <id> track if <if> reduced <n>',desc:'上行接口跟踪',view:'接口视图'},
+{cmd:'display vrrp brief',desc:'查看VRRP状态',view:'任意'}
+]},
+{group:'ACL + NAT + DHCP',items:[
+{cmd:'acl number <num>',desc:'创建ACL(基本2000~2999/高级3000~3999)',view:'系统视图'},
+{cmd:'rule deny protocol <src> <smask> dest <dip> <dmask> eq <port>',desc:'拒绝流量规则(高级ACL)',view:'ACL视图'},
+{cmd:'rule permit protocol <dip> <dmask> destination-port eq <port>',desc:'允许流量规则(高级ACL)',view:'ACL视图'},
+{cmd:'nat server protocol tcp global <ip> <port> inside <ip> <port>',desc:'NAT Server端口映射',view:'接口视图'},
+{cmd:'dhcp enable',desc:'开启DHCP功能',view:'系统视图'},
+{cmd:'ip pool <name>',desc:'创建DHCP地址池',view:'系统视图'},
+{cmd:'network <seg> mask <mask>',desc:'配置地址池网段',view:'地址池视图'},
+{cmd:'gateway-list <ip>',desc:'配置网关',view:'地址池视图'},
+{cmd:'dns-list <ip>',desc:'配置DNS服务器',view:'地址池视图'},
+{cmd:'lease day <n>',desc:'配置租期(天)',view:'地址池视图'},
+{cmd:'traffic-filter inbound acl <n>',desc:'接口应用ACL(入方向)',view:'接口视图'}
+]}
+],
+/* ---- 翻转卡片（15张，考试高频题） ---- */
+flashcards:[
+{id:'fc1',cat:'协议',q:'RIP协议使用什么传输层协议和端口？最大跳数是多少？',a:'UDP协议，端口号520。最大跳数为15跳，16跳视为不可达。'},
+{id:'fc2',cat:'概念',q:'OSI七层模型从下到上的顺序是什么？',a:'物理层->数据链路层->网络层->传输层->会话层->表示层->应用层。记忆：物数网传会表应'},
+{id:'fc3',cat:'协议',q:'OSPF使用什么协议号？五种报文分别是什么？',a:'IP协议号89。五种报文：Hello、DD(数据库描述)、LSR(链路状态请求)、LSU(链路状态更新)、LSAck(确认)。'},
+{id:'fc4',cat:'概念',q:'STP中根桥选举的规则是什么？',a:'比较桥ID(BID=优先级+MAC地址)，值越小越优。默认优先级32768，步长4096。先比优先级，相同则比MAC地址。'},
+{id:'fc5',cat:'概念',q:'STP端口状态从Blocking到Forwarding需要经历哪些阶段？',a:'Disabled -> Blocking(20s) -> Listening(15s) -> Learning(15s) -> Forwarding。总收敛时间约50秒。'},
+{id:'fc6',cat:'对比',q:'Access接口和Trunk接口的核心区别是什么？',a:'Access只属一个VLAN，收发无Tag帧，接终端PC；Trunk允许多VLAN通过，收发带802.1Q Tag帧，交换机间互联。'},
+{id:'fc7',cat:'协议',q:'VRRP中Master选举的依据是什么？',a:'优先级高者当选(0~255，默认100)。IP拥有者=255。优先级相同时，接口IP大者当选。'},
+{id:'fc8',cat:'概念',q:'交换机收到未知单播帧时如何处理？',a:'泛洪(Flooding)——向除接收端口外的所有同VLAN端口转发。同时将源MAC学习到MAC表中。'},
+{id:'fc9',cat:'协议',q:'DHCP中继代理的作用是什么？核心字段是什么？',a:'将DHCP广播转为单播跨网段发送给DHCP服务器。核心字段GIADDR(网关IP地址)，由中继代理填写。'},
+{id:'fc10',cat:'概念',q:'OSPF中Router ID的选举顺序是什么？',a:'1.手动指定 > 2.Loopback接口最大IP > 3.物理接口最大IP'},
+{id:'fc11',cat:'判断',q:'RIPv2是距离矢量协议，OSPF是链路状态协议。OSPF收敛速度比RIP快。',a:'正确。RIP逐跳传播，收敛慢；OSPF泛洪LSA全网同步，SPF独立计算，收敛更快，基本无环路。'},
+{id:'fc12',cat:'判断',q:'基本ACL(2000~2999)只能匹配源IP地址，不能匹配目的IP或端口号。',a:'正确。基本ACL仅检查源IP。高级ACL(3000~3999)可匹配五元组(源/目的IP+端口+协议)。'},
+{id:'fc13',cat:'判断',q:'LACP链路聚合的Actor端由接口IP地址大的设备担任。',a:'错误。Actor端由LACP系统优先级决定(越小越优先，默认32768)，相同则比较MAC地址小者。'},
+{id:'fc14',cat:'概念',q:'华为VRP中，路由优先级从高到低排列？',a:'直连(0) > OSPF内部(10) > 静态(60) > RIP(100)。数值越小优先级越高。'},
+{id:'fc15',cat:'概念',q:'什么是"水平分割"？在哪种场景下发挥作用？',a:'距离矢量协议的防环机制：从某接口学到的路由不再从该接口发送。主要在RIP中防止路由环路。'},
+
+// ===== 新增35条卡片 =====
+{id:'fc16',cat:'概念',q:'以太网帧的最小和最大长度分别是多少？',a:'最小64字节，最大1518字节（不含前导码和SFD）。不足46字节需填充。'},
+{id:'fc17',cat:'概念',q:'802.1Q标签占多少字节？VLAN ID占多少位？有效范围？',a:'802.1Q标签占4字节。VLAN ID占12位，有效范围1~4094（0和4095保留），最大有效值4094。'},
+{id:'fc18',cat:'概念',q:'以太网有哪三种传输方式？组播MAC能作源地址吗？',a:'单播、广播、组播。组播MAC地址只能作为目的地址，不能做源MAC。'},
+{id:'fc19',cat:'概念',q:'交换机默认VLAN编号是多少？交换机默认转发方式是什么？',a:'交换机默认VLAN编号是1。默认转发方式为存储转发。'},
+{id:'fc20',cat:'概念',q:'二层环路有哪些危害？（多选常考）',a:'广播风暴、MAC地址漂移、帧重复。注意：路由收敛慢不属于二层环路危害。'},
+{id:'fc21',cat:'概念',q:'集线器(Hub)工作在哪一层？能否隔离冲突域和广播域？',a:'集线器工作在物理层，仅放大信号，不能隔离冲突域和广播域。'},
+{id:'fc22',cat:'概念',q:'冲突域和广播域分别由什么设备隔离？',a:'交换机隔离冲突域(每个端口一个冲突域)；路由器隔离冲突域和广播域(不转发广播)。集线器两者都不能隔离。'},
+{id:'fc23',cat:'概念',q:'路由器转发数据的核心依据是什么？',a:'路由表。路由器根据目的IP地址查询路由表，按最长匹配原则选择最优路径转发。'},
+{id:'fc24',cat:'概念',q:'STP根端口如何选举？（三步比较）',a:'1.到根桥的RPC(根路径开销)最小；2.开销一致则比较对端桥ID(越小越优)；3.仍一致则比较对端端口ID(越小越优)。'},
+{id:'fc25',cat:'概念',q:'STP指定端口如何选举？（三步比较）',a:'1.该网段内设备到根桥路径开销最小；2.开销一致则比较本端桥ID；3.仍一致则比较本端端口ID。'},
+{id:'fc26',cat:'概念',q:'RSTP相比STP有何改进？MSTP有什么特点？',a:'RSTP(802.1w)收敛速度从50秒缩短到秒级，端口状态合并为3种。MSTP(802.1s)支持多实例，不同VLAN映射到不同生成树，实现负载分担。'},
+{id:'fc27',cat:'概念',q:'以太网的防冲突机制是什么？',a:'CSMA/CD（载波监听多路访问/冲突检测）。发送前先监听，发送中检测冲突。'},
+{id:'fc28',cat:'协议',q:'RIP协议的特点和适用场景是什么？',a:'特点：距离矢量协议，配置简单，以跳数为度量。适用场景：仅适用于规模小、拓扑简单的小型企业局域网和分支网络。'},
+{id:'fc29',cat:'协议',q:'RIP的防环机制有哪些？',a:'1.水平分割：从某接口学到的路由不再从该接口发出；2.毒性反转：将不可达路由以度量值16通告；3.触发更新：拓扑变化时立即发送更新。'},
+{id:'fc30',cat:'协议',q:'OSPF邻居建立需要满足哪5个条件？',a:'1.接口Up且IP同段；2.Router-ID唯一；3.Hello间隔/死亡时间一致；4.区域号相同；5.认证配置(密码/模式)一致。'},
+{id:'fc31',cat:'协议',q:'OSPF的DR/BDR如何选举？',a:'比较接口优先级(默认1，0不参与)，优先级高的当选DR；优先级相同则比较Router ID，大的当选。DRother只与DR/BDR建立邻接关系。'},
+{id:'fc32',cat:'协议',q:'OSPF骨干区域Area 0的作用是什么？',a:'是整个OSPF网络的核心枢纽。所有非骨干区域必须直连Area 0，防止路由环路，汇总路由信息，保障全网收敛。'},
+{id:'fc33',cat:'协议',q:'OSPF中Cost(开销)如何计算？',a:'Cost = 参考带宽(默认100Mbps) / 接口带宽。带宽越大Cost越小，路径越优。可通过bandwidth-reference命令修改参考带宽。'},
+{id:'fc34',cat:'协议',q:'VRRP的作用是什么？切换时间多长？',a:'实现网关冗余备份，多台路由器组成虚拟路由器对外提供虚拟IP。主备切换时间仅几秒钟，实现秒级故障恢复。'},
+{id:'fc35',cat:'协议',q:'GVRP协议的作用和工作限制是什么？',a:'跨交换机动态同步VLAN配置，自动注册/注销VLAN。限制：只在Trunk接口上工作，依赖VLAN 1传输协议报文。'},
+{id:'fc36',cat:'协议',q:'链路聚合(LACP)有哪些优势？',a:'1.叠加链路带宽，流量负载分担；2.链路故障自动检测切换，冗余备份；3.提升网络可靠性，避免单点故障。'},
+{id:'fc37',cat:'协议',q:'DHCP中继的必要性是什么？',a:'DHCP Discover是广播报文(255.255.255.255)，无法跨三层/VLAN转发。DHCP中继将广播转为单播发送，实现多网段共用一台DHCP服务器。'},
+{id:'fc38',cat:'协议',q:'三层交换机如何实现跨VLAN通信？有什么优势？',a:'为每个VLAN创建VLANIF三层接口作为网关，通过三层路由转发实现互通。优势：硬件ASIC转发速率高；配置简单；适配园区网多终端场景。'},
+{id:'fc39',cat:'命令',q:'华为VRP中如何配置默认路由？',a:'[R1] ip route-static 0.0.0.0 0.0.0.0 <下一跳IP>。将所有未知流量指向运营商网关，简化配置，实现全网访问互联网。'},
+{id:'fc40',cat:'命令',q:'华为VRP中如何创建OSPF进程并宣告网段？',a:'[R1] ospf 1 router-id 1.1.1.1\n[R1-ospf-1] area 0\n[R1-ospf-1-area-0.0.0.0] network 192.168.10.0 0.0.0.255\n注意：宣告需用反掩码(通配符掩码)。'},
+{id:'fc41',cat:'命令',q:'华为VRP中NAT Server端口映射命令是什么？',a:'[R1-GE0/0/0] nat server protocol tcp global <公网IP> <端口> inside <内网IP> <端口>。将内网服务器映射到公网，供外网访问。'},
+{id:'fc42',cat:'命令',q:'华为VRP中DHCP地址池的完整配置步骤？',a:'dhcp enable -> ip pool <名称> -> network <网段> mask <掩码> -> gateway-list <IP> -> dns-list <IP> -> lease day <天数>。'},
+{id:'fc43',cat:'命令',q:'华为VRP中如何创建链路聚合(Eth-Trunk)？',a:'[SW1] interface Eth-Trunk 1\n[SW1-Eth-Trunk1] mode lacp-static\n[SW1-GE0/0/3] eth-trunk 1\n将物理接口加入聚合组，实现带宽叠加和链路冗余。'},
+{id:'fc44',cat:'判断',q:'华为交换机默认二层环网协议是STP，不是MSTP。',a:'错误。华为交换机默认二层环网协议是MSTP（多生成树协议）。'},
+{id:'fc45',cat:'判断',q:'DHCP租期到期未续约，IP地址会被自动释放。',a:'正确。DHCP默认租期1天，到期后若客户端未续约，服务器自动回收IP地址分配给其他设备。'},
+{id:'fc46',cat:'判断',q:'不属于三层设备的是交换机。',a:'错误。不属于三层设备的是集线器(Hub)。路由器、三层交换机、防火墙均为三层设备。'},
+{id:'fc47',cat:'判断',q:'不属于路由度量值的是MAC地址。',a:'正确。路由度量值包括跳数(RIP)、带宽、开销(OSPF Cost)、延迟等。MAC地址是二层寻址标识，非路由度量值。'},
+{id:'fc48',cat:'判断',q:'Access接口连接交换机，Trunk接口连接PC终端。',a:'错误。Access接口连接PC终端，只属于一个VLAN；Trunk接口用于交换机之间互联，透传多个VLAN。'},
+{id:'fc49',cat:'判断',q:'静态路由属于动态路由协议，能自动适应拓扑变化。',a:'错误。静态路由是手动配置的，不会自动适应拓扑变化。动态路由协议是RIP、OSPF等，能自动学习和收敛。'},
+{id:'fc50',cat:'判断',q:'ACL只能在接口的入(inbound)方向调用。',a:'错误。ACL支持入(inbound)和出(outbound)两个方向调用，可根据需要灵活配置过滤方向。'}
+]
+};
+
+/* ================================================================
+   状态管理
+   ================================================================ */
+const STORAGE_KEY_PROGRESS = 'rsw_progress';
+const STORAGE_KEY_THEME = 'rsw_theme';
+let currentView = 'home', currentModuleId = null, currentSearchQuery = '', searchResults = [];
+let progressData = {};
+
+function loadProgress() {
+  try { progressData = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS)) || {}; }
+  catch(e) { progressData = {}; }
+}
+function saveProgress() {
+  localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progressData));
+}
+function getProgress(sectionId) { return progressData[sectionId] || 0; }
+function cycleProgress(sectionId) {
+  var cur = getProgress(sectionId);
+  var next = (cur + 1) % 3;
+  progressData[sectionId] = next;
+  saveProgress();
+  return next;
+}
+
+
+
+/* ================================================================
+   搜索系统
+   ================================================================ */
+var searchIndex = null;
+function buildSearchIndex() {
+  var index = [];
+  APP_DATA.modules.forEach(function(mod) {
+    mod.sections.forEach(function(sec) {
+      var text = sec.title;
+      if (sec.content) text += ' ' + sec.content.replace(/<[^>]+>/g, ' ');
+      if (sec.codeTexts) text += ' ' + sec.codeTexts.join(' ');
+      index.push({ moduleId: mod.id, moduleTitle: mod.title, sectionId: sec.id, title: sec.title, text: text });
+    });
+  });
+  APP_DATA.commands.forEach(function(grp) {
+    grp.items.forEach(function(item) {
+      index.push({ moduleId: 'commands', moduleTitle: '命令速查', sectionId: 'cmd_' + item.cmd, title: item.cmd, text: item.cmd + ' ' + item.desc + ' ' + (item.view || '') });
+    });
+  });
+  APP_DATA.flashcards.forEach(function(fc) {
+    index.push({ moduleId: 'flashcards', moduleTitle: '知识卡片', sectionId: fc.id, title: fc.q, text: fc.q + ' ' + fc.a });
+  });
+  return index;
+}
+function doSearch(query) {
+  if (!searchIndex) searchIndex = buildSearchIndex();
+  var q = query.toLowerCase().trim();
+  if (!q) { searchResults = []; return; }
+  searchResults = searchIndex.filter(function(item) {
+    return item.title.toLowerCase().indexOf(q) >= 0 || item.text.toLowerCase().indexOf(q) >= 0;
+  }).slice(0, 30);
+}
+function highlightText(text, query) {
+  if (!query) return text;
+  var escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp('(' + escaped + ')', 'gi'), '<mark>$1</mark>');
+}
+function renderSearchResults() {
+  var container = document.getElementById('searchResults');
+  var query = currentSearchQuery;
+  if (!query || searchResults.length === 0) {
+    container.innerHTML = query ? '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:15px">未找到匹配内容</div>' : '';
+    return;
+  }
+  container.innerHTML = searchResults.map(function(r) {
+    var excerpt = r.text.replace(/<[^>]+>/g, '').substring(0, 120);
+    return '<div class="search-result-item" data-mid="'+r.moduleId+'" data-sid="'+r.sectionId+'">' +
+      '<div class="result-title">'+highlightText(r.title, query)+'</div>' +
+      '<div class="result-excerpt">'+highlightText(excerpt, query)+'</div>' +
+      '<div class="result-module">'+r.moduleTitle+'</div></div>';
+  }).join('');
+  container.querySelectorAll('.search-result-item').forEach(function(el) {
+    el.addEventListener('click', function() {
+      var mid = this.getAttribute('data-mid');
+      var sid = this.getAttribute('data-sid');
+      closeSearch();
+      if (mid === 'commands') {
+        navigateTo('commands');
+        setTimeout(function() {
+          var ce = document.getElementById('cmd_' + sid.replace('cmd_', ''));
+          if (ce) {
+            ce.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            ce.classList.add('open');
+            var body = ce.querySelector('.cmd-card-body');
+            if (body) body.style.maxHeight = body.scrollHeight + 'px';
+          }
+        }, 400);
+      } else if (mid === 'flashcards') {
+        navigateTo('flashcards');
+        setTimeout(function() {
+          var idx = -1;
+          for (var i = 0; i < APP_DATA.flashcards.length; i++) { if (APP_DATA.flashcards[i].id === sid) { idx = i; break; } }
+          if (idx >= 0) { flashcardIndex = idx; updateFlashcardContent(); }
+        }, 400);
+      } else {
+        navigateTo('module', mid);
+        setTimeout(function() {
+          var el2 = document.getElementById('sec_' + sid);
+          if (el2) el2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 400);
+      }
+    });
+  });
+}
+
+/* ================================================================
+   导航
+   ================================================================ */
+function navigateTo(view, moduleId) {
+  currentView = view;
+  currentModuleId = moduleId || null;
+  var main = document.getElementById('appMain');
+  main.innerHTML = '';
+  main.classList.remove('fade-in');
+  void main.offsetWidth;
+  main.classList.add('fade-in');
+  switch (view) {
+    case 'home': renderHome(main); break;
+    case 'module': renderModule(main, moduleId); break;
+    case 'commands': renderCommands(main); break;
+    case 'compare': renderCompare(main); break;
+    case 'flashcards': renderFlashcardsView(main); break;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ================================================================
+   首页
+   ================================================================ */
+function renderHome(container) {
+  var html = '<div class="home-hero"><h2>路由交换技术期末复习 —— 6大模块全覆盖</h2></div>';
+  html += '<div class="module-grid">';
+  var icons = ['&#9776;', '&#8661;', '&#9000;', '&#9881;', '&#9998;', '&#9733;'];
+  APP_DATA.modules.forEach(function(mod, i) {
+    var total = mod.sections.length;
+    var mastered = 0;
+    mod.sections.forEach(function(s) { if (getProgress(s.id) === 2) mastered++; });
+    html += '<div class="module-card" data-module-id="' + mod.id + '">' +
+      '<div class="module-card-icon ' + mod.iconClass + '">' + (icons[i] || '&#9679;') + '</div>' +
+      '<div class="module-card-body">' +
+        '<h3>' + mod.title + '</h3>' +
+        '<p>' + mod.desc + '</p>' +
+      '</div>' +
+      '<span class="module-card-arrow">&#8250;</span>' +
+    '</div>';
+  });
+  html += '</div>';
+  html += '<div class="quick-links"><h3>快捷工具</h3><div class="quick-grid">' +
+    '<button class="quick-btn" data-nav="commands"><span class="q-icon">&#9000;</span><span class="q-label">命令速查</span></button>' +
+    '<button class="quick-btn" data-nav="compare"><span class="q-icon">&#9776;</span><span class="q-label">对比表格</span></button>' +
+    '<button class="quick-btn" data-nav="flashcards"><span class="q-icon">&#9986;</span><span class="q-label">翻转卡片</span></button>' +
+    '</div></div>';
+  container.innerHTML = html;
+  container.querySelectorAll('.module-card').forEach(function(card) {
+    card.addEventListener('click', function() { navigateTo('module', this.getAttribute('data-module-id')); });
+  });
+  container.querySelectorAll('.quick-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() { navigateTo(this.getAttribute('data-nav')); });
+  });
+}
+
+/* ================================================================
+   模块详情
+   ================================================================ */
+function renderModule(container, moduleId) {
+  var mod = null;
+  for (var i = 0; i < APP_DATA.modules.length; i++) { if (APP_DATA.modules[i].id === moduleId) { mod = APP_DATA.modules[i]; break; } }
+  if (!mod) { navigateTo('home'); return; }
+  var html = '<div class="module-header"><h2>' + mod.title + '</h2><p>' + mod.desc + '</p></div>';
+  mod.sections.forEach(function(sec) {
+    html += '<div class="section-group">';
+    html += '<div class="knowledge-card" id="sec_' + sec.id + '">';
+    html += '<div class="kc-content">';
+    html += '<div class="section-title"><span class="st-icon">&#9679;</span>' + sec.title + '</div>';
+    if (sec.type === 'content') {
+      html += sec.content;
+    } else if (sec.type === 'codeblock') {
+      if (sec.codeTexts) html += sec.codeTexts.map(function(t) { return '<div class="code-block">' + t + '</div>'; }).join('');
+    } else if (sec.type === 'table') {
+      if (sec.tableData) html += renderTableHTML(sec.tableData);
+    }
+    html += '</div>';
+    html += renderProgressDot(sec.id);
+    html += '</div></div>';
+  });
+  container.innerHTML = html;
+  container.querySelectorAll('.progress-dot').forEach(function(dot) {
+    dot.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var sid = this.getAttribute('data-section-id');
+      var state = cycleProgress(sid);
+      updateProgressDot(this, state);
+    });
+  });
+  // 勾选清单事件
+  container.querySelectorAll('.checklist li').forEach(function(li) {
+    li.addEventListener('click', function() {
+      this.classList.toggle('checked');
+      var checked = this.classList.contains('checked');
+      var key = 'chk_' + this.textContent.trim().substring(0, 20);
+      var chkData = {};
+      try { chkData = JSON.parse(localStorage.getItem('rsw_checklist') || '{}'); } catch(e) {}
+      chkData[key] = checked;
+      localStorage.setItem('rsw_checklist', JSON.stringify(chkData));
+    });
+  });
+  // 恢复勾选清单状态
+  var chkData = {};
+  try { chkData = JSON.parse(localStorage.getItem('rsw_checklist') || '{}'); } catch(e) {}
+  container.querySelectorAll('.checklist li').forEach(function(li) {
+    var key = 'chk_' + li.textContent.trim().substring(0, 20);
+    if (chkData[key]) li.classList.add('checked');
+  });
+}
+
+function renderTableHTML(td) {
+  var html = '<div class="table-wrap"><table class="compare-table"><thead><tr>';
+  td.headers.forEach(function(h) { html += '<th>' + h + '</th>'; });
+  html += '</tr></thead><tbody>';
+  td.rows.forEach(function(row) {
+    html += '<tr>';
+    row.forEach(function(cell) { html += '<td>' + cell + '</td>'; });
+    html += '</tr>';
+  });
+  html += '</tbody></table></div>';
+  return html;
+}
+function renderProgressDot(sectionId) {
+  var state = getProgress(sectionId);
+  var cls = '';
+  if (state === 1) cls = ' state-seen';
+  else if (state === 2) cls = ' state-mastered';
+  return '<div class="progress-dot' + cls + '" data-section-id="' + sectionId + '" title="点击切换（未看/看过/已掌握）"></div>';
+}
+function updateProgressDot(el, state) {
+  el.className = 'progress-dot';
+  if (state === 1) el.classList.add('state-seen');
+  else if (state === 2) el.classList.add('state-mastered');
+}
+
+/* ================================================================
+   命令速查表
+   ================================================================ */
+function renderCommands(container) {
+  var html = '<div class="commands-view">';
+  APP_DATA.commands.forEach(function(grp) {
+    html += '<div class="command-group">';
+    html += '<div class="cmd-group-title">' + grp.group + ' <span class="cmd-group-count">(' + grp.items.length + '条)</span></div>';
+    grp.items.forEach(function(item) {
+      var cmdId = 'cmd_' + item.cmd;
+      html += '<div class="cmd-card" id="' + cmdId + '">';
+      html += '<div class="cmd-card-header"><span class="cmd-name">' + item.cmd + '</span><span class="cmd-expand">&#9660;</span></div>';
+      html += '<div class="cmd-card-body"><div class="cmd-card-body-inner">';
+      html += '<p>' + item.desc + '</p>';
+      html += '<p style="margin-top:6px;font-size:13px;color:var(--text-muted)">视图：' + item.view + '</p>';
+      html += '</div></div></div>';
+    });
+    html += '</div>';
+  });
+  html += '</div>';
+  container.innerHTML = html;
+  container.querySelectorAll('.cmd-card-header').forEach(function(header) {
+    header.addEventListener('click', function() {
+      var card = this.closest('.cmd-card');
+      var body = card.querySelector('.cmd-card-body');
+      if (card.classList.contains('open')) {
+        card.classList.remove('open');
+        body.style.maxHeight = '0';
+      } else {
+        card.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+}
+
+/* ================================================================
+   对比表格
+   ================================================================ */
+function renderCompare(container) {
+  var html = '<div class="compare-view">';
+  APP_DATA.modules.forEach(function(mod) {
+    mod.sections.filter(function(s) { return s.type === 'table'; }).forEach(function(sec) {
+      html += '<div class="compare-section"><h3>' + sec.title + '</h3>' + renderTableHTML(sec.tableData) + '</div>';
+    });
+  });
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+/* ================================================================
+   翻转卡片
+   ================================================================ */
+var flashcardIndex = 0, flashcardFlipped = false;
+var touchStartX = 0, touchStartY = 0;
+var currentFilteredFlashcards = [];
+
+function renderFlashcardsView(container) {
+  flashcardIndex = 0; flashcardFlipped = false;
+  try {
+    var saved = parseInt(localStorage.getItem('rsw_fc_idx'));
+    if (!isNaN(saved) && saved >= 0 && saved < APP_DATA.flashcards.length) flashcardIndex = saved;
+  } catch(e) {}
+
+  var html = '<div class="flashcards-view">';
+  var cats = [];
+  APP_DATA.flashcards.forEach(function(fc) { if (cats.indexOf(fc.cat) < 0) cats.push(fc.cat); });
+  html += '<div class="flashcard-filter">';
+  html += '<button class="flashcard-filter-btn active" data-cat="all">全部</button>';
+  cats.forEach(function(c) { html += '<button class="flashcard-filter-btn" data-cat="' + c + '">' + c + '</button>'; });
+  html += '</div>';
+  html += '<div class="flashcard-nav"><span class="flashcard-counter" id="fcCounter"></span></div>';
+  html += '<div class="flashcard-container" id="flashcardContainer">';
+  html += '<div class="flashcard" id="flashcardEl">';
+  html += '<div class="flashcard-face flashcard-front"><span class="fc-label">问题</span><span class="fc-question" id="fcQuestion"></span></div>';
+  html += '<div class="flashcard-face flashcard-back"><span class="fc-label">答案</span><span class="fc-answer" id="fcAnswer"></span></div>';
+  html += '</div></div>';
+  html += '<div class="fc-tip">点击卡片翻转看答案 | 左右滑动切换卡片</div>';
+  html += '<div class="fc-swipe-area">';
+  html += '<button class="fc-nav-btn" id="fcPrev">&larr;</button>';
+  html += '<button class="fc-nav-btn" id="fcNext">&rarr;</button>';
+  html += '</div>';
+  html += '<div class="fc-progress-dots" id="fcDots"></div></div>';
+  container.innerHTML = html;
+
+  updateFlashcardContent();
+  document.getElementById('flashcardEl').addEventListener('click', flipCard);
+  document.getElementById('fcPrev').addEventListener('click', function() {
+    flashcardFlipped = false;
+    flashcardIndex = (flashcardIndex - 1 + currentFilteredFlashcards.length) % currentFilteredFlashcards.length;
+    updateFlashcardContent();
+  });
+  document.getElementById('fcNext').addEventListener('click', function() {
+    flashcardFlipped = false;
+    flashcardIndex = (flashcardIndex + 1) % currentFilteredFlashcards.length;
+    updateFlashcardContent();
+  });
+
+  var fcContainer = document.getElementById('flashcardContainer');
+  fcContainer.addEventListener('touchstart', function(e) {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  fcContainer.addEventListener('touchend', function(e) {
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    var dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+      flashcardFlipped = false;
+      if (dx > 0) flashcardIndex = (flashcardIndex - 1 + currentFilteredFlashcards.length) % currentFilteredFlashcards.length;
+      else flashcardIndex = (flashcardIndex + 1) % currentFilteredFlashcards.length;
+      updateFlashcardContent();
+    }
+  });
+
+  container.querySelectorAll('.flashcard-filter-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      container.querySelectorAll('.flashcard-filter-btn').forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      flashcardIndex = 0; flashcardFlipped = false;
+      var cat = this.getAttribute('data-cat');
+      updateFlashcardContentForFiltered(cat === 'all' ? APP_DATA.flashcards : APP_DATA.flashcards.filter(function(fc) { return fc.cat === cat; }));
+    });
+  });
+}
+
+function updateFlashcardContent() {
+  currentFilteredFlashcards = APP_DATA.flashcards;
+  updateFlashcardContentForFiltered(currentFilteredFlashcards);
+}
+
+function updateFlashcardContentForFiltered(filtered) {
+  currentFilteredFlashcards = filtered;
+  if (flashcardIndex >= filtered.length) flashcardIndex = 0;
+  var fc = filtered[flashcardIndex];
+  if (!fc && filtered.length > 0) { flashcardIndex = 0; fc = filtered[0]; }
+  if (!fc) return;
+  document.getElementById('fcQuestion').textContent = fc.q;
+  document.getElementById('fcAnswer').innerHTML = fc.a.replace(/\n/g, '<br>');
+  document.getElementById('fcCounter').textContent = (flashcardIndex + 1) + ' / ' + filtered.length;
+  document.getElementById('flashcardEl').classList.remove('flipped');
+  flashcardFlipped = false;
+  var dotsEl = document.getElementById('fcDots');
+  if (filtered.length <= 1) { dotsEl.innerHTML = ''; }
+  else { dotsEl.innerHTML = filtered.map(function(_, i) { return '<span class="fc-dot' + (i === flashcardIndex ? ' active' : '') + '"></span>'; }).join(''); }
+}
+
+function flipCard() {
+  flashcardFlipped = !flashcardFlipped;
+  var el = document.getElementById('flashcardEl');
+  if (flashcardFlipped) el.classList.add('flipped');
+  else el.classList.remove('flipped');
+}
+
+/* ================================================================
+   搜索UI
+   ================================================================ */
+function toggleSearch() {
+  var bar = document.getElementById('searchBar');
+  if (bar.classList.contains('visible')) { closeSearch(); }
+  else {
+    bar.classList.add('visible');
+    document.getElementById('searchInput').focus();
+  }
+}
+function closeSearch() {
+  document.getElementById('searchBar').classList.remove('visible');
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchResults').innerHTML = '';
+  document.getElementById('searchClear').classList.remove('visible');
+  currentSearchQuery = '';
+  searchResults = [];
+}
+
+/* ================================================================
+   初始化
+   ================================================================ */
+function init() {
+  loadProgress();
+  document.getElementById('searchClear').addEventListener('click', closeSearch);
+
+  var searchInput = document.getElementById('searchInput');
+  var searchClearBtn = document.getElementById('searchClear');
+  searchInput.addEventListener('input', function() {
+    currentSearchQuery = this.value.trim();
+    if (currentSearchQuery) {
+      searchClearBtn.classList.add('visible');
+      doSearch(currentSearchQuery);
+    } else {
+      searchClearBtn.classList.remove('visible');
+      searchResults = [];
+      document.getElementById('searchResults').innerHTML = '';
+    }
+    renderSearchResults();
+  });
+  searchInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeSearch();
+  });
+  document.addEventListener('click', function(e) {
+    var bar = document.getElementById('searchBar');
+    if (!bar.classList.contains('visible')) return;
+    var navbar = document.getElementById('navbar');
+    if (!bar.contains(e.target) && !navbar.contains(e.target)) {
+      closeSearch();
+    }
+  });
+  navigateTo('home');
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
