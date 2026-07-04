@@ -372,19 +372,28 @@
     }
 
     @media (max-width: 900px) {
+      html { font-size: 15px; }
       .page-layout {
-        padding: 0 1rem 3rem;
+        padding: 0 0.75rem 2.5rem;
       }
-      .section { padding: 1.5rem; }
-      .hero { padding: 3rem 1.5rem 2.5rem; }
-      .navbar-inner { padding: 0.5rem 1rem; }
-      .navbar-link { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+      .section { padding: 1.25rem; }
+      .hero { padding: 2.5rem 1rem 2rem; }
+      .hero h1 { font-size: 1.5rem; }
+      .hero-subtitle { font-size: 0.85rem; }
+      .navbar-inner { padding: 0.4rem 0.75rem; }
+      .navbar-link { padding: 0.35rem 0.65rem; font-size: 0.76rem; }
+      h3 { font-size: 0.95rem; }
+      p { font-size: 0.86rem; }
     }
 
     @media (max-width: 480px) {
-      .hero h1 { font-size: 1.6rem; }
-      .section { padding: 1.25rem; }
-      body { font-size: 15px; }
+      html { font-size: 14px; }
+      .hero h1 { font-size: 1.3rem; }
+      .section { padding: 1rem; }
+      h3 { font-size: 0.9rem; }
+      p { font-size: 0.82rem; }
+      .navbar-link { padding: 0.3rem 0.5rem; font-size: 0.72rem; }
+      footer { padding: 2rem 1rem; font-size: 0.76rem; }
     }
 
     .social-links {
@@ -524,6 +533,7 @@
       <div class="tag-row">
         <span class="tag">MySQL 数据库</span>
         <span class="tag">JavaWeb 开发</span>
+        <span class="tag">路由交换</span>
         <span class="tag">毛概</span>
       </div>
     </section>
