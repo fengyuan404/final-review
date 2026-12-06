@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="于丰源">
+  <meta name="description" content="CET-4 议论文通用模板 · 点词查义 · 逐词直译 · 背诵版">
+  <title>CET-4 作文通用模板 · 点词查义背诵版</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+
+    :root {
+      --bg: #faf8f5;
+      --bg-warm: #f5f0ea;
+      --bg-card: #ffffff;
+      --ink: #2c2825;
+      --ink-secondary: #5a534c;
+      --muted: #9a928a;
+      --rule: #e8e2da;
+      --rule-strong: #d4cdc4;
+      --accent: #c2553a;
+      --accent-soft: #e8d4cf;
+      --accent-deep: #a0422e;
+      --teal: #3a8c7c;
+      --teal-soft: #d4eae5;
+      --slate: #4a6670;
+      --slate-soft: #dde8ec;
+      --gold: #b8860b;
+      --gold-soft: #f0e6cc;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(44,40,37,0.06);
+      --shadow-md: 0 4px 16px rgba(44,40,37,0.08);
+      --shadow-lg: 0 8px 32px rgba(44,40,37,0.1);
+      --shadow-card: 0 1px 0 var(--rule), var(--shadow-md);
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Noto Sans SC', 'PingFang SC', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection { background: var(--accent-soft); color: var(--accent-deep); }
+
+    /* ═══════════════════════════ NAVBAR ═══════════════════════════ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(250,248,245,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--rule);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease;
+    }
+    .navbar.hidden { transform: translateY(-100%); box-shadow: none; }
+    .navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.6rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+    .navbar-link {
+      padding: 0.5rem 1.1rem;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: all var(--transition);
+      white-space: nowrap;
+      position: relative;
+    }
+    .navbar-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: var(--accent-soft);
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: -1;
+    }
+    .navbar-link:hover { color: var(--accent); }
+    .navbar-link:hover::before { opacity: 1; transform: scale(1); }
+    .navbar-link.active { color: var(--accent); font-weight: 600; }
+    .navbar-link.active::before { opacity: 1; transform: scale(1); }
+
+    /* ═══════════════════════════ HERO ═══════════════════════════ */
+    .hero {
+      position: relative;
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(194,85,58,0.05) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 20% 80%, rgba(58,140,124,0.04) 0%, transparent 50%),
+        var(--bg);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c2553a' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.4;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif SC', 'STSong', serif;
+      font-size: clamp(1.9rem, 4.6vw, 3rem);
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-bottom: 1rem;
+      position: relative;
+      letter-spacing: -0.01em;
+    }
+    .hero-subtitle {
+      font-size: 1.02rem;
+      color: var(--muted);
+      font-weight: 300;
+      position: relative;
+      letter-spacing: 0.06em;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 2.4rem;
+      margin-top: 2.5rem;
+      position: relative;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .hero-meta-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .hero-meta-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ═══════════════════════════ LAYOUT ═══════════════════════════ */
+    .page-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .sidebar { position: sticky; top: 4.5rem; }
+    .sidebar-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 2px; }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      transition: all var(--transition);
+      border-left: 2px solid transparent;
+    }
+    .sidebar-link:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+    }
+    .sidebar-link .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 1.6rem;
+    }
+    .sidebar-tip {
+      margin-top: 1.4rem;
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--teal-soft);
+      font-size: 0.74rem;
+      line-height: 1.6;
+      color: var(--teal);
+    }
+    .sidebar-tip strong { display: block; margin-bottom: 0.2rem; }
+
+    .content { min-width: 0; }
+
+    /* ═══════════════════════════ SECTION ═══════════════════════════ */
+    .section {
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 4.5rem;
+      transition: box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--teal), var(--gold));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .section:hover::before { opacity: 1; }
+    .section:hover { box-shadow: 0 1px 0 var(--rule-strong), var(--shadow-lg); }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--bg);
+      background: var(--accent);
+      padding: 0.35rem 0.6rem;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 0.3rem;
+    }
+    .section h2 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .section h2 .sub {
+      display: block;
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-top: 0.2rem;
+    }
+
+    h3 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 1.8rem 0 0.7rem;
+      padding-left: 0.9rem;
+      border-left: 3px solid var(--accent);
+      line-height: 1.5;
+    }
+    p { color: var(--ink-secondary); }
+    strong { color: var(--accent-deep); font-weight: 600; }
+
+    /* ═══════════════════════════ 英文原文块 ═══════════════════════════ */
+    .en-block {
+      background: var(--bg-warm);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.2rem 1.4rem 1.4rem;
+      margin-bottom: 1.4rem;
+    }
+    .en-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+    .en-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .hint-chip {
+      font-size: 0.7rem;
+      color: var(--muted);
+      border: 1px dashed var(--rule-strong);
+      border-radius: 20px;
+      padding: 0.1rem 0.6rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .speak-btn {
+      margin-left: auto;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-card);
+      color: var(--slate);
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 0.72rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .speak-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-soft); }
+
+    .en-line {
+      font-family: Georgia, 'Times New Roman', 'Noto Serif SC', serif;
+      font-size: 1.16rem;
+      line-height: 2.25;
+      color: var(--ink);
+      letter-spacing: 0.005em;
+    }
+
+    /* ── 可点击单词 ── */
+    .w {
+      cursor: pointer;
+      border-radius: 3px;
+      padding: 0.05em 0.02em;
+      border-bottom: 1px dotted rgba(90,83,76,0.24);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .w:hover { background: rgba(194,85,58,0.10); border-bottom-color: var(--accent); }
+    .w.active {
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      border-bottom-color: var(--accent-deep);
+    }
+    .w.conn { color: var(--teal); font-weight: 600; border-bottom-color: rgba(58,140,124,0.45); }
+    .w.conn.active { background: var(--teal-soft); color: var(--teal); border-bottom-color: var(--teal); }
+
+    .blank {
+      display: inline-block;
+      min-width: 4.2em;
+      text-align: center;
+      border-bottom: 2px solid var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: all var(--transition);
+    }
+    .blank:hover { background: var(--accent-soft); }
+
+    /* ═══════════════════════════ 中文翻译块 ═══════════════════════════ */
+    .cn-block {
+      padding-left: 1rem;
+      border-left: 3px solid var(--teal);
+      margin-bottom: 0.4rem;
+    }
+    .block-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.55rem;
+    }
+    .cn-literal {
+      font-size: 0.98rem;
+      line-height: 2.1;
+      color: var(--ink-secondary);
+    }
+    .cn-literal .sep { color: var(--rule-strong); font-weight: 300; padding: 0 0.15em; }
+    .cn-literal em {
+      font-style: normal;
+      border-bottom: 1px dashed var(--rule-strong);
+      color: var(--slate);
+    }
+    body.hide-cn .cn-block { display: none; }
+    body.hide-cn .en-block { margin-bottom: 0; }
+
+    details.smooth {
+      margin-top: 0.9rem;
+      border-top: 1px dashed var(--rule);
+      padding-top: 0.7rem;
+    }
+    details.smooth summary {
+      cursor: pointer;
+      font-size: 0.78rem;
+      color: var(--muted);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color var(--transition);
+    }
+    details.smooth summary::-webkit-details-marker { display: none; }
+    details.smooth summary::before {
+      content: '+';
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--teal);
+    }
+    details.smooth[open] summary::before { content: '−'; }
+    details.smooth summary:hover { color: var(--teal); }
+    details.smooth p {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      line-height: 1.95;
+      color: var(--ink-secondary);
+      background: var(--teal-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.9rem;
+    }
+
+    /* ═══════════════════════════ CALLOUT ═══════════════════════════ */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      margin: 1.2rem 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+    .callout-default { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+    .callout-warning { background: var(--gold-soft); border-left: 4px solid var(--gold); }
+    .callout-success { background: var(--teal-soft); border-left: 4px solid var(--teal); }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+    }
+    .callout-default .callout-title { color: var(--accent-deep); }
+    .callout-warning .callout-title { color: var(--gold); }
+    .callout-success .callout-title { color: var(--teal); }
+    .callout ul, .callout ol { margin: 0.2rem 0 0 1.2rem; font-size: 0.86rem; }
+    .callout li { margin-bottom: 0.25rem; }
+    .callout p { margin: 0; }
+    .callout code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82em;
+      background: rgba(255,255,255,0.6);
+      padding: 0.05rem 0.3rem;
+      border-radius: 3px;
+    }
+
+    /* ═══════════════════════════ TABLE ═══════════════════════════ */
+    .table-wrap { overflow-x: auto; margin: 1rem 0 0; border-radius: var(--radius-md); border: 1px solid var(--rule); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td {
+      padding: 0.65rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+      line-height: 1.7;
+    }
+    thead th {
+      background: var(--bg-warm);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(245,240,234,0.7); }
+    td.en {
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--ink);
+      font-size: 0.88rem;
+    }
+    td.en .w { border-bottom-color: transparent; }
+    td.en .w:hover { border-bottom-color: var(--accent); }
+    td:first-child { color: var(--accent-deep); font-weight: 500; white-space: nowrap; }
+
+    /* ═══════════════════════════ CHIPS ═══════════════════════════ */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.5rem 0 0.9rem; }
+    .chip {
+      font-size: 0.76rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 20px;
+      background: var(--bg-warm);
+      border: 1px solid var(--rule);
+      color: var(--slate);
+    }
+    .chip b { color: var(--accent); font-weight: 600; }
+
+    /* ═══════════════════════════ STEPS ═══════════════════════════ */
+    .steps { counter-reset: step; list-style: none; margin: 0.6rem 0 0; padding: 0; }
+    .steps > li {
+      position: relative;
+      padding-left: 2.8rem;
+      margin-bottom: 1rem;
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+    }
+    .steps > li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0; top: 0.15rem;
+      width: 1.6rem; height: 1.6rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(194,85,58,0.25);
+    }
+    .steps > li::after {
+      content: '';
+      position: absolute;
+      left: 0.78rem;
+      top: 2rem;
+      bottom: -0.8rem;
+      width: 1.5px;
+      background: var(--rule);
+    }
+    .steps > li:last-child::after { display: none; }
+    .steps > li b { color: var(--accent-deep); }
+
+    /* ═══════════════════════════ POPOVER ═══════════════════════════ */
+    .pop {
+      position: fixed;
+      z-index: 300;
+      width: max-content;
+      max-width: 320px;
+      background: var(--bg-card);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      box-shadow: 0 14px 44px rgba(44,40,37,0.18);
+      padding: 0.85rem 1rem;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      max-height: 72vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .pop.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .pop-word {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .pop-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.15rem 0 0.5rem;
+      flex-wrap: wrap;
+    }
+    .ipa {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .pos {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 0.05rem 0.4rem;
+      border-radius: 3px;
+    }
+    .pop-speak {
+      margin-left: auto;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--accent);
+      padding: 0 0.2rem;
+      line-height: 1;
+    }
+    .pop-speak:hover { color: var(--accent-deep); }
+    .pop-cn {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--accent-deep);
+      line-height: 1.55;
+    }
+    .pop-note {
+      margin-top: 0.45rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--rule);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: var(--slate);
+    }
+    .pop-note .k { color: var(--accent); font-weight: 600; }
+    .pop-close {
+      position: absolute;
+      top: 0.35rem; right: 0.45rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.95rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.2rem;
+    }
+    .pop-close:hover { color: var(--accent); }
+
+    /* ═══════════════════════════ FOOTER ═══════════════════════════ */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--rule);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    footer span { color: var(--accent); }
+    .easter-egg {
+      position: fixed;
+      bottom: 1rem; right: 1rem;
+      font-size: 0.65rem;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-family: 'JetBrains Mono', monospace;
+      writing-mode: vertical-rl;
+      letter-spacing: 0.3em;
+      z-index: 50;
+    }
+    .easter-egg.visible { opacity: 1; }
+
+    /* ═══════════════════════════ TOOLBAR ═══════════════════════════ */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--rule);
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.6rem;
+    }
+    .toolbar-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 0.2rem;
+    }
+    .tool-btn {
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-warm);
+      color: var(--ink-secondary);
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .tool-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tool-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* ═══════════════════════════ ANIMATION ═══════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .section { animation: fadeUp 0.5s ease both; }
+    .section:nth-child(1) { animation-delay: 0.05s; }
+    .section:nth-child(2) { animation-delay: 0.10s; }
+    .section:nth-child(3) { animation-delay: 0.15s; }
+    .section:nth-child(4) { animation-delay: 0.20s; }
+    .section:nth-child(5) { animation-delay: 0.25s; }
+    .section:nth-child(6) { animation-delay: 0.30s; }
+    @media (prefers-reduced-motion: reduce) { .section { animation: none; } }
+
+    /* ═══════════════════════════ RESPONSIVE ═══════════════════════════ */
+    @media (max-width: 900px) {
+      html { font-size: 15px; }
+      .page-layout { grid-template-columns: 1fr; gap: 1.2rem; padding: 0 0.75rem 2.5rem; }
+      .sidebar { position: static; display: flex; flex-direction: column; gap: 0.5rem; }
+      .sidebar-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.3rem; }
+      .sidebar-link { border-left: none; border-bottom: 1px solid transparent; font-size: 0.78rem; }
+      .sidebar-link:hover { border-left: none; border-bottom-color: var(--accent); }
+      .sidebar-tip { display: none; }
+      .section { padding: 1.25rem; }
+      .hero { padding: 2.5rem 1rem 2rem; }
+      .hero h1 { font-size: 1.5rem; }
+      .hero-subtitle { font-size: 0.85rem; }
+      .en-line { font-size: 1.02rem; line-height: 2.1; }
+      .section h2 { font-size: 1.08rem; }
+      table { font-size: 0.78rem; }
+      th, td { padding: 0.5rem 0.65rem; }
+      td.en { font-size: 0.82rem; }
+    }
+
+    @media (max-width: 640px) {
+      html { font-size: 14px; }
+      .navbar-inner { padding: 0.4rem 0.6rem; gap: 0.1rem; }
+      .navbar-link { padding: 0.32rem 0.55rem; font-size: 0.74rem; }
+      .hero { padding: 2.2rem 1rem 1.8rem; }
+      .hero h1 { font-size: 1.32rem; }
+      .hero-meta { gap: 1.2rem; margin-top: 1.8rem; }
+      .hero-meta-num { font-size: 1.25rem; }
+      .section { padding: 1rem; }
+      .section-head { gap: 0.7rem; margin-bottom: 1rem; }
+      .en-block { padding: 1rem 1rem 1.1rem; }
+      .en-line { font-size: 1rem; line-height: 2.15; }
+      .cn-literal { font-size: 0.9rem; line-height: 2; }
+      .toolbar { padding: 0.6rem 0.7rem; }
+      .toolbar-label { display: none; }
+      .pop {
+        left: 10px !important;
+        right: 10px !important;
+        top: auto !important;
+        bottom: 12px;
+        width: auto;
+        max-width: none;
+        transform: translateY(10px);
+      }
+      .pop.show { transform: translateY(0); }
+      footer { padding: 2rem 1rem; font-size: 0.76rem; }
+    }
+
+    @media print {
+      .navbar, .sidebar, .toolbar, .pop, .easter-egg, .speak-btn { display: none !important; }
+      .hero { padding: 2rem 1rem; }
+      .page-layout { display: block; padding: 0 1rem 2rem; }
+      .section { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+      .section::before { display: none; }
+      body.hide-cn .cn-block { display: block; }
+      details.smooth[open] p { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-link">首页</a>
+      <a href="英语CET4作文模板.html" class="navbar-link active">CET-4 作文</a>
+      <a href="JavaWeb期末复习总结.html" class="navbar-link">JavaWeb</a>
+      <a href="数据库期末复习总结.html" class="navbar-link">数据库</a>
+      <a href="路由交换期末复习.html" class="navbar-link">路由交换</a>
+      <a href="毛概期末复习总结.html" class="navbar-link">毛概</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════ HERO ═══════════════════════ -->
+  <header class="hero">
+    <div class="hero-eyebrow">CET-4 Writing Template</div>
+    <h1>CET-4 议论文通用模板</h1>
+    <p class="hero-subtitle">三段式骨架 &middot; 点击单词即查义 &middot; 逐词直译对照 &middot; 考前背诵版</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-num">3</span>
+        <span class="hero-meta-label">段落骨架</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-num">60</span>
+        <span class="hero-meta-label">可点单词</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-num">13</span>
+        <span class="hero-meta-label">逻辑连接</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-num">25</span>
+        <span class="hero-meta-label">分钟成文</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════ MAIN LAYOUT ═══════════════════════ -->
+  <div class="page-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-title">目录导航</div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link" href="#p1"><span class="num">01</span>首段 · 引入与立论</a>
+        <a class="sidebar-link" href="#p3"><span class="num">02</span>主体段 · 三点论证</a>
+        <a class="sidebar-link" href="#p2"><span class="num">03</span>结尾段 · 总结升华</a>
+        <a class="sidebar-link" href="#conn"><span class="num">04</span>连接词替换表</a>
+        <a class="sidebar-link" href="#bank"><span class="num">05</span>万能填空素材</a>
+        <a class="sidebar-link" href="#plan"><span class="num">06</span>背诵与套用流程</a>
+      </nav>
+      <div class="sidebar-tip">
+        <strong>怎么用</strong>
+        先点单词看清词义，再对照下面的逐词直译，把每一小句的英文顺序和中文顺序对上。
+      </div>
+    </aside>
+
+    <main class="content">
+
+      <!-- 工具栏 -->
+      <div class="toolbar">
+        <span class="toolbar-label">Study Mode</span>
+        <button class="tool-btn" id="toggleCn">隐藏中文</button>
+        <button class="tool-btn" id="clearAll">清除标记</button>
+        <span class="hint-chip">点单词＝查释义 &middot; 点横线＝看填空提示</span>
+      </div>
+
+      <!-- ───────────── 首段 ───────────── -->
+      <section class="section" id="p1">
+        <div class="section-head">
+          <span class="section-num">PARA 1</span>
+          <h2>首段：时间背景 → 普遍现象 → 我的观点
+            <span class="sub">图中标号 ① &middot; 全文第 1 段 &middot; 约 35 词</span>
+          </h2>
+        </div>
+
+        <div class="en-block">
+          <div class="en-tools">
+            <span class="en-label">Original</span>
+            <span class="hint-chip">点击任意单词</span>
+            <button class="speak-btn" data-speak>朗读本段</button>
+          </div>
+          <p class="en-line"><span class="w" data-w="the">The</span> <span class="w" data-w="past">past</span> <span class="w" data-w="few">few</span> <span class="w" data-w="decades">decades</span> <span class="w" data-w="have">have</span> <span class="w" data-w="witnessed">witnessed</span> <span class="w" data-w="the">the</span> <span class="w" data-w="development">development</span> <span class="w" data-w="of">of</span> <span class="blank" data-hint="填「议论对象」：一个名词或名词短语。常考话题词如 online learning（在线学习）、food waste（食物浪费）、shared bicycles（共享单车）、artificial intelligence（人工智能）。">______</span>. <span class="w" data-w="an">An</span> <span class="w" data-w="increasingly">increasingly</span> <span class="w" data-w="prevalent">prevalent</span> <span class="w" data-w="phenomenon">phenomenon</span> <span class="w" data-w="is">is</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「现象的具体表现」：一个完整从句（主语＋谓语）。如 people spend hours on short videos（人们花数小时刷短视频）。">______</span> <span class="w" data-w="to">to</span> <span class="w" data-w="which">which</span> <span class="w" data-w="we">we</span> <span class="w" data-w="should">should</span> <span class="w" data-w="pay">pay</span> <span class="w" data-w="close">close</span> <span class="w" data-w="attention">attention</span>. <span class="w" data-w="from">From</span> <span class="w" data-w="my">my</span> <span class="w" data-w="point">point</span> <span class="w" data-w="of">of</span> <span class="w" data-w="view">view</span>, <span class="blank" data-hint="填「个人观点」：一句态度明确的判断句。如 this trend does more good than harm（这一趋势利大于弊）、it deserves to be encouraged（它值得被鼓励）。">______</span>.</p>
+        </div>
+
+        <div class="cn-block">
+          <div class="block-title">Literal Translation &middot; 逐词直译</div>
+          <p class="cn-literal">过去的<span class="sep">／</span>几十年<span class="sep">／</span>已经<span class="sep">／</span>见证了<span class="sep">／</span>……的<span class="sep">／</span>发展。一个<span class="sep">／</span>日益<span class="sep">／</span>普遍的<span class="sep">／</span>现象<span class="sep">／</span>是<span class="sep">／</span>……，<span class="sep">／</span>对此<span class="sep">／</span>我们<span class="sep">／</span>应当<span class="sep">／</span>给予<span class="sep">／</span>密切的<span class="sep">／</span>关注。从<span class="sep">／</span>我的<span class="sep">／</span>观点<span class="sep">／</span>来看，<span class="sep">／</span>……。</p>
+          <details class="smooth">
+            <summary>参考通顺译文</summary>
+            <p>过去几十年见证了……的发展。一个日益普遍的现象是……，对此我们应当密切关注。在我看来，……。</p>
+          </details>
+        </div>
+
+        <div class="callout callout-default">
+          <div class="callout-title">句式亮点 &middot; 三个必背点</div>
+          <ul>
+            <li><code>The past few decades have witnessed…</code> 时间作主语 + witness，比 <code>In recent years, … has developed</code> 更有文采，开头就得分。</li>
+            <li><code>An increasingly prevalent phenomenon is that…</code> 先用名词化短语概括现象，再跟 that 从句展开，句式长短错落。</li>
+            <li><code>…, to which we should pay close attention</code> 是「介词 + which」引导的定语从句；还原后为 we should pay close attention <b>to the phenomenon</b>。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ───────────── 主体段 ───────────── -->
+      <section class="section" id="p3">
+        <div class="section-head">
+          <span class="section-num">PARA 3</span>
+          <h2>主体段：论点一 → 例证 → 递进 → 事实 → 论点三 → 例证
+            <span class="sub">图中标号 ③ &middot; 实际第 2 段 &middot; 约 50 词 &middot; 全文占比最大</span>
+          </h2>
+        </div>
+
+        <div class="en-block">
+          <div class="en-tools">
+            <span class="en-label">Original</span>
+            <span class="hint-chip">点击任意单词</span>
+            <button class="speak-btn" data-speak>朗读本段</button>
+          </div>
+          <p class="en-line"><span class="w conn" data-w="first">First</span> <span class="w conn" data-w="and">and</span> <span class="w conn" data-w="foremost">foremost</span>, <span class="w" data-w="it">it</span> <span class="w" data-w="is">is</span> <span class="w" data-w="acknowledged">acknowledged</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「第一个分论点」：一个完整从句，多为「带来的好处 / 造成的原因」。如 the convenience it brings is obvious（它带来的便利显而易见）。">______</span>. <span class="w" data-w="a">A</span> <span class="w" data-w="case">case</span> <span class="w" data-w="in">in</span> <span class="w" data-w="point">point</span> <span class="w" data-w="is">is</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「具体事例」：一个能落地的小场景，越具体越好。如 a student can review lessons anytime on the phone（学生可随时用手机复习）。">______</span>. <span class="w conn" data-w="in">In</span> <span class="w conn" data-w="addition">addition</span>, <span class="blank" data-hint="填「第二个分论点」：换一个角度，避免与第一点重复。如 it also broadens our horizons and enriches our knowledge（它还开阔视野、丰富知识）。">______</span>. <span class="w conn" data-w="as">As</span> <span class="w" data-w="a">a</span> <span class="w conn" data-w="matter">matter</span> <span class="w conn" data-w="of">of</span> <span class="w conn" data-w="fact">fact</span>, <span class="blank" data-hint="填「事实 / 数据支撑」：可引用调查、常识或公认事实。如 according to a recent survey, over 70% of students use it daily（据近期调查，超七成学生每天使用）。">______</span>. <span class="w conn" data-w="last">Last</span> <span class="w conn" data-w="but">but</span> <span class="w conn" data-w="not">not</span> <span class="w conn" data-w="least">least</span>, <span class="w" data-w="it">it</span> <span class="w" data-w="is">is</span> <span class="w" data-w="undeniable">undeniable</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「第三个分论点」：常写「利大于弊 / 长远意义 / 对成长的作用」。如 its benefits far outweigh its drawbacks（其利远大于弊）。">______</span>. <span class="w conn" data-w="for">For</span> <span class="w conn" data-w="instance">instance</span>, <span class="blank" data-hint="填「与第三点对应的例子」：一句话讲清一个场景或结果。如 many graduates find jobs through skills learned online（许多毕业生靠网课学到的技能就业）。">______</span>.</p>
+        </div>
+
+        <div class="cn-block">
+          <div class="block-title">Literal Translation &middot; 逐词直译</div>
+          <p class="cn-literal">首先<span class="sep">／</span>而且最重要的，<span class="sep">／</span>人们<span class="sep">／</span>公认<span class="sep">／</span>……。一个<span class="sep">／</span>恰当的<span class="sep">／</span>例子<span class="sep">／</span>是<span class="sep">／</span>……。此外，<span class="sep">／</span>……。事实上，<span class="sep">／</span>……。最后<span class="sep">／</span>但<span class="sep">／</span>并非<span class="sep">／</span>最不重要的<span class="sep">／</span>是，<span class="sep">／</span>不可否认<span class="sep">／</span>……。举例来说，<span class="sep">／</span>……。</p>
+          <details class="smooth">
+            <summary>参考通顺译文</summary>
+            <p>首先，人们普遍承认……。一个恰当的例子是……。此外，……。事实上，……。最后但同样重要的是，不可否认……。例如，……。</p>
+          </details>
+        </div>
+
+        <div class="callout callout-success">
+          <div class="callout-title">为什么这一段最值钱</div>
+          <p>阅卷最看段落内部的「层次信号」。这一段用 <b>First and foremost → A case in point → In addition → As a matter of fact → Last but not least → For instance</b> 六步推进，等于把「观点 + 例证 + 递进 + 事实 + 收束」全写完了，只要填空内容不跑题，逻辑分基本稳。</p>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">易错提醒</div>
+          <ul>
+            <li><code>A case in point is that…</code> 后面必须跟<b>完整从句</b>，不能直接跟名词；若想跟名词，用 <code>A case in point is online learning.</code></li>
+            <li><code>it is acknowledged / undeniable that…</code> 中 it 是<b>形式主语</b>，真正的主语是 that 从句，别误写成 <code>that is acknowledged</code>。</li>
+            <li>三段之间不要出现同一个连接词两次，尤其别把 <code>In addition</code> 连用成 <code>In addition, what's more,</code>。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ───────────── 结尾段 ───────────── -->
+      <section class="section" id="p2">
+        <div class="section-head">
+          <span class="section-num">PARA 2</span>
+          <h2>结尾段：重申判断 → 一句话概括 → 倒装升华
+            <span class="sub">图中标号 ② &middot; 实际第 3 段 &middot; 约 35 词</span>
+          </h2>
+        </div>
+
+        <div class="en-block">
+          <div class="en-tools">
+            <span class="en-label">Original</span>
+            <span class="hint-chip">点击任意单词</span>
+            <button class="speak-btn" data-speak>朗读本段</button>
+          </div>
+          <p class="en-line"><span class="w conn" data-w="from">From</span> <span class="w conn" data-w="what">what</span> <span class="w conn" data-w="has">has</span> <span class="w conn" data-w="been">been</span> <span class="w conn" data-w="discussed">discussed</span> <span class="w conn" data-w="above">above</span>, <span class="w" data-w="it">it</span> <span class="w" data-w="is">is</span> <span class="w" data-w="not">not</span> <span class="w" data-w="an">an</span> <span class="w" data-w="overstatement">overstatement</span> <span class="w" data-w="to">to</span> <span class="w" data-w="say">say</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「总结性判断」：把首段观点换个说法重申。如 the advantages of online learning far outweigh its disadvantages。">______</span>. <span class="w conn" data-w="to">To</span> <span class="w conn" data-w="put">put</span> <span class="w conn" data-w="it">it</span> <span class="w conn" data-w="in">in</span> <span class="w" data-w="a">a</span> <span class="w conn" data-w="nutshell">nutshell</span>, <span class="blank" data-hint="填「一句话结论 / 建议」：越短越有力。如 we should use it in a reasonable way（我们应理性使用它）。">______</span>. <span class="w conn" data-w="only">Only</span> <span class="w conn" data-w="in">in</span> <span class="w conn" data-w="this">this</span> <span class="w conn" data-w="way">way</span> <span class="w" data-w="can">can</span> <span class="blank" data-hint="填「人 / 群体」：如 we college students（我们大学生）、people of all ages（各年龄段的人）。">______</span> <span class="w" data-w="live">live</span> <span class="w" data-w="a">a</span> <span class="w" data-w="better">better</span> <span class="w" data-w="life">life</span>.</p>
+        </div>
+
+        <div class="cn-block">
+          <div class="block-title">Literal Translation &middot; 逐词直译</div>
+          <p class="cn-literal">从<span class="sep">／</span>上面<span class="sep">／</span>已经<span class="sep">／</span>被讨论的<span class="sep">／</span>内容<span class="sep">／</span>来看，<span class="sep">／</span>说<span class="sep">／</span>……<span class="sep">／</span>并不<span class="sep">／</span>是<span class="sep">／</span>夸大之词。用一句话<span class="sep">／</span>概括<span class="sep">／</span>来说，<span class="sep">／</span>……。只有<span class="sep">／</span>以<span class="sep">／</span>这种<span class="sep">／</span>方式，<span class="sep">／</span>……<span class="sep">／</span>才能<span class="sep">／</span>过上<span class="sep">／</span>更好的<span class="sep">／</span>生活。</p>
+          <details class="smooth">
+            <summary>参考通顺译文</summary>
+            <p>综上所述，说……并不夸张。简而言之，……。只有这样，……才能过上更好的生活。</p>
+          </details>
+        </div>
+
+        <div class="callout callout-default">
+          <div class="callout-title">句式亮点 &middot; 收尾三连</div>
+          <ul>
+            <li><code>it is not an overstatement to say that…</code> 「说……并不夸张」——比 <code>I think</code> 高级得多，且句式长、显功底。</li>
+            <li><code>To put it in a nutshell, …</code> 一处词组就把段落收住了，注意 <b>nutshell</b> 拼写。</li>
+            <li><code>Only in this way can … live a better life.</code> Only 置于句首引发<b>部分倒装</b>：can 提前，动词 live 用原形。这是结尾最稳的加分句。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ───────────── 连接词表 ───────────── -->
+      <section class="section" id="conn">
+        <div class="section-head">
+          <span class="section-num">GLOSSARY</span>
+          <h2>逻辑连接词 · 原文表达与可替换说法
+            <span class="sub">考场上一紧张就怕重复，这张表负责「换词不换逻辑」</span>
+          </h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>功能</th><th>模板中的表达</th><th>可替换表达</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>开篇时间背景</td>
+                <td class="en">The past few decades have witnessed…</td>
+                <td class="en">In recent years, … has become increasingly popular.</td>
+              </tr>
+              <tr>
+                <td>引出普遍现象</td>
+                <td class="en">An increasingly prevalent phenomenon is that…</td>
+                <td class="en">It is now common to see that… / More and more people tend to…</td>
+              </tr>
+              <tr>
+                <td>亮明观点</td>
+                <td class="en">From my point of view, …</td>
+                <td class="en">As far as I am concerned, … / In my opinion, …</td>
+              </tr>
+              <tr>
+                <td>第一点</td>
+                <td class="en">First and foremost, it is acknowledged that…</td>
+                <td class="en">To begin with, … / First of all, …</td>
+              </tr>
+              <tr>
+                <td>举例</td>
+                <td class="en">A case in point is that…</td>
+                <td class="en">For example, … / Take … as an example.</td>
+              </tr>
+              <tr>
+                <td>递进第二点</td>
+                <td class="en">In addition, …</td>
+                <td class="en">What is more, … / Moreover, … / Besides, …</td>
+              </tr>
+              <tr>
+                <td>事实强化</td>
+                <td class="en">As a matter of fact, …</td>
+                <td class="en">In fact, … / Actually, … / According to a recent survey, …</td>
+              </tr>
+              <tr>
+                <td>最后一点</td>
+                <td class="en">Last but not least, it is undeniable that…</td>
+                <td class="en">Finally, … / Most importantly, …</td>
+              </tr>
+              <tr>
+                <td>再次举例</td>
+                <td class="en">For instance, …</td>
+                <td class="en">such as … / consider the case of …</td>
+              </tr>
+              <tr>
+                <td>承上总结</td>
+                <td class="en">From what has been discussed above, …</td>
+                <td class="en">In conclusion, … / To sum up, … / Taking all these into account, …</td>
+              </tr>
+              <tr>
+                <td>强调不夸张</td>
+                <td class="en">it is not an overstatement to say that…</td>
+                <td class="en">it is safe to say that… / it can be said with certainty that…</td>
+              </tr>
+              <tr>
+                <td>一句话概括</td>
+                <td class="en">To put it in a nutshell, …</td>
+                <td class="en">In short, … / All in all, … / Briefly speaking, …</td>
+              </tr>
+              <tr>
+                <td>倒装收尾</td>
+                <td class="en">Only in this way can …</td>
+                <td class="en">Only by doing so can we… / It is only in this way that … can …</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ───────────── 素材库 ───────────── -->
+      <section class="section" id="bank">
+        <div class="section-head">
+          <span class="section-num">BANK</span>
+          <h2>万能填空素材 · 三个常考话题一套带走
+            <span class="sub">模板只解决「框架」，填空内容才是分数上限</span>
+          </h2>
+        </div>
+
+        <h3>一、话题词（首段第一个空）</h3>
+        <div class="chip-row">
+          <span class="chip"><b>online learning</b> 在线学习</span>
+          <span class="chip"><b>food waste</b> 食物浪费</span>
+          <span class="chip"><b>shared bicycles</b> 共享单车</span>
+          <span class="chip"><b>artificial intelligence</b> 人工智能</span>
+          <span class="chip"><b>volunteer service</b> 志愿服务</span>
+          <span class="chip"><b>mental health</b> 心理健康</span>
+          <span class="chip"><b>short videos</b> 短视频</span>
+          <span class="chip"><b>plastic pollution</b> 塑料污染</span>
+        </div>
+
+        <h3>二、现象句（An increasingly prevalent phenomenon is that…）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>话题</th><th>可直接填入的从句</th></tr></thead>
+            <tbody>
+              <tr><td>在线学习</td><td class="en">more and more students rely on online courses instead of traditional ones</td></tr>
+              <tr><td>食物浪费</td><td class="en">a large amount of food is thrown away in our daily life</td></tr>
+              <tr><td>人工智能</td><td class="en">AI has entered classrooms, hospitals and even our homes</td></tr>
+              <tr><td>短视频</td><td class="en">young people spend hours scrolling short videos every day</td></tr>
+              <tr><td>志愿活动</td><td class="en">college students are eager to take part in volunteer work</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>三、观点句（From my point of view, …）</h3>
+        <div class="callout callout-success">
+          <ul>
+            <li>利大于弊：<code>its advantages far outweigh its disadvantages</code></li>
+            <li>值得鼓励：<code>it deserves to be encouraged rather than banned</code></li>
+            <li>需要引导：<code>it should be guided rather than prohibited</code></li>
+            <li>双刃剑：<code>it is a double-edged sword that calls for rational use</code></li>
+            <li>意义重大：<code>it plays an irreplaceable role in our growth</code></li>
+          </ul>
+        </div>
+
+        <h3>四、结尾句（Only in this way can…）</h3>
+        <div class="callout callout-warning">
+          <ul>
+            <li><code>we college students live a healthier and happier life</code></li>
+            <li><code>we build a more harmonious and sustainable society</code></li>
+            <li><code>the young generation grow up in a better environment</code></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ───────────── 背诵流程 ───────────── -->
+      <section class="section" id="plan">
+        <div class="section-head">
+          <span class="section-num">PLAN</span>
+          <h2>背诵与套用流程 · 从「看懂」到「考场写出」
+            <span class="sub">建议按顺序走三轮，每轮 15 分钟</span>
+          </h2>
+        </div>
+
+        <ol class="steps">
+          <li><b>先立骨架。</b>把 18 个连接词按顺序串成一条线：时间背景 → 现象 → 观点 ｜ 论点一 → 例证 → 递进 → 事实 → 论点三 → 例证 ｜ 总结 → 概括 → 倒装。骨架能默出，作文就有一半分。</li>
+          <li><b>再抠单词。</b>把本页每个带虚线的单词点一遍，重点记 8 个高频词：<b>witness、prevalent、phenomenon、acknowledged、undeniable、overstatement、nutshell、foremost</b>，它们几乎只在这类模板里出现，背下来就能直接用。</li>
+          <li><b>然后对照直译。</b>读一遍英文、读一遍逐词直译，确认「英文语序」和「中文语序」的差异，特别是 <b>to which</b>、<b>it is … that</b>、<b>Only … can</b> 这三处，这是改卷老师最爱看的语法点。</li>
+          <li><b>接着自测。</b>点工具栏「隐藏中文」，只留英文默念中文意思；反过来也可以遮住英文，看着中文直译复述英文句子。</li>
+          <li><b>最后套用。</b>25 分钟限时写一篇 120–180 词：首段照抄骨架，主体段挑 3 个分论点配 2 个例子，尾段照抄收尾。写完检查三件事：主谓一致、连接词不重复、字数够不够。</li>
+        </ol>
+
+        <div class="callout callout-default">
+          <div class="callout-title">关于编号顺序</div>
+          <p>原图中标号 1、2、3 并不是写作顺序：<b>1 是首段，3 是主体段（第二段），2 是结尾段（第三段）</b>。本页已按真实的 <b>1 → 3 → 2</b> 顺序排列，背诵时不要被图上的数字带偏。</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <p>CET-4 作文通用模板 &middot; <span>点词查义，逐词直译，祝你一次过级！</span></p>
+  </footer>
+  <div class="easter-egg" id="easterEgg">YU FENGYUAN</div>
+
+  <!-- ═══════════════════════ POPOVER ═══════════════════════ -->
+  <div class="pop" id="pop" role="dialog" aria-live="polite">
+    <button class="pop-close" id="popClose" aria-label="关闭">×</button>
+    <div id="popBody"></div>
+  </div>
+
+  <script>
+    /* ═════════ 单词释义库 ═════════ */
+    const DICT = {
+      the:      { ipa: '/ðə/',        pos: 'art.',  cn: '这（些）；那（些）（定冠词，表特指）' },
+      past:     { ipa: '/pɑːst/',     pos: 'adj.',  cn: '过去的；往昔的', note: 'the past few decades = 过去几十年，作文万能时间状语。' },
+      few:      { ipa: '/fjuː/',      pos: 'adj.',  cn: '几个；少数（a few 表示「一些」）', note: 'few 前有 a 才表示肯定「有一些」，无 a 则偏否定「几乎没有」。' },
+      decades:  { ipa: '/ˈdekeɪdz/',  pos: 'n.',    cn: '十年（decade 的复数）', note: 'decade 可数，复数加 s；= ten years。' },
+      have:     { ipa: '/hæv/',       pos: 'v.',    cn: '已经（助动词，与过去分词构成现在完成时）' },
+      witnessed:{ ipa: '/ˈwɪtnəst/',  pos: 'v.',    cn: '见证了；目睹了（witness 的过去分词）', note: '<span class="k">高分点</span>：以时间为主语 + witness，是 CET 作文高频开头，比 in recent years, … has developed 更书面。' },
+      development:{ ipa: '/dɪˈveləpmənt/', pos: 'n.', cn: '发展；进步；开发', note: 'the development of + 名词 = ……的发展，of 后接名词或动名词。' },
+      of:       { ipa: '/əv/',        pos: 'prep.', cn: '……的；属于；关于' },
+      an:       { ipa: '/ən/',        pos: 'art.',  cn: '一个（不定冠词，用于元音音素开头的词前）' },
+      increasingly:{ ipa: '/ɪnˈkriːsɪŋli/', pos: 'adv.', cn: '越来越；日益', note: '修饰形容词，如 increasingly prevalent / increasingly important。' },
+      prevalent:{ ipa: '/ˈprevələnt/', pos: 'adj.', cn: '普遍的；流行的；盛行的', note: '≈ widespread，比 common 更书面，适合议论文。' },
+      phenomenon:{ ipa: '/fəˈnɒmɪnən/', pos: 'n.', cn: '现象（可数名词，复数 phenomena）', note: '单数 a phenomenon，复数 these phenomena，别写成 phenomenons。' },
+      is:       { ipa: '/ɪz/',        pos: 'v.',   cn: '是（be 动词第三人称单数）' },
+      that:     { ipa: '/ðæt/',        pos: 'conj./pron.', cn: '那；……（引导名词性从句或定语从句）' },
+      to:       { ipa: '/tuː/',        pos: 'prep.', cn: '对；向；到（也作不定式符号）' },
+      which:    { ipa: '/wɪtʃ/',       pos: 'pron.', cn: '哪个；……的（引导定语从句）', note: '<span class="k">语法点</span>：to which = 介词 + 关系代词，还原为 pay attention <b>to</b> the phenomenon。' },
+      we:       { ipa: '/wiː/',        pos: 'pron.', cn: '我们' },
+      should:   { ipa: '/ʃʊd/',        pos: 'modal v.', cn: '应该；应当' },
+      pay:      { ipa: '/peɪ/',        pos: 'v.',   cn: '给予；支付', note: 'pay attention to 注意／关注，是固定搭配，to 不能省。' },
+      close:    { ipa: '/kləʊs/',      pos: 'adj.', cn: '密切的；接近的', note: '作形容词读 /kləʊs/，作动词「关闭」读 /kləʊz/，读音不同。' },
+      attention:{ ipa: '/əˈtenʃn/',    pos: 'n.',   cn: '注意；关注；注意力', note: 'pay close attention to = 密切关注，不可数名词。' },
+      from:     { ipa: '/frɒm/',       pos: 'prep.', cn: '从；来自' },
+      my:       { ipa: '/maɪ/',        pos: 'pron.', cn: '我的' },
+      point:    { ipa: '/pɔɪnt/',      pos: 'n.',   cn: '点；观点；要点', note: 'from my point of view = 在我看来（= in my opinion）。a case in point 中 point 指「要点、论据」。' },
+      view:     { ipa: '/vjuː/',       pos: 'n.',   cn: '观点；看法；景色' },
+      first:    { ipa: '/fɜːst/',      pos: 'adv./adj.', cn: '第一；首先' },
+      and:      { ipa: '/ænd/',        pos: 'conj.', cn: '和；并且' },
+      foremost: { ipa: '/ˈfɔːməʊst/',  pos: 'adj./adv.', cn: '最重要的；最前的', note: 'first and foremost = 首先且最重要的是，比 firstly 更自然。' },
+      it:       { ipa: '/ɪt/',         pos: 'pron.', cn: '它（此处作形式主语，真正主语是后面的 that 从句）' },
+      acknowledged:{ ipa: '/əkˈnɒlɪdʒd/', pos: 'v.', cn: '承认；公认（acknowledge 的过去分词）', note: 'it is acknowledged that… = 人们公认……，被动句式显客观。' },
+      a:        { ipa: '/ə/',          pos: 'art.',  cn: '一个（不定冠词）' },
+      case:     { ipa: '/keɪs/',       pos: 'n.',   cn: '案例；情况；实例', note: 'a case in point = 一个恰当的例子，后面跟 that 从句或名词。' },
+      in:       { ipa: '/ɪn/',         pos: 'prep.', cn: '在……里；在……方面' },
+      addition: { ipa: '/əˈdɪʃn/',     pos: 'n.',   cn: '增加；附加', note: 'in addition = 此外（= besides / moreover），后接逗号再接句子。' },
+      as:       { ipa: '/æz/',         pos: 'conj./prep.', cn: '作为；正如；当……时' },
+      matter:   { ipa: '/ˈmætə/',      pos: 'n.',   cn: '事情；问题；物质', note: 'as a matter of fact = 事实上（= in fact），用于补充事实依据。' },
+      fact:     { ipa: '/fækt/',       pos: 'n.',   cn: '事实；实际' },
+      last:     { ipa: '/lɑːst/',      pos: 'adj.', cn: '最后的；上一个的' },
+      but:      { ipa: '/bʌt/',        pos: 'conj.', cn: '但是；除……之外' },
+      not:      { ipa: '/nɒt/',        pos: 'adv.', cn: '不；没有' },
+      least:    { ipa: '/liːst/',      pos: 'adj./adv.', cn: '最少的；最小的', note: 'last but not least = 最后但同样重要的是，收束列举的固定说法。' },
+      undeniable:{ ipa: '/ˌʌndɪˈnaɪəbl/', pos: 'adj.', cn: '不可否认的；确凿的', note: 'it is undeniable that… 比 it is clear that 更有力，适合第三点定论。' },
+      for:      { ipa: '/fɔː/',        pos: 'prep.', cn: '为了；对于；达（时间）' },
+      instance: { ipa: '/ˈɪnstəns/',   pos: 'n.',   cn: '例子；实例', note: 'for instance = 例如（= for example），书面语中更常见。' },
+      what:     { ipa: '/wɒt/',        pos: 'pron.', cn: '什么；……的事物', note: 'from what has been discussed above = 从上面所讨论的内容来看。' },
+      has:      { ipa: '/hæz/',        pos: 'v.',   cn: '已经（have 的第三人称单数）' },
+      been:     { ipa: '/biːn/',       pos: 'v.',   cn: '是；被（be 的过去分词）', note: 'has been discussed = 已经被讨论，现在完成时的被动语态。' },
+      discussed:{ ipa: '/dɪˈskʌst/',   pos: 'v.',   cn: '讨论；论述（discuss 的过去分词）' },
+      above:    { ipa: '/əˈbʌv/',      pos: 'adv./prep.', cn: '在上面；以上' },
+      overstatement:{ ipa: '/ˌəʊvəˈsteɪtmənt/', pos: 'n.', cn: '夸大；言过其实的说法', note: 'it is not an overstatement to say that… = 说……并不夸张，强烈的肯定句式。' },
+      say:      { ipa: '/seɪ/',        pos: 'v.',   cn: '说；讲' },
+      put:      { ipa: '/pʊt/',        pos: 'v.',   cn: '放；表达；说', note: 'to put it in a nutshell = 简而言之，put 意为「表达」。' },
+      nutshell: { ipa: '/ˈnʌtʃel/',    pos: 'n.',   cn: '坚果壳；极小的容器', note: 'in a nutshell 字面「装在坚果壳里」，引申为「简而言之」，拼写别漏 h。' },
+      only:     { ipa: '/ˈəʊnli/',     pos: 'adv.', cn: '只有；仅仅', note: '<span class="k">倒装信号</span>：Only + 状语置于句首，主句要部分倒装（can 提前）。' },
+      this:     { ipa: '/ðɪs/',        pos: 'pron./adj.', cn: '这个；这' },
+      way:      { ipa: '/weɪ/',        pos: 'n.',   cn: '方式；方法；道路' },
+      can:      { ipa: '/kæn/',        pos: 'modal v.', cn: '能够；可以' },
+      live:     { ipa: '/lɪv/',        pos: 'v.',   cn: '生活；居住；过（日子）', note: 'live a better life = 过上更好的生活，live 作及物动词带同源宾语。' },
+      better:   { ipa: '/ˈbetə/',      pos: 'adj.', cn: '更好的（good 的比较级）' },
+      life:     { ipa: '/laɪf/',       pos: 'n.',   cn: '生活；生命（复数 lives）' }
+    };
+
+    /* ═════════ 弹窗逻辑 ═════════ */
+    const pop = document.getElementById('pop');
+    const popBody = document.getElementById('popBody');
+    const popClose = document.getElementById('popClose');
+    let activeEl = null;
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function renderWord(key) {
+      const d = DICT[key];
+      if (!d) return '<div class="pop-word">' + key + '</div><div class="pop-cn">暂无释义</div>';
+      return '' +
+        '<div class="pop-word">' + key + '</div>' +
+        '<div class="pop-meta">' +
+          '<span class="ipa">' + d.ipa + '</span>' +
+          '<span class="pos">' + d.pos + '</span>' +
+          '<button class="pop-speak" data-say="' + key + '" title="朗读">🔊</button>' +
+        '</div>' +
+        '<div class="pop-cn">' + d.cn + '</div>' +
+        (d.note ? '<div class="pop-note">' + d.note + '</div>' : '');
+    }
+
+    function renderHint(hint) {
+      return '' +
+        '<div class="pop-word" style="font-size:1.02rem;">空格提示</div>' +
+        '<div class="pop-meta"><span class="pos">fill in</span></div>' +
+        '<div class="pop-cn" style="font-weight:500;font-size:0.88rem;color:var(--ink-secondary);line-height:1.75;">' + hint + '</div>';
+    }
+
+    function placePop(el) {
+      pop.classList.add('show');
+      const isMobile = window.innerWidth <= 640;
+      if (isMobile) return; // 手机端由 CSS 固定在底部
+
+      const r = el.getBoundingClientRect();
+      const w = pop.offsetWidth;
+      const h = pop.offsetHeight;
+      let left = r.left + r.width / 2 - w / 2;
+      left = Math.max(10, Math.min(left, window.innerWidth - w - 10));
+      let top = r.top - h - 10;
+      if (top < 8) top = Math.min(r.bottom + 10, window.innerHeight - h - 10);
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    }
+
+    function openPop(el, contentHTML) {
+      if (activeEl) activeEl.classList.remove('active');
+      activeEl = el;
+      el.classList.add('active');
+      popBody.innerHTML = contentHTML;
+      placePop(el);
+      const speakBtn = popBody.querySelector('.pop-speak');
+      if (speakBtn) {
+        speakBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          speak(speakBtn.getAttribute('data-say'));
+        });
+      }
+    }
+
+    function closePop() {
+      pop.classList.remove('show');
+      if (activeEl) { activeEl.classList.remove('active'); activeEl = null; }
+    }
+
+    document.addEventListener('click', function (e) {
+      const w = e.target.closest('.w');
+      if (w) {
+        const key = w.getAttribute('data-w');
+        openPop(w, renderWord(key));
+        return;
+      }
+      const b = e.target.closest('.blank');
+      if (b) {
+        openPop(b, renderHint(b.getAttribute('data-hint') || '此处填一句与上下文匹配的内容。'));
+        return;
+      }
+      if (!e.target.closest('#pop')) closePop();
+    });
+
+    popClose.addEventListener('click', function (e) { e.stopPropagation(); closePop(); });
+    pop.addEventListener('click', function (e) { e.stopPropagation(); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closePop();
+    });
+    window.addEventListener('scroll', closePop, { passive: true });
+    window.addEventListener('resize', closePop);
+
+    /* ═════════ 朗读整段 ═════════ */
+    document.querySelectorAll('[data-speak]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const block = btn.closest('.en-block');
+        const line = block.querySelector('.en-line');
+        let text = line.textContent.replace(/_+/g, ' blank ').replace(/\s+/g, ' ').trim();
+        speak(text);
+      });
+    });
+
+    /* ═════════ 中文显示开关 ═════════ */
+    const toggleCn = document.getElementById('toggleCn');
+    toggleCn.addEventListener('click', function () {
+      document.body.classList.toggle('hide-cn');
+      const hidden = document.body.classList.contains('hide-cn');
+      toggleCn.textContent = hidden ? '显示中文' : '隐藏中文';
+      toggleCn.classList.toggle('on', hidden);
+      closePop();
+    });
+
+    /* ═════════ 清除标记 ═════════ */
+    document.getElementById('clearAll').addEventListener('click', function () {
+      document.querySelectorAll('.w.active').forEach(function (el) { el.classList.remove('active'); });
+      closePop();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    });
+
+    /* ═════════ 导航栏 & 彩蛋 ═════════ */
+    const navbar = document.getElementById('navbar');
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    function updateNavbar() {
+      const y = window.scrollY;
+      if (y > lastY && y > 100) navbar.classList.add('hidden');
+      else navbar.classList.remove('hidden');
+      lastY = y;
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { window.requestAnimationFrame(updateNavbar); ticking = true; }
+    });
+
+    (function () {
+      const egg = document.getElementById('easterEgg');
+      let timer = null;
+      function showEgg() {
+        egg.classList.add('visible');
+        if (timer) clearTimeout(timer);
+      }
+      function hideEgg() {
+        timer = setTimeout(function () { egg.classList.remove('visible'); }, 50);
+      }
+      window.addEventListener('scroll', function () { showEgg(); hideEgg(); }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
