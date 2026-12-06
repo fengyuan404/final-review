@@ -371,6 +371,58 @@
       color: var(--ink);
       letter-spacing: 0.005em;
     }
+    .en-line .sent { border-radius: 4px; }
+    .en-line .sent-cn { display: none; }
+    .en-line.is-expanded {
+      counter-reset: sentn;
+      line-height: 1.7;
+    }
+    .en-line.is-expanded .sent {
+      display: block;
+      position: relative;
+      padding: 0.5rem 0 0.45rem 1.7rem;
+      border-top: 1px dashed var(--rule);
+      counter-increment: sentn;
+      animation: sentIn 0.34s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+    .en-line.is-expanded .sent:first-child { border-top: none; }
+    .en-line.is-expanded .sent::before {
+      content: counter(sentn);
+      position: absolute;
+      left: 0;
+      top: 0.65rem;
+      width: 1.15rem;
+      height: 1.15rem;
+      border-radius: 50%;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .en-line.is-expanded .sent-cn {
+      display: block;
+      margin-top: 0.2rem;
+      font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+      font-size: 0.96rem;
+      line-height: 1.85;
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+    .en-line.is-expanded .sent-cn .sep { color: var(--rule-strong); font-weight: 300; padding: 0 0.12em; }
+    .en-line.is-expanded .sent:nth-child(1) { animation-delay: 0s; }
+    .en-line.is-expanded .sent:nth-child(2) { animation-delay: 0.05s; }
+    .en-line.is-expanded .sent:nth-child(3) { animation-delay: 0.1s; }
+    .en-line.is-expanded .sent:nth-child(4) { animation-delay: 0.15s; }
+    .en-line.is-expanded .sent:nth-child(5) { animation-delay: 0.2s; }
+    .en-line.is-expanded .sent:nth-child(6) { animation-delay: 0.25s; }
+    @keyframes sentIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to   { opacity: 1; transform: none; }
+    }
 
     /* ── 可点击单词 ── */
     .w {
@@ -417,19 +469,52 @@
       color: var(--teal);
       margin-bottom: 0.55rem;
     }
-    .cn-literal {
-      font-size: 0.98rem;
-      line-height: 2.1;
+    .cn-smooth {
+      font-size: 0.96rem;
+      line-height: 1.95;
       color: var(--ink-secondary);
     }
-    .cn-literal .sep { color: var(--rule-strong); font-weight: 300; padding: 0 0.15em; }
-    .cn-literal em {
-      font-style: normal;
-      border-bottom: 1px dashed var(--rule-strong);
-      color: var(--slate);
+
+    /* ── 逐词直译折叠控制 ── */
+    .lit-toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin: 0.15rem 0 0.85rem;
+    }
+    .smooth-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+    .smooth-toggle .t-icon {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--teal);
+    }
+    .smooth-toggle:hover,
+    .smooth-toggle[aria-expanded="true"] { color: var(--teal); }
+    .lit-toggle-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      opacity: 0.75;
+      border-left: 1px solid var(--rule);
+      padding-left: 0.7rem;
     }
     body.hide-cn .cn-block { display: none; }
     body.hide-cn .en-block { margin-bottom: 0; }
+    body.hide-cn .sent-cn { display: none !important; }
 
     details.smooth {
       margin-top: 0.9rem;
@@ -470,7 +555,7 @@
       border-radius: var(--radius-md);
       padding: 1rem 1.2rem;
       margin: 1.2rem 0 0;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--ink-secondary);
     }
     .callout-default { background: var(--accent-soft); border-left: 4px solid var(--accent); }
@@ -485,15 +570,19 @@
     .callout-default .callout-title { color: var(--accent-deep); }
     .callout-warning .callout-title { color: var(--gold); }
     .callout-success .callout-title { color: var(--teal); }
-    .callout ul, .callout ol { margin: 0.2rem 0 0 1.2rem; font-size: 0.86rem; }
-    .callout li { margin-bottom: 0.25rem; }
-    .callout p { margin: 0; }
+    .callout ul, .callout ol { margin: 0.3rem 0 0 1.2rem; font-size: 0.9rem; }
+    .callout li { margin-bottom: 0.45rem; line-height: 1.85; }
+    .callout p { margin: 0; line-height: 1.85; }
     .callout code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82em;
-      background: rgba(255,255,255,0.6);
-      padding: 0.05rem 0.3rem;
-      border-radius: 3px;
+      font-family: Georgia, 'Times New Roman', 'Noto Serif SC', serif;
+      font-size: 1.02rem;
+      color: var(--ink);
+      background: rgba(255,255,255,0.72);
+      padding: 0.04rem 0.34rem;
+      border-radius: 4px;
+      box-shadow: 0 0 0 1px rgba(44,40,37,0.05);
+      white-space: normal;
+      word-break: break-word;
     }
 
     /* ═══════════════════════════ TABLE ═══════════════════════════ */
@@ -582,7 +671,7 @@
       position: fixed;
       z-index: 300;
       width: max-content;
-      max-width: 320px;
+      max-width: min(320px, calc(100vw - 20px));
       background: var(--bg-card);
       border: 1px solid var(--rule-strong);
       border-radius: var(--radius-md);
@@ -772,19 +861,13 @@
       .section-head { gap: 0.7rem; margin-bottom: 1rem; }
       .en-block { padding: 1rem 1rem 1.1rem; }
       .en-line { font-size: 1rem; line-height: 2.15; }
-      .cn-literal { font-size: 0.9rem; line-height: 2; }
+      .en-line.is-expanded .sent { padding: 0.45rem 0 0.5rem 1.5rem; }
+      .en-line.is-expanded .sent::before { width: 1rem; height: 1rem; font-size: 0.55rem; top: 0.6rem; }
+      .en-line.is-expanded .sent-cn { font-size: 0.9rem; line-height: 1.85; }
+      .lit-toggle-hint { display: none; }
       .toolbar { padding: 0.6rem 0.7rem; }
       .toolbar-label { display: none; }
-      .pop {
-        left: 10px !important;
-        right: 10px !important;
-        top: auto !important;
-        bottom: 12px;
-        width: auto;
-        max-width: none;
-        transform: translateY(10px);
-      }
-      .pop.show { transform: translateY(0); }
+      .pop { max-width: calc(100vw - 20px); }
       footer { padding: 2rem 1rem; font-size: 0.76rem; }
     }
 
@@ -853,7 +936,7 @@
       </nav>
       <div class="sidebar-tip">
         <strong>小提示</strong>
-        先点单词看清词义，再对照下面的逐词直译，把每一小句的英文顺序和中文顺序对上。
+        先点单词看清词义；再点原文栏的「逐词直译」，原文会按句拆开，逐词中文就在每一句下面。
       </div>
     </aside>
 
@@ -882,16 +965,18 @@
             <span class="hint-chip">点击任意单词</span>
             <button class="speak-btn" data-speak>朗读本段</button>
           </div>
-          <p class="en-line"><span class="w" data-w="the">The</span> <span class="w" data-w="past">past</span> <span class="w" data-w="few">few</span> <span class="w" data-w="decades">decades</span> <span class="w" data-w="have">have</span> <span class="w" data-w="witnessed">witnessed</span> <span class="w" data-w="the">the</span> <span class="w" data-w="development">development</span> <span class="w" data-w="of">of</span> <span class="blank" data-hint="填「议论对象」：一个名词或名词短语。常考话题词如 online learning（在线学习）、food waste（食物浪费）、shared bicycles（共享单车）、artificial intelligence（人工智能）。">______</span>. <span class="w" data-w="an">An</span> <span class="w" data-w="increasingly">increasingly</span> <span class="w" data-w="prevalent">prevalent</span> <span class="w" data-w="phenomenon">phenomenon</span> <span class="w" data-w="is">is</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「现象的具体表现」：一个完整从句（主语＋谓语）。如 people spend hours on short videos（人们花数小时刷短视频）。">______</span> <span class="w" data-w="to">to</span> <span class="w" data-w="which">which</span> <span class="w" data-w="we">we</span> <span class="w" data-w="should">should</span> <span class="w" data-w="pay">pay</span> <span class="w" data-w="close">close</span> <span class="w" data-w="attention">attention</span>. <span class="w" data-w="from">From</span> <span class="w" data-w="my">my</span> <span class="w" data-w="point">point</span> <span class="w" data-w="of">of</span> <span class="w" data-w="view">view</span>, <span class="blank" data-hint="填「个人观点」：一句态度明确的判断句。如 this trend does more good than harm（这一趋势利大于弊）、it deserves to be encouraged（它值得被鼓励）。">______</span>.</p>
+          <div class="lit-toggle-row">
+            <button class="smooth-toggle" type="button" aria-expanded="false">
+              <span class="t-icon">+</span><span class="t-label">逐词直译</span>
+            </button>
+            <span class="lit-toggle-hint">点开后原文按句拆开</span>
+          </div>
+          <p class="en-line"> <span class="sent" data-sent="p1-1" data-cn="过去的|几十年|已经|见证了|……的|发展。"><span class="w" data-w="the">The</span> <span class="w" data-w="past">past</span> <span class="w" data-w="few">few</span> <span class="w" data-w="decades">decades</span> <span class="w" data-w="have">have</span> <span class="w" data-w="witnessed">witnessed</span> <span class="w" data-w="the">the</span> <span class="w" data-w="development">development</span> <span class="w" data-w="of">of</span> <span class="blank" data-hint="填「议论对象」：一个名词或名词短语。常考话题词如 online learning（在线学习）、food waste（食物浪费）、shared bicycles（共享单车）、artificial intelligence（人工智能）。">______</span>.</span> <span class="sent" data-sent="p1-2" data-cn="一个|日益|普遍的|现象|是|……，|对此|我们|应当|给予|密切的|关注。"><span class="w" data-w="an">An</span> <span class="w" data-w="increasingly">increasingly</span> <span class="w" data-w="prevalent">prevalent</span> <span class="w" data-w="phenomenon">phenomenon</span> <span class="w" data-w="is">is</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「现象的具体表现」：一个完整从句（主语＋谓语）。如 people spend hours on short videos（人们花数小时刷短视频）。">______</span> <span class="w" data-w="to">to</span> <span class="w" data-w="which">which</span> <span class="w" data-w="we">we</span> <span class="w" data-w="should">should</span> <span class="w" data-w="pay">pay</span> <span class="w" data-w="close">close</span> <span class="w" data-w="attention">attention</span>.</span> <span class="sent" data-sent="p1-3" data-cn="从|我的|观点|来看，|……。"><span class="w" data-w="from">From</span> <span class="w" data-w="my">my</span> <span class="w" data-w="point">point</span> <span class="w" data-w="of">of</span> <span class="w" data-w="view">view</span>, <span class="blank" data-hint="填「个人观点」：一句态度明确的判断句。如 this trend does more good than harm（这一趋势利大于弊）、it deserves to be encouraged（它值得被鼓励）。">______</span>.</span></p>
         </div>
 
         <div class="cn-block">
-          <div class="block-title">Literal Translation &middot; 逐词直译</div>
-          <p class="cn-literal">过去的<span class="sep">／</span>几十年<span class="sep">／</span>已经<span class="sep">／</span>见证了<span class="sep">／</span>……的<span class="sep">／</span>发展。一个<span class="sep">／</span>日益<span class="sep">／</span>普遍的<span class="sep">／</span>现象<span class="sep">／</span>是<span class="sep">／</span>……，<span class="sep">／</span>对此<span class="sep">／</span>我们<span class="sep">／</span>应当<span class="sep">／</span>给予<span class="sep">／</span>密切的<span class="sep">／</span>关注。从<span class="sep">／</span>我的<span class="sep">／</span>观点<span class="sep">／</span>来看，<span class="sep">／</span>……。</p>
-          <details class="smooth">
-            <summary>参考通顺译文</summary>
-            <p>过去几十年见证了……的发展。一个日益普遍的现象是……，对此我们应当密切关注。在我看来，……。</p>
-          </details>
+          <div class="block-title">Reference Translation &middot; 参考译文</div>
+          <p class="cn-smooth">过去几十年见证了……的发展。一个日益普遍的现象是……，对此我们应当密切关注。在我看来，……。</p>
         </div>
 
         <div class="callout callout-default">
@@ -919,16 +1004,18 @@
             <span class="hint-chip">点击任意单词</span>
             <button class="speak-btn" data-speak>朗读本段</button>
           </div>
-          <p class="en-line"><span class="w conn" data-w="first">First</span> <span class="w conn" data-w="and">and</span> <span class="w conn" data-w="foremost">foremost</span>, <span class="w" data-w="it">it</span> <span class="w" data-w="is">is</span> <span class="w" data-w="acknowledged">acknowledged</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「第一个分论点」：一个完整从句，多为「带来的好处 / 造成的原因」。如 the convenience it brings is obvious（它带来的便利显而易见）。">______</span>. <span class="w" data-w="a">A</span> <span class="w" data-w="case">case</span> <span class="w" data-w="in">in</span> <span class="w" data-w="point">point</span> <span class="w" data-w="is">is</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「具体事例」：一个能落地的小场景，越具体越好。如 a student can review lessons anytime on the phone（学生可随时用手机复习）。">______</span>. <span class="w conn" data-w="in">In</span> <span class="w conn" data-w="addition">addition</span>, <span class="blank" data-hint="填「第二个分论点」：换一个角度，避免与第一点重复。如 it also broadens our horizons and enriches our knowledge（它还开阔视野、丰富知识）。">______</span>. <span class="w conn" data-w="as">As</span> <span class="w" data-w="a">a</span> <span class="w conn" data-w="matter">matter</span> <span class="w conn" data-w="of">of</span> <span class="w conn" data-w="fact">fact</span>, <span class="blank" data-hint="填「事实 / 数据支撑」：可引用调查、常识或公认事实。如 according to a recent survey, over 70% of students use it daily（据近期调查，超七成学生每天使用）。">______</span>. <span class="w conn" data-w="last">Last</span> <span class="w conn" data-w="but">but</span> <span class="w conn" data-w="not">not</span> <span class="w conn" data-w="least">least</span>, <span class="w" data-w="it">it</span> <span class="w" data-w="is">is</span> <span class="w" data-w="undeniable">undeniable</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「第三个分论点」：常写「利大于弊 / 长远意义 / 对成长的作用」。如 its benefits far outweigh its drawbacks（其利远大于弊）。">______</span>. <span class="w conn" data-w="for">For</span> <span class="w conn" data-w="instance">instance</span>, <span class="blank" data-hint="填「与第三点对应的例子」：一句话讲清一个场景或结果。如 many graduates find jobs through skills learned online（许多毕业生靠网课学到的技能就业）。">______</span>.</p>
+          <div class="lit-toggle-row">
+            <button class="smooth-toggle" type="button" aria-expanded="false">
+              <span class="t-icon">+</span><span class="t-label">逐词直译</span>
+            </button>
+            <span class="lit-toggle-hint">点开后原文按句拆开</span>
+          </div>
+          <p class="en-line"> <span class="sent" data-sent="p3-1" data-cn="首先|而且最重要的，|人们|公认|……。"><span class="w conn" data-w="first">First</span> <span class="w conn" data-w="and">and</span> <span class="w conn" data-w="foremost">foremost</span>, <span class="w" data-w="it">it</span> <span class="w" data-w="is">is</span> <span class="w" data-w="acknowledged">acknowledged</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「第一个分论点」：一个完整从句，多为「带来的好处 / 造成的原因」。如 the convenience it brings is obvious（它带来的便利显而易见）。">______</span>.</span> <span class="sent" data-sent="p3-2" data-cn="一个|恰当的|例子|是|……。"><span class="w" data-w="a">A</span> <span class="w" data-w="case">case</span> <span class="w" data-w="in">in</span> <span class="w" data-w="point">point</span> <span class="w" data-w="is">is</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「具体事例」：一个能落地的小场景，越具体越好。如 a student can review lessons anytime on the phone（学生可随时用手机复习）。">______</span>.</span> <span class="sent" data-sent="p3-3" data-cn="此外，|……。"><span class="w conn" data-w="in">In</span> <span class="w conn" data-w="addition">addition</span>, <span class="blank" data-hint="填「第二个分论点」：换一个角度，避免与第一点重复。如 it also broadens our horizons and enriches our knowledge（它还开阔视野、丰富知识）。">______</span>.</span> <span class="sent" data-sent="p3-4" data-cn="事实上，|……。"><span class="w conn" data-w="as">As</span> <span class="w" data-w="a">a</span> <span class="w conn" data-w="matter">matter</span> <span class="w conn" data-w="of">of</span> <span class="w conn" data-w="fact">fact</span>, <span class="blank" data-hint="填「事实 / 数据支撑」：可引用调查、常识或公认事实。如 according to a recent survey, over 70% of students use it daily（据近期调查，超七成学生每天使用）。">______</span>.</span> <span class="sent" data-sent="p3-5" data-cn="最后|但|并非|最不重要的|是，|不可否认|……。"><span class="w conn" data-w="last">Last</span> <span class="w conn" data-w="but">but</span> <span class="w conn" data-w="not">not</span> <span class="w conn" data-w="least">least</span>, <span class="w" data-w="it">it</span> <span class="w" data-w="is">is</span> <span class="w" data-w="undeniable">undeniable</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「第三个分论点」：常写「利大于弊 / 长远意义 / 对成长的作用」。如 its benefits far outweigh its drawbacks（其利远大于弊）。">______</span>.</span> <span class="sent" data-sent="p3-6" data-cn="举例来说，|……。"><span class="w conn" data-w="for">For</span> <span class="w conn" data-w="instance">instance</span>, <span class="blank" data-hint="填「与第三点对应的例子」：一句话讲清一个场景或结果。如 many graduates find jobs through skills learned online（许多毕业生靠网课学到的技能就业）。">______</span>.</span></p>
         </div>
 
         <div class="cn-block">
-          <div class="block-title">Literal Translation &middot; 逐词直译</div>
-          <p class="cn-literal">首先<span class="sep">／</span>而且最重要的，<span class="sep">／</span>人们<span class="sep">／</span>公认<span class="sep">／</span>……。一个<span class="sep">／</span>恰当的<span class="sep">／</span>例子<span class="sep">／</span>是<span class="sep">／</span>……。此外，<span class="sep">／</span>……。事实上，<span class="sep">／</span>……。最后<span class="sep">／</span>但<span class="sep">／</span>并非<span class="sep">／</span>最不重要的<span class="sep">／</span>是，<span class="sep">／</span>不可否认<span class="sep">／</span>……。举例来说，<span class="sep">／</span>……。</p>
-          <details class="smooth">
-            <summary>参考通顺译文</summary>
-            <p>首先，人们普遍承认……。一个恰当的例子是……。此外，……。事实上，……。最后但同样重要的是，不可否认……。例如，……。</p>
-          </details>
+          <div class="block-title">Reference Translation &middot; 参考译文</div>
+          <p class="cn-smooth">首先，人们普遍承认……。一个恰当的例子是……。此外，……。事实上，……。最后但同样重要的是，不可否认……。例如，……。</p>
         </div>
 
         <div class="callout callout-success">
@@ -961,16 +1048,18 @@
             <span class="hint-chip">点击任意单词</span>
             <button class="speak-btn" data-speak>朗读本段</button>
           </div>
-          <p class="en-line"><span class="w conn" data-w="from">From</span> <span class="w conn" data-w="what">what</span> <span class="w conn" data-w="has">has</span> <span class="w conn" data-w="been">been</span> <span class="w conn" data-w="discussed">discussed</span> <span class="w conn" data-w="above">above</span>, <span class="w" data-w="it">it</span> <span class="w" data-w="is">is</span> <span class="w" data-w="not">not</span> <span class="w" data-w="an">an</span> <span class="w" data-w="overstatement">overstatement</span> <span class="w" data-w="to">to</span> <span class="w" data-w="say">say</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「总结性判断」：把首段观点换个说法重申。如 the advantages of online learning far outweigh its disadvantages。">______</span>. <span class="w conn" data-w="to">To</span> <span class="w conn" data-w="put">put</span> <span class="w conn" data-w="it">it</span> <span class="w conn" data-w="in">in</span> <span class="w" data-w="a">a</span> <span class="w conn" data-w="nutshell">nutshell</span>, <span class="blank" data-hint="填「一句话结论 / 建议」：越短越有力。如 we should use it in a reasonable way（我们应理性使用它）。">______</span>. <span class="w conn" data-w="only">Only</span> <span class="w conn" data-w="in">in</span> <span class="w conn" data-w="this">this</span> <span class="w conn" data-w="way">way</span> <span class="w" data-w="can">can</span> <span class="blank" data-hint="填「人 / 群体」：如 we college students（我们大学生）、people of all ages（各年龄段的人）。">______</span> <span class="w" data-w="live">live</span> <span class="w" data-w="a">a</span> <span class="w" data-w="better">better</span> <span class="w" data-w="life">life</span>.</p>
+          <div class="lit-toggle-row">
+            <button class="smooth-toggle" type="button" aria-expanded="false">
+              <span class="t-icon">+</span><span class="t-label">逐词直译</span>
+            </button>
+            <span class="lit-toggle-hint">点开后原文按句拆开</span>
+          </div>
+          <p class="en-line"> <span class="sent" data-sent="p2-1" data-cn="从|上面|已经|被讨论的|内容|来看，|说|……|并不|是|夸大之词。"><span class="w conn" data-w="from">From</span> <span class="w conn" data-w="what">what</span> <span class="w conn" data-w="has">has</span> <span class="w conn" data-w="been">been</span> <span class="w conn" data-w="discussed">discussed</span> <span class="w conn" data-w="above">above</span>, <span class="w" data-w="it">it</span> <span class="w" data-w="is">is</span> <span class="w" data-w="not">not</span> <span class="w" data-w="an">an</span> <span class="w" data-w="overstatement">overstatement</span> <span class="w" data-w="to">to</span> <span class="w" data-w="say">say</span> <span class="w" data-w="that">that</span> <span class="blank" data-hint="填「总结性判断」：把首段观点换个说法重申。如 the advantages of online learning far outweigh its disadvantages。">______</span>.</span> <span class="sent" data-sent="p2-2" data-cn="用一句话|概括|来说，|……。"><span class="w conn" data-w="to">To</span> <span class="w conn" data-w="put">put</span> <span class="w conn" data-w="it">it</span> <span class="w conn" data-w="in">in</span> <span class="w" data-w="a">a</span> <span class="w conn" data-w="nutshell">nutshell</span>, <span class="blank" data-hint="填「一句话结论 / 建议」：越短越有力。如 we should use it in a reasonable way（我们应理性使用它）。">______</span>.</span> <span class="sent" data-sent="p2-3" data-cn="只有|以|这种|方式，|……|才能|过上|更好的|生活。"><span class="w conn" data-w="only">Only</span> <span class="w conn" data-w="in">in</span> <span class="w conn" data-w="this">this</span> <span class="w conn" data-w="way">way</span> <span class="w" data-w="can">can</span> <span class="blank" data-hint="填「人 / 群体」：如 we college students（我们大学生）、people of all ages（各年龄段的人）。">______</span> <span class="w" data-w="live">live</span> <span class="w" data-w="a">a</span> <span class="w" data-w="better">better</span> <span class="w" data-w="life">life</span>.</span></p>
         </div>
 
         <div class="cn-block">
-          <div class="block-title">Literal Translation &middot; 逐词直译</div>
-          <p class="cn-literal">从<span class="sep">／</span>上面<span class="sep">／</span>已经<span class="sep">／</span>被讨论的<span class="sep">／</span>内容<span class="sep">／</span>来看，<span class="sep">／</span>说<span class="sep">／</span>……<span class="sep">／</span>并不<span class="sep">／</span>是<span class="sep">／</span>夸大之词。用一句话<span class="sep">／</span>概括<span class="sep">／</span>来说，<span class="sep">／</span>……。只有<span class="sep">／</span>以<span class="sep">／</span>这种<span class="sep">／</span>方式，<span class="sep">／</span>……<span class="sep">／</span>才能<span class="sep">／</span>过上<span class="sep">／</span>更好的<span class="sep">／</span>生活。</p>
-          <details class="smooth">
-            <summary>参考通顺译文</summary>
-            <p>综上所述，说……并不夸张。简而言之，……。只有这样，……才能过上更好的生活。</p>
-          </details>
+          <div class="block-title">Reference Translation &middot; 参考译文</div>
+          <p class="cn-smooth">综上所述，说……并不夸张。简而言之，……。只有这样，……才能过上更好的生活。</p>
         </div>
 
         <div class="callout callout-default">
@@ -1143,7 +1232,7 @@
 
         <div class="callout callout-default">
           <div class="callout-title">关于编号顺序</div>
-          <p>原图中标号 1、2、3 并不是写作顺序：<b>1 是首段，3 是主体段（第二段），2 是结尾段（第三段）</b>。本页已按真实的 <b>1 → 3 → 2</b> 顺序排列，背诵时不要被图上的数字带偏。</p>
+          <p>原图的标号与真实写作顺序并不一致：<b>1 是首段、3 是主体段、2 是结尾段</b>。本页已统一按写作顺序编排（首段 → 主体段 → 结尾段），所以这里看到的 PARA 2 就是主体段、PARA 3 就是结尾段。</p>
         </div>
       </section>
 
@@ -1266,16 +1355,24 @@
 
     function placePop(el) {
       pop.classList.add('show');
-      const isMobile = window.innerWidth <= 640;
-      if (isMobile) return; // 手机端由 CSS 固定在底部
 
       const r = el.getBoundingClientRect();
       const w = pop.offsetWidth;
       const h = pop.offsetHeight;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const gap = 10;
+
+      // 水平：以单词为中心，贴边时向内收
       let left = r.left + r.width / 2 - w / 2;
-      left = Math.max(10, Math.min(left, window.innerWidth - w - 10));
-      let top = r.top - h - 10;
-      if (top < 8) top = Math.min(r.bottom + 10, window.innerHeight - h - 10);
+      left = Math.max(gap, Math.min(left, vw - w - gap));
+
+      // 垂直：优先显示在单词上方，上方放不下才翻到下方
+      let top = r.top - h - gap;
+      if (top < gap) {
+        const below = r.bottom + gap;
+        top = below + h <= vh - gap ? below : Math.max(gap, vh - h - gap);
+      }
       pop.style.left = left + 'px';
       pop.style.top = top + 'px';
     }
@@ -1331,6 +1428,46 @@
         const line = block.querySelector('.en-line');
         let text = line.textContent.replace(/_+/g, ' blank ').replace(/\s+/g, ' ').trim();
         speak(text);
+      });
+    });
+
+    /* ═════════ 逐词直译：点开后原文按句拆开 ═════════ */
+    document.querySelectorAll('.en-block').forEach(function (block) {
+      const line = block.querySelector('.en-line');
+      const btn = block.querySelector('.smooth-toggle');
+      if (!line || !btn) return;
+
+      const icon = btn.querySelector('.t-icon');
+      const label = btn.querySelector('.t-label');
+      let built = false;
+
+      function build() {
+        if (built) return;
+        line.querySelectorAll('.sent').forEach(function (sen) {
+          const raw = sen.getAttribute('data-cn') || '';
+          const cn = document.createElement('span');
+          cn.className = 'sent-cn';
+          cn.innerHTML = raw.split('|').join('<span class="sep">／</span>');
+          sen.appendChild(cn);
+        });
+        built = true;
+      }
+
+      btn.addEventListener('click', function () {
+        const open = line.classList.contains('is-expanded');
+        if (open) {
+          closePop();
+          line.classList.remove('is-expanded');
+          btn.setAttribute('aria-expanded', 'false');
+          icon.textContent = '+';
+          label.textContent = '逐词直译';
+        } else {
+          build();
+          line.classList.add('is-expanded');
+          btn.setAttribute('aria-expanded', 'true');
+          icon.textContent = '−';
+          label.textContent = '收起逐词直译';
+        }
       });
     });
 
