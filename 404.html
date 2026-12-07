@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="于丰源">
+  <meta name="robots" content="noindex">
+  <title>页面不存在 · 期末复习总结</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+
+    :root {
+      --bg: #faf8f5;
+      --bg-card: #ffffff;
+      --ink: #2c2825;
+      --ink-secondary: #5a534c;
+      --muted: #9a928a;
+      --rule: #e8e2da;
+      --accent: #c2553a;
+      --teal: #3a8c7c;
+      --radius-lg: 16px;
+      --shadow-md: 0 4px 20px rgba(44,40,37,0.08);
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans SC', 'PingFang SC', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 640px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(4.5rem, 18vw, 8rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, var(--accent), var(--teal));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1.5rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: '';
+      width: 1.6rem;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.4;
+    }
+
+    h1 {
+      font-family: 'Noto Serif SC', 'STSong', serif;
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+    }
+
+    p.tip {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 0.6rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 2.2rem 0 1.8rem;
+    }
+
+    .links a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 0.42rem 1rem;
+      font-size: 0.86rem;
+      transition: all var(--transition);
+    }
+
+    .links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .links a.home {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .links a.home:hover {
+      background: #a0422e;
+      border-color: #a0422e;
+      color: #fff;
+    }
+
+    .foot {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-top: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="code">404</div>
+    <div class="eyebrow">Page Not Found</div>
+    <h1>这一页没有找到</h1>
+    <p>地址可能拼错了，或者这个页面已经换了位置。</p>
+    <p class="tip">本站地址已经优化过，如果你是从旧链接点进来的，下面的入口都能到达。</p>
+
+    <div class="links">
+      <a href="/" class="home">返回首页</a>
+      <a href="/javaweb/">JavaWeb</a>
+      <a href="/database/">数据库</a>
+      <a href="/routing/">路由交换</a>
+      <a href="/maogai/">毛概</a>
+      <a href="/cet4-writing/">CET-4 作文</a>
+      <a href="/exam/">考试安排</a>
+      <a href="/about/">关于本站</a>
+    </div>
+
+    <div class="foot">FINAL REVIEW &middot; YU FENGYUAN</div>
+  </div>
+</body>
+</html>

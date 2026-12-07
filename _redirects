@@ -1,2 +1,40 @@
 # Cloudflare Pages Redirects
-# 保持空文件，所有路由由 index.html 处理
+# 旧的中文文件地址 -> 新的英文路径（301 永久跳转，已分享的旧链接不会失效）
+
+/JavaWeb%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%80%BB%E7%BB%93 /javaweb/ 301
+/JavaWeb%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%80%BB%E7%BB%93.html /javaweb/ 301
+/JavaWeb期末复习总结 /javaweb/ 301
+/JavaWeb期末复习总结.html /javaweb/ 301
+
+/%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%80%BB%E7%BB%93 /database/ 301
+/%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%80%BB%E7%BB%93.html /database/ 301
+/数据库期末复习总结 /database/ 301
+/数据库期末复习总结.html /database/ 301
+
+/%E8%B7%AF%E7%94%B1%E4%BA%A4%E6%8D%A2%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0 /routing/ 301
+/%E8%B7%AF%E7%94%B1%E4%BA%A4%E6%8D%A2%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0.html /routing/ 301
+/路由交换期末复习 /routing/ 301
+/路由交换期末复习.html /routing/ 301
+
+/%E6%AF%9B%E6%A6%82%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%80%BB%E7%BB%93 /maogai/ 301
+/%E6%AF%9B%E6%A6%82%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%80%BB%E7%BB%93.html /maogai/ 301
+/毛概期末复习总结 /maogai/ 301
+/毛概期末复习总结.html /maogai/ 301
+
+/%E8%8B%B1%E8%AF%ADCET4%E4%BD%9C%E6%96%87%E6%A8%A1%E6%9D%BF /cet4-writing/ 301
+/%E8%8B%B1%E8%AF%ADCET4%E4%BD%9C%E6%96%87%E6%A8%A1%E6%9D%BF.html /cet4-writing/ 301
+/英语CET4作文模板 /cet4-writing/ 301
+/英语CET4作文模板.html /cet4-writing/ 301
+
+/%E7%BD%91%E7%BB%9C241_%E7%BD%91%E7%BB%9C242_%E8%80%83%E8%AF%95%E5%AE%89%E6%8E%92 /exam/ 301
+/%E7%BD%91%E7%BB%9C241_%E7%BD%91%E7%BB%9C242_%E8%80%83%E8%AF%95%E5%AE%89%E6%8E%92.html /exam/ 301
+/网络241_网络242_考试安排 /exam/ 301
+/网络241_网络242_考试安排.html /exam/ 301
+
+/%E5%85%B3%E4%BA%8E%E6%9C%AC%E7%AB%99 /about/ 301
+/%E5%85%B3%E4%BA%8E%E6%9C%AC%E7%AB%99.html /about/ 301
+/关于本站 /about/ 301
+/关于本站.html /about/ 301
+
+# 旧首页地址
+/index.html / 301
