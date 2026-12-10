@@ -401,6 +401,7 @@
       animation: sentIn 0.34s cubic-bezier(0.4, 0, 0.2, 1) both;
     }
     .en-line.is-expanded .sent:first-child { border-top: none; }
+    .en-line.is-expanded br.lb { display: none; }
     .en-line.is-expanded .sent::before {
       content: counter(sentn);
       position: absolute;
@@ -723,108 +724,14 @@
     }
     .sidebar-nav > .sidebar-group:first-child { margin-top: 0.15rem; }
 
-    /* ═══════════════════════════ 万能句（开头 / 结尾） ═══════════════════════════ */
-    .quote-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      margin: 0.4rem 0 0.2rem;
-    }
-    .quote-item {
-      background: var(--bg-warm);
-      border-left: 3px solid var(--teal);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      padding: 0.7rem 0.95rem 0.75rem;
-    }
-    .q-tag {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--teal);
-      background: var(--teal-soft);
-      padding: 0.08rem 0.42rem;
-      border-radius: 3px;
-      margin-bottom: 0.35rem;
-    }
-    .q-head {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.35rem;
-    }
-    .q-head .q-tag { margin-bottom: 0; }
-    .q-head .mini-btn { margin-left: auto; }
-    .q-en {
-      font-family: Georgia, 'Times New Roman', 'Noto Serif SC', serif;
-      font-size: 1rem;
-      line-height: 1.95;
-      color: var(--ink);
-    }
-    .q-cn {
-      font-size: 0.78rem;
-      line-height: 1.7;
-      color: var(--muted);
-      margin-top: 0.2rem;
-    }
-
-    /* ═══════════════════════════ 应用文模板卡 ═══════════════════════════ */
-    .letter-card {
-      border: 1px solid var(--rule);
-      border-radius: var(--radius-md);
-      padding: 1.15rem 1.35rem 1.2rem;
-      margin-bottom: 0.9rem;
-      background: var(--bg-card);
-      transition: border-color var(--transition), box-shadow var(--transition);
-    }
-    .letter-card:hover {
-      border-color: var(--rule-strong);
-      box-shadow: var(--shadow-md);
-    }
-    .letter-head {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-      padding-bottom: 0.6rem;
-      margin-bottom: 0.7rem;
-      border-bottom: 1px dashed var(--rule);
-    }
-    .letter-no {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.6rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.12rem 0.4rem;
-      border-radius: 3px;
-    }
-    .letter-title {
-      font-family: 'Noto Serif SC', serif;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
+    /* ═══════════════════════════ 应用文：填空与注释 ═══════════════════════════ */
     .letter-en {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.64rem;
+      font-weight: 400;
       color: var(--muted);
       letter-spacing: 0.04em;
-    }
-    .letter-body p {
-      font-family: Georgia, 'Times New Roman', 'Noto Serif SC', serif;
-      font-size: 1rem;
-      line-height: 1.95;
-      color: var(--ink);
-      margin-bottom: 0.2rem;
-    }
-    .letter-body p.sign { color: var(--ink-secondary); margin-top: 0.35rem; }
-    .letter-body .notice-title {
-      text-align: center;
-      font-weight: 700;
-      letter-spacing: 0.32em;
-      margin-bottom: 0.35rem;
+      margin-left: 0.4rem;
     }
     .slot {
       display: inline-block;
@@ -842,66 +749,7 @@
       font-weight: 400;
       color: var(--muted);
     }
-    .letter-note {
-      margin-top: 0.75rem;
-      padding: 0.45rem 0.7rem;
-      border-radius: 6px;
-      background: var(--teal-soft);
-      color: var(--teal);
-      font-size: 0.78rem;
-      line-height: 1.7;
-    }
-    .letter-tools {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
-    .letter-tools .smooth-toggle { font-size: 0.74rem; }
-    .mini-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      padding: 0.16rem 0.55rem;
-      border: 1px solid var(--rule);
-      border-radius: 20px;
-      background: var(--bg-card);
-      color: var(--muted);
-      font-family: 'Noto Sans SC', sans-serif;
-      font-size: 0.7rem;
-      line-height: 1.5;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-    .mini-btn:hover {
-      color: var(--teal);
-      border-color: var(--teal);
-      background: var(--teal-soft);
-    }
-    .letter-body p.sign { text-align: right; }
-    .letter-body .sent-cn {
-      display: none;
-      margin-top: 0.1rem;
-      padding-left: 0.8rem;
-      border-left: 2px solid var(--teal-soft);
-      font-family: 'Noto Sans SC', sans-serif;
-      font-size: 0.9rem;
-      line-height: 1.85;
-      color: var(--ink-secondary);
-      letter-spacing: 0;
-    }
-    .letter-body.is-expanded .sent-cn {
-      display: block;
-      animation: sentIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
-    }
-    .letter-body.is-expanded p { margin-bottom: 0.55rem; }
-    .letter-body.is-expanded p.sign { margin-top: 0.35rem; }
-    .letter-body p.sign .sent-cn {
-      border-left: none;
-      padding-left: 0;
-      text-align: right;
-    }
+    body.hide-cn .anno { opacity: 0.35; }
 
     /* ═══════════════════════════ POPOVER ═══════════════════════════ */
     .pop {
@@ -1067,10 +915,11 @@
     @media (prefers-reduced-motion: reduce) { .section { animation: none; } }
 
     /* ═══════════════════════════ RESPONSIVE ═══════════════════════════ */
-    @media (min-width: 901px) and (max-height: 860px) {
+    @media (min-width: 901px) {
       .sidebar { max-height: calc(100vh - 6rem); overflow-y: auto; padding-right: 0.3rem; }
       .sidebar::-webkit-scrollbar { width: 4px; }
       .sidebar::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 2px; }
+      .sidebar::-webkit-scrollbar-track { background: transparent; }
     }
 
     @media (max-width: 900px) {
@@ -1112,8 +961,6 @@
       .chapter { margin: 2rem 0 1.2rem; padding-top: 1.4rem; }
       .chapter h2 { font-size: 1.32rem; }
       .chapter p { font-size: 0.82rem; }
-      .letter-card { padding: 0.95rem 1rem 1rem; }
-      .letter-body p { font-size: 0.94rem; line-height: 1.9; }
       .slot { min-width: 2.6em; }
       .toolbar { padding: 0.6rem 0.7rem; }
       .toolbar-label { display: none; }
@@ -1190,13 +1037,19 @@
         <a class="sidebar-link" href="#bank"><span class="num">05</span>万能填空素材</a>
         <a class="sidebar-link" href="#plan"><span class="num">06</span>背诵与套用流程</a>
         <div class="sidebar-group">应用文</div>
-        <a class="sidebar-link" href="#app-open"><span class="num">07</span>万能开头与结尾</a>
-        <a class="sidebar-link" href="#app-types"><span class="num">08</span>六类分型模板</a>
-        <a class="sidebar-link" href="#app-bank"><span class="num">09</span>保命句型库</a>
+        <a class="sidebar-link" href="#app-open"><span class="num">07</span>万能开头</a>
+        <a class="sidebar-link" href="#app-end"><span class="num">08</span>万能结尾</a>
+        <a class="sidebar-link" href="#app-t1"><span class="num">09</span>建议信</a>
+        <a class="sidebar-link" href="#app-t2"><span class="num">10</span>感谢信</a>
+        <a class="sidebar-link" href="#app-t3"><span class="num">11</span>道歉信</a>
+        <a class="sidebar-link" href="#app-t4"><span class="num">12</span>邀请信</a>
+        <a class="sidebar-link" href="#app-t5"><span class="num">13</span>申请信</a>
+        <a class="sidebar-link" href="#app-t6"><span class="num">14</span>通知</a>
+        <a class="sidebar-link" href="#app-bank"><span class="num">15</span>保命句型库</a>
       </nav>
       <div class="sidebar-tip">
         <strong>小提示</strong>
-        议论文：点单词查义，点原文栏的「逐词直译」按句拆开。应用文：同样点词可查义，每封模板还能「逐句翻译」和 🔊 朗读。
+        议论文：点单词查义，点原文栏的「逐词直译」按句拆开。应用文：同样点词可查义，每段都能「逐词直译」按句拆开，还能 🔊 朗读。
       </div>
     </aside>
 
@@ -1496,60 +1349,69 @@
         <p>四级写作的另一半是应用文：格式固定、句式有限、套用空间最大。开头结尾各背一套，六类模板记住骨架，考场上只换话题词。</p>
       </div>
 
-      <!-- ───────────── 万能开头结尾 ───────────── -->
+      <!-- ───────────── 万能开头 ───────────── -->
       <section class="section" id="app-open">
         <div class="section-head">
           <span class="section-num">OPEN</span>
-          <h2>万能开头与结尾 · 任何一封信用得上
-            <span class="sub">三句开头选一句、一句收尾定调；每句都能点词、朗读</span>
+          <h2>万能开头 · 三选一 <span class="letter-en">Three Openings</span>
+            <span class="sub">任何一封信都能用 &middot; 约 60 词</span>
           </h2>
         </div>
 
-        <h3>一、万能开头（三选一）</h3>
-        <div class="quote-list">
-          <div class="quote-item">
-            <div class="q-head">
-              <span class="q-tag">A · 直接说明目的</span>
-              <button class="mini-btn" type="button" data-speak-q>🔊 朗读</button>
-            </div>
-            <p class="q-en"><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="writing">writing</span> <span class="w" data-w="to">to</span> <span class="slot">______</span><span class="anno">（目的：express my thanks / make an apology / make a suggestion / invite you to …）</span>.</p>
-            <p class="q-cn">我写这封信是为了……（最通用，任何信都能用）</p>
+        <div class="en-block">
+          <div class="en-tools">
+            <span class="en-label">Original</span>
+            <span class="hint-chip">点击任意单词</span>
+            <button class="speak-btn" data-speak>朗读本段</button>
           </div>
-          <div class="quote-item">
-            <div class="q-head">
-              <span class="q-tag">B · 先自我介绍</span>
-              <button class="mini-btn" type="button" data-speak-q>🔊 朗读</button>
-            </div>
-            <p class="q-en"><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="li ming">Li Ming</span>, <span class="w" data-w="a">a</span> <span class="w" data-w="sophomore">sophomore</span> <span class="w" data-w="majoring">majoring</span> <span class="w" data-w="in">in</span> <span class="slot">______</span><span class="anno">（专业）</span> <span class="w" data-w="at">at</span> <span class="slot">______</span><span class="anno">（学校）</span>. <span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="writing">writing</span> <span class="w" data-w="to">to</span> …</p>
-            <p class="q-cn">我是李明，××大学××专业的大二学生。我写信是为了……（收信人不认识你时用）</p>
+          <div class="lit-toggle-row">
+            <button class="smooth-toggle" type="button" aria-expanded="false">
+              <span class="t-icon">+</span><span class="t-label">逐词直译</span>
+            </button>
+            <span class="lit-toggle-hint">点开后原文按句拆开</span>
           </div>
-          <div class="quote-item">
-            <div class="q-head">
-              <span class="q-tag">C · 回复对方来信</span>
-              <button class="mini-btn" type="button" data-speak-q>🔊 朗读</button>
-            </div>
-            <p class="q-en"><span class="w" data-w="thank">Thank</span> <span class="w" data-w="you">you</span> <span class="w" data-w="for">for</span> <span class="w" data-w="your">your</span> <span class="w" data-w="letter">letter</span> <span class="w" data-w="of">of</span> <span class="slot">______</span><span class="anno">（日期）</span>. <span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="glad">glad</span> <span class="w" data-w="to">to</span> …</p>
-            <p class="q-cn">感谢你××日的来信。我很高兴……（题干写明「回信」时用）</p>
-          </div>
+          <p class="en-line"><span class="sent" data-cn="（A 直接说明目的）我|写信|是为了|……。"><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="writing">writing</span> <span class="w" data-w="to">to</span> <span class="slot">______</span><span class="anno">（目的：express my thanks / make an apology / make a suggestion / invite you to …）</span>.</span><br class="lb"> <span class="sent" data-cn="（B 先自我介绍）我|是|李明，|一名|大二学生，|主修|……，|在|……。|我|写信|是为了|……。"><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="li ming">Li Ming</span>, <span class="w" data-w="a">a</span> <span class="w" data-w="sophomore">sophomore</span> <span class="w" data-w="majoring">majoring</span> <span class="w" data-w="in">in</span> <span class="slot">______</span><span class="anno">（专业）</span> <span class="w" data-w="at">at</span> <span class="slot">______</span><span class="anno">（学校）</span>. <span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="writing">writing</span> <span class="w" data-w="to">to</span> …</span><br class="lb"> <span class="sent" data-cn="（C 回复来信）感谢|你|……日的|来信。|我|很高兴|……。"><span class="w" data-w="thank">Thank</span> <span class="w" data-w="you">you</span> <span class="w" data-w="for">for</span> <span class="w" data-w="your">your</span> <span class="w" data-w="letter">letter</span> <span class="w" data-w="of">of</span> <span class="slot">______</span><span class="anno">（日期）</span>. <span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="glad">glad</span> <span class="w" data-w="to">to</span> …</span></p>
         </div>
-        <h3>二、万能结尾（背一句就够）</h3>
-        <div class="quote-list">
-          <div class="quote-item">
-            <div class="q-head">
-              <span class="q-tag">END · 主推</span>
-              <button class="mini-btn" type="button" data-speak-q>🔊 朗读</button>
-            </div>
-            <p class="q-en"><span class="w" data-w="i">I</span> <span class="w" data-w="would">would</span> <span class="w" data-w="appreciate">appreciate</span> <span class="w" data-w="it">it</span> <span class="w" data-w="if">if</span> <span class="w" data-w="you">you</span> <span class="w" data-w="could">could</span> <span class="slot">______</span><span class="anno">（take my suggestion into consideration / reply at your earliest convenience）</span>. <span class="w" data-w="looking">Looking</span> <span class="w" data-w="forward">forward</span> <span class="w" data-w="to">to</span> <span class="w" data-w="your">your</span> <span class="w" data-w="reply">reply</span>.</p>
-            <p class="q-cn">如果你能……我将不胜感激。期待你的回复。</p>
+        <div class="cn-block">
+          <div class="block-title">Reference Translation &middot; 参考译文</div>
+          <p class="cn-smooth">三种开头按需选一：<b>A</b> 直接说明目的——我写这封信是为了……；<b>B</b> 先自我介绍——我是李明，××大学××专业的大二学生，我写信是为了……；<b>C</b> 回复对方来信——感谢你××日的来信，我很高兴……。</p>
+        </div>
+        <div class="callout callout-default">
+          <div class="callout-title">怎么选</div>
+          <p>收信人不认识你 → B；题干要求「回信」→ C；其余情况一律用 A，最稳。</p>
+        </div>
+      </section>
+
+      <!-- ───────────── 万能结尾 ───────────── -->
+      <section class="section" id="app-end">
+        <div class="section-head">
+          <span class="section-num">END</span>
+          <h2>万能结尾 · 背一句就够 <span class="letter-en">Two Endings</span>
+            <span class="sub">一句收尾定调 &middot; 约 25 词</span>
+          </h2>
+        </div>
+
+        <div class="en-block">
+          <div class="en-tools">
+            <span class="en-label">Original</span>
+            <span class="hint-chip">点击任意单词</span>
+            <button class="speak-btn" data-speak>朗读本段</button>
           </div>
-          <div class="quote-item">
-            <div class="q-head">
-              <span class="q-tag">END · 备选</span>
-              <button class="mini-btn" type="button" data-speak-q>🔊 朗读</button>
-            </div>
-            <p class="q-en"><span class="w" data-w="thank">Thank</span> <span class="w" data-w="you">you</span> <span class="w" data-w="again">again</span> <span class="w" data-w="for">for</span> <span class="slot">______</span><span class="anno">（感谢 / 理解）</span>. <span class="w" data-w="best">Best</span> <span class="w" data-w="wishes">wishes</span>!</p>
-            <p class="q-cn">再次感谢你的……。祝好！</p>
+          <div class="lit-toggle-row">
+            <button class="smooth-toggle" type="button" aria-expanded="false">
+              <span class="t-icon">+</span><span class="t-label">逐词直译</span>
+            </button>
+            <span class="lit-toggle-hint">点开后原文按句拆开</span>
           </div>
+          <p class="en-line"><span class="sent" data-cn="如果|你|能|……，|我|将|不胜感激。|期待|你的|回复。"><span class="w" data-w="i">I</span> <span class="w" data-w="would">would</span> <span class="w" data-w="appreciate">appreciate</span> <span class="w" data-w="it">it</span> <span class="w" data-w="if">if</span> <span class="w" data-w="you">you</span> <span class="w" data-w="could">could</span> <span class="slot">______</span><span class="anno">（take my suggestion into consideration / reply at your earliest convenience）</span>. <span class="w" data-w="looking">Looking</span> <span class="w" data-w="forward">forward</span> <span class="w" data-w="to">to</span> <span class="w" data-w="your">your</span> <span class="w" data-w="reply">reply</span>.</span><br class="lb"> <span class="sent" data-cn="再次|感谢|你的|……。|祝|好！"><span class="w" data-w="thank">Thank</span> <span class="w" data-w="you">you</span> <span class="w" data-w="again">again</span> <span class="w" data-w="for">for</span> <span class="slot">______</span><span class="anno">（感谢 / 理解）</span>. <span class="w" data-w="best">Best</span> <span class="w" data-w="wishes">wishes</span>!</span></p>
+        </div>
+        <div class="cn-block">
+          <div class="block-title">Reference Translation &middot; 参考译文</div>
+          <p class="cn-smooth">主推：如果你能……，我将不胜感激，期待你的回复。备选：再次感谢你的……，祝好！</p>
+        </div>
+        <div class="callout callout-default">
+          <div class="callout-title">怎么选</div>
+          <p>建议、申请、邀请类用主推句（<code>I would appreciate it if…</code>）；感谢信用备选句收尾更自然。</p>
         </div>
 
         <div class="callout callout-default">
@@ -1558,165 +1420,201 @@
         </div>
       </section>
 
-      <!-- ───────────── 六类模板 ───────────── -->
-      <section class="section" id="app-types">
+      <!-- ───────────── 建议信 ───────────── -->
+      <section class="section" id="app-t1">
         <div class="section-head">
-          <span class="section-num">TEMPLATE</span>
-          <h2>六类分型模板 · 换话题词就能用
-            <span class="sub">点词查义 &middot; 点「逐句翻译」展开中文 &middot; 可整封朗读</span>
+          <span class="section-num">LETTER 01</span>
+          <h2>建议信 <span class="letter-en">Suggestion Letter</span>
+            <span class="sub">书信第 1 类 &middot; 约 60 词 &middot; 两点建议 + 理由</span>
           </h2>
         </div>
 
-        <div class="letter-card">
-          <div class="letter-head">
-            <span class="letter-no">01</span>
-            <span class="letter-title">建议信</span>
-            <span class="letter-en">Suggestion Letter</span>
-            <div class="letter-tools">
-              <button class="mini-btn" type="button" data-speak-letter>🔊 朗读</button>
-              <button class="smooth-toggle" type="button" aria-expanded="false" data-letter-toggle>
-                <span class="t-icon">+</span><span class="t-label">逐句翻译</span>
-              </button>
-            </div>
+        <div class="en-block">
+          <div class="en-tools">
+            <span class="en-label">Original</span>
+            <span class="hint-chip">点击任意单词</span>
+            <button class="speak-btn" data-speak>朗读本段</button>
           </div>
-          <div class="letter-body">
-            <p><span class="w" data-w="dear">Dear</span> <span class="slot">______</span>,<span class="sent-cn">亲爱的……：</span></p>
-            <p><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="writing">writing</span> <span class="w" data-w="to">to</span> <span class="w" data-w="make">make</span> <span class="w" data-w="some">some</span> <span class="w" data-w="suggestions">suggestions</span> <span class="w" data-w="about">about</span> <span class="slot">______</span><span class="anno">（话题）</span>.<span class="sent-cn">我写信是为了就……提出一些建议。</span></p>
-            <p><span class="w" data-w="first">First</span>, <span class="w" data-w="it">it</span> <span class="w" data-w="would">would</span> <span class="w" data-w="be">be</span> <span class="w" data-w="wise">wise</span> <span class="w" data-w="to">to</span> <span class="slot">______</span>, <span class="w" data-w="because">because</span> <span class="slot">______</span>.<span class="sent-cn">首先，……将是明智的做法，因为……。</span></p>
-            <p><span class="w" data-w="in">In</span> <span class="w" data-w="addition">addition</span>, <span class="w" data-w="you">you</span> <span class="w" data-w="are">are</span> <span class="w" data-w="supposed">supposed</span> <span class="w" data-w="to">to</span> <span class="slot">______</span>, <span class="w" data-w="which">which</span> <span class="w" data-w="can">can</span> <span class="w" data-w="help">help</span> <span class="w" data-w="you">you</span> <span class="slot">______</span>.<span class="sent-cn">此外，你应该……，这能帮助你……。</span></p>
-            <p><span class="w" data-w="i">I</span> <span class="w" data-w="hope">hope</span> <span class="w" data-w="these">these</span> <span class="w" data-w="suggestions">suggestions</span> <span class="w" data-w="will">will</span> <span class="w" data-w="be">be</span> <span class="w" data-w="of">of</span> <span class="w" data-w="great">great</span> <span class="w" data-w="help">help</span> <span class="w" data-w="to">to</span> <span class="w" data-w="you">you</span>.<span class="sent-cn">我希望这些建议对你有很大帮助。</span></p>
-            <p><span class="w" data-w="i">I</span> <span class="w" data-w="would">would</span> <span class="w" data-w="appreciate">appreciate</span> <span class="w" data-w="it">it</span> <span class="w" data-w="if">if</span> <span class="w" data-w="you">you</span> <span class="w" data-w="could">could</span> <span class="w" data-w="take">take</span> <span class="w" data-w="my">my</span> <span class="w" data-w="suggestions">suggestions</span> <span class="w" data-w="into">into</span> <span class="w" data-w="consideration">consideration</span>.<span class="sent-cn">如果你能考虑我的建议，我将不胜感激。</span></p>
-            <p><span class="w" data-w="looking">Looking</span> <span class="w" data-w="forward">forward</span> <span class="w" data-w="to">to</span> <span class="w" data-w="your">your</span> <span class="w" data-w="reply">reply</span>.<span class="sent-cn">期待你的回复。</span></p>
-            <p class="sign"><span class="w" data-w="yours">Yours</span> <span class="w" data-w="sincerely">sincerely</span>,<span class="sent-cn">此致敬礼（书信结尾敬语）</span></p>
-            <p class="sign"><span class="w" data-w="li ming">Li Ming</span><span class="sent-cn">李明（署名）</span></p>
+          <div class="lit-toggle-row">
+            <button class="smooth-toggle" type="button" aria-expanded="false">
+              <span class="t-icon">+</span><span class="t-label">逐词直译</span>
+            </button>
+            <span class="lit-toggle-hint">点开后原文按句拆开</span>
           </div>
-          <div class="letter-note">两条建议都要落到具体做法上，<b>because</b> 后面必须给理由，只提建议不给理由最容易被扣分。</div>
+          <p class="en-line"><span class="sent" data-cn="亲爱的|……："><span class="w" data-w="dear">Dear</span> <span class="slot">______</span>,</span><br class="lb"> <span class="sent" data-cn="我|写信|是为了|就|……|提出|一些|建议。"><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="writing">writing</span> <span class="w" data-w="to">to</span> <span class="w" data-w="make">make</span> <span class="w" data-w="some">some</span> <span class="w" data-w="suggestions">suggestions</span> <span class="w" data-w="about">about</span> <span class="slot">______</span><span class="anno">（话题）</span>.</span> <span class="sent" data-cn="首先，|……|将是|明智的，|因为|……。"><span class="w" data-w="first">First</span>, <span class="w" data-w="it">it</span> <span class="w" data-w="would">would</span> <span class="w" data-w="be">be</span> <span class="w" data-w="wise">wise</span> <span class="w" data-w="to">to</span> <span class="slot">______</span>, <span class="w" data-w="because">because</span> <span class="slot">______</span>.</span> <span class="sent" data-cn="此外，|你|应该|……，|这|能|帮助|你|……。"><span class="w" data-w="in">In</span> <span class="w" data-w="addition">addition</span>, <span class="w" data-w="you">you</span> <span class="w" data-w="are">are</span> <span class="w" data-w="supposed">supposed</span> <span class="w" data-w="to">to</span> <span class="slot">______</span>, <span class="w" data-w="which">which</span> <span class="w" data-w="can">can</span> <span class="w" data-w="help">help</span> <span class="w" data-w="you">you</span> <span class="slot">______</span>.</span> <span class="sent" data-cn="我|希望|这些|建议|会|对|你|有|很大|帮助。"><span class="w" data-w="i">I</span> <span class="w" data-w="hope">hope</span> <span class="w" data-w="these">these</span> <span class="w" data-w="suggestions">suggestions</span> <span class="w" data-w="will">will</span> <span class="w" data-w="be">be</span> <span class="w" data-w="of">of</span> <span class="w" data-w="great">great</span> <span class="w" data-w="help">help</span> <span class="w" data-w="to">to</span> <span class="w" data-w="you">you</span>.</span> <span class="sent" data-cn="如果|你|能|把|我的|建议|纳入|考虑，|我|将|不胜感激。"><span class="w" data-w="i">I</span> <span class="w" data-w="would">would</span> <span class="w" data-w="appreciate">appreciate</span> <span class="w" data-w="it">it</span> <span class="w" data-w="if">if</span> <span class="w" data-w="you">you</span> <span class="w" data-w="could">could</span> <span class="w" data-w="take">take</span> <span class="w" data-w="my">my</span> <span class="w" data-w="suggestions">suggestions</span> <span class="w" data-w="into">into</span> <span class="w" data-w="consideration">consideration</span>.</span> <span class="sent" data-cn="期待|你的|回复。"><span class="w" data-w="looking">Looking</span> <span class="w" data-w="forward">forward</span> <span class="w" data-w="to">to</span> <span class="w" data-w="your">your</span> <span class="w" data-w="reply">reply</span>.</span><br class="lb"> <span class="sent" data-cn="此致|敬礼"><span class="w" data-w="yours">Yours</span> <span class="w" data-w="sincerely">sincerely</span>,</span><br class="lb"> <span class="sent" data-cn="李明|（署名）"><span class="w" data-w="li ming">Li Ming</span></span></p>
         </div>
-        <div class="letter-card">
-          <div class="letter-head">
-            <span class="letter-no">02</span>
-            <span class="letter-title">感谢信</span>
-            <span class="letter-en">Thank-you Letter</span>
-            <div class="letter-tools">
-              <button class="mini-btn" type="button" data-speak-letter>🔊 朗读</button>
-              <button class="smooth-toggle" type="button" aria-expanded="false" data-letter-toggle>
-                <span class="t-icon">+</span><span class="t-label">逐句翻译</span>
-              </button>
-            </div>
-          </div>
-          <div class="letter-body">
-            <p><span class="w" data-w="dear">Dear</span> <span class="slot">______</span>,<span class="sent-cn">亲爱的……：</span></p>
-            <p><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="writing">writing</span> <span class="w" data-w="to">to</span> <span class="w" data-w="express">express</span> <span class="w" data-w="my">my</span> <span class="w" data-w="heartfelt">heartfelt</span> <span class="w" data-w="thanks">thanks</span> <span class="w" data-w="for">for</span> <span class="slot">______</span><span class="anno">（your warm reception / your generous help）</span>.<span class="sent-cn">我写信是为了对……表达我衷心的感谢。</span></p>
-            <p><span class="w" data-w="without">Without</span> <span class="w" data-w="your">your</span> <span class="slot">______</span>, <span class="w" data-w="i">I</span> <span class="w" data-w="could">could</span> <span class="w" data-w="not">not</span> <span class="w" data-w="have">have</span> <span class="slot">______</span>.<span class="sent-cn">没有你的……，我本不可能……。</span></p>
-            <p><span class="w" data-w="what">What</span> <span class="w" data-w="impressed">impressed</span> <span class="w" data-w="me">me</span> <span class="w" data-w="most">most</span> <span class="w" data-w="was">was</span> <span class="slot">______</span><span class="anno">（最难忘的细节）</span>.<span class="sent-cn">给我印象最深的是……。</span></p>
-            <p><span class="w" data-w="thank">Thank</span> <span class="w" data-w="you">you</span> <span class="w" data-w="again">again</span> <span class="w" data-w="for">for</span> <span class="w" data-w="your">your</span> <span class="w" data-w="kindness">kindness</span>.<span class="sent-cn">再次感谢你的好意。</span></p>
-            <p><span class="w" data-w="i">I</span> <span class="w" data-w="hope">hope</span> <span class="w" data-w="i">I</span> <span class="w" data-w="can">can</span> <span class="w" data-w="do">do</span> <span class="w" data-w="something">something</span> <span class="w" data-w="for">for</span> <span class="w" data-w="you">you</span> <span class="w" data-w="in">in</span> <span class="w" data-w="return">return</span> <span class="w" data-w="someday">someday</span>.<span class="sent-cn">我希望有一天能为你做点什么作为回报。</span></p>
-            <p><span class="w" data-w="best">Best</span> <span class="w" data-w="wishes">wishes</span>!<span class="sent-cn">祝好！</span></p>
-            <p class="sign"><span class="w" data-w="yours">Yours</span> <span class="w" data-w="sincerely">sincerely</span>,<span class="sent-cn">此致敬礼</span></p>
-            <p class="sign"><span class="w" data-w="li ming">Li Ming</span><span class="sent-cn">李明（署名）</span></p>
-          </div>
-          <div class="letter-note"><b>Without your …, I could not have …</b> 是虚拟语气，几乎是感谢信里最值钱的一句；细节写具体，感谢才不空。</div>
+        <div class="cn-block">
+          <div class="block-title">Reference Translation &middot; 参考译文</div>
+          <p class="cn-smooth">亲爱的××：我写信是想就……提出几点建议。首先，……将是明智的做法，因为……。此外，你应该……，这能帮助你……。希望这些建议对你有帮助；如果你能考虑我的建议，我将不胜感激。期待你的回复。此致敬礼，李明。</p>
         </div>
-        <div class="letter-card">
-          <div class="letter-head">
-            <span class="letter-no">03</span>
-            <span class="letter-title">道歉信</span>
-            <span class="letter-en">Apology Letter</span>
-            <div class="letter-tools">
-              <button class="mini-btn" type="button" data-speak-letter>🔊 朗读</button>
-              <button class="smooth-toggle" type="button" aria-expanded="false" data-letter-toggle>
-                <span class="t-icon">+</span><span class="t-label">逐句翻译</span>
-              </button>
-            </div>
-          </div>
-          <div class="letter-body">
-            <p><span class="w" data-w="dear">Dear</span> <span class="slot">______</span>,<span class="sent-cn">亲爱的……：</span></p>
-            <p><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="writing">writing</span> <span class="w" data-w="to">to</span> <span class="w" data-w="make">make</span> <span class="w" data-w="a">a</span> <span class="w" data-w="sincere">sincere</span> <span class="w" data-w="apology">apology</span> <span class="w" data-w="for">for</span> <span class="slot">______</span><span class="anno">（not being able to attend your party / losing the book you lent me）</span>.<span class="sent-cn">我写信是为了就……真诚地道歉。</span></p>
-            <p><span class="w" data-w="the">The</span> <span class="w" data-w="reason">reason</span> <span class="w" data-w="is">is</span> <span class="w" data-w="that">that</span> <span class="slot">______</span><span class="anno">（I was suddenly ill / I had an important exam）</span>.<span class="sent-cn">原因是……。</span></p>
-            <p><span class="w" data-w="to">To</span> <span class="w" data-w="make">make</span> <span class="w" data-w="up">up</span> <span class="w" data-w="for">for</span> <span class="w" data-w="it">it</span>, <span class="w" data-w="i">I</span> <span class="w" data-w="would">would</span> <span class="w" data-w="like">like</span> <span class="w" data-w="to">to</span> <span class="slot">______</span><span class="anno">（invite you to dinner / buy you a new copy）</span>.<span class="sent-cn">为了弥补，我想……。</span></p>
-            <p><span class="w" data-w="i">I</span> <span class="w" data-w="hope">hope</span> <span class="w" data-w="you">you</span> <span class="w" data-w="can">can</span> <span class="w" data-w="accept">accept</span> <span class="w" data-w="my">my</span> <span class="w" data-w="apology">apology</span> <span class="w" data-w="and">and</span> <span class="w" data-w="forgive">forgive</span> <span class="w" data-w="my">my</span> <span class="w" data-w="carelessness">carelessness</span>.<span class="sent-cn">我希望你能接受我的道歉，原谅我的粗心。</span></p>
-            <p class="sign"><span class="w" data-w="yours">Yours</span> <span class="w" data-w="sincerely">sincerely</span>,<span class="sent-cn">此致敬礼</span></p>
-            <p class="sign"><span class="w" data-w="li ming">Li Ming</span><span class="sent-cn">李明（署名）</span></p>
-          </div>
-          <div class="letter-note">道歉三步走：<b>道歉 → 原因 → 补救</b>。少了补救措施，读起来就像找借口。</div>
+        <div class="callout callout-default">
+          <div class="callout-title">句式亮点 &middot; 两条建议</div>
+          <p>两条建议都要落到具体做法上，<b>because</b> 后面必须给理由，只提建议不给理由最容易被扣分。</p>
         </div>
-        <div class="letter-card">
-          <div class="letter-head">
-            <span class="letter-no">04</span>
-            <span class="letter-title">邀请信</span>
-            <span class="letter-en">Invitation Letter</span>
-            <div class="letter-tools">
-              <button class="mini-btn" type="button" data-speak-letter>🔊 朗读</button>
-              <button class="smooth-toggle" type="button" aria-expanded="false" data-letter-toggle>
-                <span class="t-icon">+</span><span class="t-label">逐句翻译</span>
-              </button>
-            </div>
-          </div>
-          <div class="letter-body">
-            <p><span class="w" data-w="dear">Dear</span> <span class="slot">______</span>,<span class="sent-cn">亲爱的……：</span></p>
-            <p><span class="w" data-w="on">On</span> <span class="w" data-w="behalf">behalf</span> <span class="w" data-w="of">of</span> <span class="slot">______</span><span class="anno">（our class / the Students' Union）</span>, <span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="writing">writing</span> <span class="w" data-w="to">to</span> <span class="w" data-w="invite">invite</span> <span class="w" data-w="you">you</span> <span class="w" data-w="to">to</span> <span class="slot">______</span><span class="anno">（attend our English Evening / be the judge of our speech contest）</span>.<span class="sent-cn">我代表……写信邀请你……。</span></p>
-            <p><span class="w" data-w="the">The</span> <span class="w" data-w="activity">activity</span> <span class="w" data-w="will">will</span> <span class="w" data-w="be">be</span> <span class="w" data-w="held">held</span> <span class="w" data-w="in">in</span> <span class="slot">______</span><span class="anno">（地点）</span> <span class="w" data-w="at">at</span> <span class="slot">______</span><span class="anno">（时间）</span> <span class="w" data-w="on">on</span> <span class="slot">______</span><span class="anno">（日期）</span>.<span class="sent-cn">活动将于……（日期）……（时间）在……（地点）举行。</span></p>
-            <p><span class="w" data-w="it">It</span> <span class="w" data-w="will">will</span> <span class="w" data-w="include">include</span> <span class="slot">______</span><span class="anno">（活动内容）</span>, <span class="w" data-w="which">which</span> <span class="w" data-w="we">we</span> <span class="w" data-w="believe">believe</span> <span class="w" data-w="will">will</span> <span class="w" data-w="be">be</span> <span class="slot">______</span><span class="anno">（interesting and rewarding）</span>.<span class="sent-cn">活动包括……，我们相信它会……。</span></p>
-            <p><span class="w" data-w="we">We</span> <span class="w" data-w="would">would</span> <span class="w" data-w="feel">feel</span> <span class="w" data-w="much">much</span> <span class="w" data-w="honored">honored</span> <span class="w" data-w="if">if</span> <span class="w" data-w="you">you</span> <span class="w" data-w="could">could</span> <span class="w" data-w="come">come</span>.<span class="sent-cn">如果你能来，我们将深感荣幸。</span></p>
-            <p><span class="w" data-w="looking">Looking</span> <span class="w" data-w="forward">forward</span> <span class="w" data-w="to">to</span> <span class="w" data-w="your">your</span> <span class="w" data-w="reply">reply</span>.<span class="sent-cn">期待你的回复。</span></p>
-            <p class="sign"><span class="w" data-w="yours">Yours</span> <span class="w" data-w="sincerely">sincerely</span>,<span class="sent-cn">此致敬礼</span></p>
-            <p class="sign"><span class="w" data-w="li ming">Li Ming</span><span class="sent-cn">李明（署名）</span></p>
-          </div>
-          <div class="letter-note">时间、地点、活动内容<strong>三件套一个都不能漏</strong>——这三点就是邀请信的采分点，题干给了就照抄。</div>
-        </div>
-        <div class="letter-card">
-          <div class="letter-head">
-            <span class="letter-no">05</span>
-            <span class="letter-title">申请信 / 求职信</span>
-            <span class="letter-en">Application Letter</span>
-            <div class="letter-tools">
-              <button class="mini-btn" type="button" data-speak-letter>🔊 朗读</button>
-              <button class="smooth-toggle" type="button" aria-expanded="false" data-letter-toggle>
-                <span class="t-icon">+</span><span class="t-label">逐句翻译</span>
-              </button>
-            </div>
-          </div>
-          <div class="letter-body">
-            <p><span class="w" data-w="dear">Dear</span> <span class="slot">______</span>,<span class="sent-cn">亲爱的……：</span></p>
-            <p><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="li ming">Li Ming</span>, <span class="w" data-w="a">a</span> <span class="w" data-w="sophomore">sophomore</span> <span class="w" data-w="majoring">majoring</span> <span class="w" data-w="in">in</span> <span class="slot">______</span> <span class="w" data-w="at">at</span> <span class="slot">______</span> <span class="w" data-w="university">University</span>.<span class="sent-cn">我是李明，……大学……专业的大二学生。</span></p>
-            <p><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="writing">writing</span> <span class="w" data-w="to">to</span> <span class="w" data-w="apply">apply</span> <span class="w" data-w="for">for</span> <span class="slot">______</span><span class="anno">（the position of volunteer / a place in your program）</span>.<span class="sent-cn">我写信是为了申请……。</span></p>
-            <p><span class="w" data-w="my">My</span> <span class="w" data-w="qualifications">qualifications</span> <span class="w" data-w="are">are</span> <span class="w" data-w="as">as</span> <span class="w" data-w="follows">follows</span>.<span class="sent-cn">我的资历如下。</span></p>
-            <p><span class="w" data-w="first">First</span>, <span class="w" data-w="i">I</span> <span class="slot">______</span><span class="anno">（have passed CET-4 with a high score）</span>.<span class="sent-cn">首先，我……。</span></p>
-            <p><span class="w" data-w="second">Second</span>, <span class="w" data-w="i">I</span> <span class="slot">______</span><span class="anno">（have rich experience in …）</span>.<span class="sent-cn">其次，我……。</span></p>
-            <p><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="confident">confident</span> <span class="w" data-w="that">that</span> <span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="a">a</span> <span class="w" data-w="suitable">suitable</span> <span class="w" data-w="candidate">candidate</span> <span class="w" data-w="for">for</span> <span class="w" data-w="it">it</span>.<span class="sent-cn">我相信自己是这个职位/名额的合适人选。</span></p>
-            <p><span class="w" data-w="i">I</span> <span class="w" data-w="would">would</span> <span class="w" data-w="appreciate">appreciate</span> <span class="w" data-w="it">it</span> <span class="w" data-w="if">if</span> <span class="w" data-w="you">you</span> <span class="w" data-w="could">could</span> <span class="w" data-w="offer">offer</span> <span class="w" data-w="me">me</span> <span class="w" data-w="this">this</span> <span class="w" data-w="opportunity">opportunity</span>.<span class="sent-cn">如果你能给我这个机会，我将不胜感激。</span></p>
-            <p><span class="w" data-w="looking">Looking</span> <span class="w" data-w="forward">forward</span> <span class="w" data-w="to">to</span> <span class="w" data-w="your">your</span> <span class="w" data-w="reply">reply</span>.<span class="sent-cn">期待你的回复。</span></p>
-            <p class="sign"><span class="w" data-w="yours">Yours</span> <span class="w" data-w="sincerely">sincerely</span>,<span class="sent-cn">此致敬礼</span></p>
-            <p class="sign"><span class="w" data-w="li ming">Li Ming</span><span class="sent-cn">李明（署名）</span></p>
-          </div>
-          <div class="letter-note">优势用 <b>First / Second</b> 排开，一条配一个具体事实（分数、经历、证书），别只写 I am excellent。</div>
-        </div>
-        <div class="letter-card">
-          <div class="letter-head">
-            <span class="letter-no">06</span>
-            <span class="letter-title">通知</span>
-            <span class="letter-en">Notice</span>
-            <div class="letter-tools">
-              <button class="mini-btn" type="button" data-speak-letter>🔊 朗读</button>
-              <button class="smooth-toggle" type="button" aria-expanded="false" data-letter-toggle>
-                <span class="t-icon">+</span><span class="t-label">逐句翻译</span>
-              </button>
-            </div>
-          </div>
-          <div class="letter-body">
-            <p class="notice-title"><span class="w" data-w="notice">NOTICE</span><span class="sent-cn">通知（标题，大写居中）</span></p>
-            <p><span class="w" data-w="an">An</span> <span class="slot">______</span><span class="anno">（活动）</span> <span class="w" data-w="will">will</span> <span class="w" data-w="be">be</span> <span class="w" data-w="organized">organized</span> <span class="w" data-w="by">by</span> <span class="w" data-w="the">the</span> <span class="w" data-w="students">Students'</span> <span class="w" data-w="union">Union</span> <span class="w" data-w="in">in</span> <span class="slot">______</span><span class="anno">（地点）</span> <span class="w" data-w="at">at</span> <span class="slot">______</span><span class="anno">（时间）</span> <span class="w" data-w="on">on</span> <span class="slot">______</span><span class="anno">（日期）</span>.<span class="sent-cn">学生会将于……（日期）……（时间）在……（地点）组织一场……（活动）。</span></p>
-            <p><span class="w" data-w="the">The</span> <span class="w" data-w="activity">activity</span> <span class="w" data-w="aims">aims</span> <span class="w" data-w="to">to</span> <span class="slot">______</span><span class="anno">（目的）</span>, <span class="w" data-w="and">and</span> <span class="w" data-w="it">it</span> <span class="w" data-w="will">will</span> <span class="w" data-w="include">include</span> <span class="slot">______</span><span class="anno">（a speech contest, an English corner and so on）</span>.<span class="sent-cn">活动旨在……，内容包括……。</span></p>
-            <p><span class="w" data-w="those">Those</span> <span class="w" data-w="who">who</span> <span class="w" data-w="are">are</span> <span class="w" data-w="interested">interested</span> <span class="w" data-w="please">please</span> <span class="slot">______</span><span class="anno">（sign up at the office of the Students' Union / send an email to …）</span> <span class="w" data-w="by">by</span> <span class="slot">______</span><span class="anno">（截止时间）</span>.<span class="sent-cn">感兴趣的同学请在……之前……（报名）。</span></p>
-            <p><span class="w" data-w="everyone">Everyone</span> <span class="w" data-w="is">is</span> <span class="w" data-w="welcome">welcome</span>. <span class="w" data-w="come">Come</span> <span class="w" data-w="and">and</span> <span class="w" data-w="join">join</span> <span class="w" data-w="us">us</span>!<span class="sent-cn">欢迎大家参加。快来加入我们！</span></p>
-            <p class="sign"><span class="w" data-w="the">The</span> <span class="w" data-w="students">Students'</span> <span class="w" data-w="union">Union</span><span class="sent-cn">学生会（落款）</span></p>
-          </div>
-          <div class="letter-note">通知格式与书信不同：<strong>没有称呼、没有 Yours sincerely</strong>，标题 NOTICE 大写居中，落款写组织名称。</div>
+      </section>
+
+      <!-- ───────────── 感谢信 ───────────── -->
+      <section class="section" id="app-t2">
+        <div class="section-head">
+          <span class="section-num">LETTER 02</span>
+          <h2>感谢信 <span class="letter-en">Thank-you Letter</span>
+            <span class="sub">书信第 2 类 &middot; 约 60 词 &middot; 感谢 + 细节</span>
+          </h2>
         </div>
 
-        <div class="callout callout-success">
-          <div class="callout-title">时间不够就优先背这两类</div>
-          <p><strong>建议信</strong>和<strong>邀请信</strong>出现频率最高；感谢信、道歉信记住「虚拟语气 + 三步道歉」两句即可；通知考得少，但格式分几乎是白给——标题、落款、无称呼记住就有分。</p>
+        <div class="en-block">
+          <div class="en-tools">
+            <span class="en-label">Original</span>
+            <span class="hint-chip">点击任意单词</span>
+            <button class="speak-btn" data-speak>朗读本段</button>
+          </div>
+          <div class="lit-toggle-row">
+            <button class="smooth-toggle" type="button" aria-expanded="false">
+              <span class="t-icon">+</span><span class="t-label">逐词直译</span>
+            </button>
+            <span class="lit-toggle-hint">点开后原文按句拆开</span>
+          </div>
+          <p class="en-line"><span class="sent" data-cn="亲爱的|……："><span class="w" data-w="dear">Dear</span> <span class="slot">______</span>,</span><br class="lb"> <span class="sent" data-cn="我|写信|是为了|对|……|表达|我|衷心的|感谢。"><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="writing">writing</span> <span class="w" data-w="to">to</span> <span class="w" data-w="express">express</span> <span class="w" data-w="my">my</span> <span class="w" data-w="heartfelt">heartfelt</span> <span class="w" data-w="thanks">thanks</span> <span class="w" data-w="for">for</span> <span class="slot">______</span><span class="anno">（your warm reception / your generous help）</span>.</span> <span class="sent" data-cn="没有|你的|……，|我|本|不可能|……。"><span class="w" data-w="without">Without</span> <span class="w" data-w="your">your</span> <span class="slot">______</span>, <span class="w" data-w="i">I</span> <span class="w" data-w="could">could</span> <span class="w" data-w="not">not</span> <span class="w" data-w="have">have</span> <span class="slot">______</span>.</span> <span class="sent" data-cn="给|我|印象|最深的|是|……。"><span class="w" data-w="what">What</span> <span class="w" data-w="impressed">impressed</span> <span class="w" data-w="me">me</span> <span class="w" data-w="most">most</span> <span class="w" data-w="was">was</span> <span class="slot">______</span><span class="anno">（最难忘的细节）</span>.</span> <span class="sent" data-cn="再次|感谢|你的|好意。"><span class="w" data-w="thank">Thank</span> <span class="w" data-w="you">you</span> <span class="w" data-w="again">again</span> <span class="w" data-w="for">for</span> <span class="w" data-w="your">your</span> <span class="w" data-w="kindness">kindness</span>.</span> <span class="sent" data-cn="我|希望|有一天|能|为|你|做|点|什么|作为|回报。"><span class="w" data-w="i">I</span> <span class="w" data-w="hope">hope</span> <span class="w" data-w="i">I</span> <span class="w" data-w="can">can</span> <span class="w" data-w="do">do</span> <span class="w" data-w="something">something</span> <span class="w" data-w="for">for</span> <span class="w" data-w="you">you</span> <span class="w" data-w="in">in</span> <span class="w" data-w="return">return</span> <span class="w" data-w="someday">someday</span>.</span> <span class="sent" data-cn="祝|好！"><span class="w" data-w="best">Best</span> <span class="w" data-w="wishes">wishes</span>!</span><br class="lb"> <span class="sent" data-cn="此致|敬礼"><span class="w" data-w="yours">Yours</span> <span class="w" data-w="sincerely">sincerely</span>,</span><br class="lb"> <span class="sent" data-cn="李明|（署名）"><span class="w" data-w="li ming">Li Ming</span></span></p>
+        </div>
+        <div class="cn-block">
+          <div class="block-title">Reference Translation &middot; 参考译文</div>
+          <p class="cn-smooth">亲爱的××：我写信是想对……表达我衷心的感谢。没有你的……，我本不可能……。让我印象最深的是……。再次感谢你的好意，希望有朝一日能为你做点什么作为回报。祝好！此致敬礼，李明。</p>
+        </div>
+        <div class="callout callout-default">
+          <div class="callout-title">句式亮点 &middot; 虚拟语气</div>
+          <p><b>Without your …, I could not have …</b> 是虚拟语气，几乎是感谢信里最值钱的一句；细节写具体，感谢才不空。</p>
+        </div>
+      </section>
+
+      <!-- ───────────── 道歉信 ───────────── -->
+      <section class="section" id="app-t3">
+        <div class="section-head">
+          <span class="section-num">LETTER 03</span>
+          <h2>道歉信 <span class="letter-en">Apology Letter</span>
+            <span class="sub">书信第 3 类 &middot; 约 55 词 &middot; 道歉 → 原因 → 补救</span>
+          </h2>
+        </div>
+
+        <div class="en-block">
+          <div class="en-tools">
+            <span class="en-label">Original</span>
+            <span class="hint-chip">点击任意单词</span>
+            <button class="speak-btn" data-speak>朗读本段</button>
+          </div>
+          <div class="lit-toggle-row">
+            <button class="smooth-toggle" type="button" aria-expanded="false">
+              <span class="t-icon">+</span><span class="t-label">逐词直译</span>
+            </button>
+            <span class="lit-toggle-hint">点开后原文按句拆开</span>
+          </div>
+          <p class="en-line"><span class="sent" data-cn="亲爱的|……："><span class="w" data-w="dear">Dear</span> <span class="slot">______</span>,</span><br class="lb"> <span class="sent" data-cn="我|写信|是为了|就|……|真诚地|道歉。"><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="writing">writing</span> <span class="w" data-w="to">to</span> <span class="w" data-w="make">make</span> <span class="w" data-w="a">a</span> <span class="w" data-w="sincere">sincere</span> <span class="w" data-w="apology">apology</span> <span class="w" data-w="for">for</span> <span class="slot">______</span><span class="anno">（not being able to attend your party / losing the book you lent me）</span>.</span> <span class="sent" data-cn="原因|是|……。"><span class="w" data-w="the">The</span> <span class="w" data-w="reason">reason</span> <span class="w" data-w="is">is</span> <span class="w" data-w="that">that</span> <span class="slot">______</span><span class="anno">（I was suddenly ill / I had an important exam）</span>.</span> <span class="sent" data-cn="为了|弥补，|我|想|……。"><span class="w" data-w="to">To</span> <span class="w" data-w="make">make</span> <span class="w" data-w="up">up</span> <span class="w" data-w="for">for</span> <span class="w" data-w="it">it</span>, <span class="w" data-w="i">I</span> <span class="w" data-w="would">would</span> <span class="w" data-w="like">like</span> <span class="w" data-w="to">to</span> <span class="slot">______</span><span class="anno">（invite you to dinner / buy you a new copy）</span>.</span> <span class="sent" data-cn="我|希望|你|能|接受|我的|道歉，|并且|原谅|我的|粗心。"><span class="w" data-w="i">I</span> <span class="w" data-w="hope">hope</span> <span class="w" data-w="you">you</span> <span class="w" data-w="can">can</span> <span class="w" data-w="accept">accept</span> <span class="w" data-w="my">my</span> <span class="w" data-w="apology">apology</span> <span class="w" data-w="and">and</span> <span class="w" data-w="forgive">forgive</span> <span class="w" data-w="my">my</span> <span class="w" data-w="carelessness">carelessness</span>.</span><br class="lb"> <span class="sent" data-cn="此致|敬礼"><span class="w" data-w="yours">Yours</span> <span class="w" data-w="sincerely">sincerely</span>,</span><br class="lb"> <span class="sent" data-cn="李明|（署名）"><span class="w" data-w="li ming">Li Ming</span></span></p>
+        </div>
+        <div class="cn-block">
+          <div class="block-title">Reference Translation &middot; 参考译文</div>
+          <p class="cn-smooth">亲爱的××：我写信是想就……真诚地道歉。原因是……。为了弥补，我想……。希望你能接受我的道歉，原谅我的粗心。此致敬礼，李明。</p>
+        </div>
+        <div class="callout callout-warning">
+          <div class="callout-title">易错提醒 &middot; 三步道歉</div>
+          <p>道歉三步走：<b>道歉 → 原因 → 补救</b>。少了补救措施，读起来就像找借口。</p>
+        </div>
+      </section>
+
+      <!-- ───────────── 邀请信 ───────────── -->
+      <section class="section" id="app-t4">
+        <div class="section-head">
+          <span class="section-num">LETTER 04</span>
+          <h2>邀请信 <span class="letter-en">Invitation Letter</span>
+            <span class="sub">书信第 4 类 &middot; 约 65 词 &middot; 时间地点内容</span>
+          </h2>
+        </div>
+
+        <div class="en-block">
+          <div class="en-tools">
+            <span class="en-label">Original</span>
+            <span class="hint-chip">点击任意单词</span>
+            <button class="speak-btn" data-speak>朗读本段</button>
+          </div>
+          <div class="lit-toggle-row">
+            <button class="smooth-toggle" type="button" aria-expanded="false">
+              <span class="t-icon">+</span><span class="t-label">逐词直译</span>
+            </button>
+            <span class="lit-toggle-hint">点开后原文按句拆开</span>
+          </div>
+          <p class="en-line"><span class="sent" data-cn="亲爱的|……："><span class="w" data-w="dear">Dear</span> <span class="slot">______</span>,</span><br class="lb"> <span class="sent" data-cn="我|代表|……|写信|邀请|你|……。"><span class="w" data-w="on">On</span> <span class="w" data-w="behalf">behalf</span> <span class="w" data-w="of">of</span> <span class="slot">______</span><span class="anno">（our class / the Students' Union）</span>, <span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="writing">writing</span> <span class="w" data-w="to">to</span> <span class="w" data-w="invite">invite</span> <span class="w" data-w="you">you</span> <span class="w" data-w="to">to</span> <span class="slot">______</span><span class="anno">（attend our English Evening / be the judge of our speech contest）</span>.</span> <span class="sent" data-cn="活动|将|于|……（日期）|……（时间）|在|……（地点）|举行。"><span class="w" data-w="the">The</span> <span class="w" data-w="activity">activity</span> <span class="w" data-w="will">will</span> <span class="w" data-w="be">be</span> <span class="w" data-w="held">held</span> <span class="w" data-w="in">in</span> <span class="slot">______</span><span class="anno">（地点）</span> <span class="w" data-w="at">at</span> <span class="slot">______</span><span class="anno">（时间）</span> <span class="w" data-w="on">on</span> <span class="slot">______</span><span class="anno">（日期）</span>.</span> <span class="sent" data-cn="它|将|包括|……，|我们|相信|它|会|……。"><span class="w" data-w="it">It</span> <span class="w" data-w="will">will</span> <span class="w" data-w="include">include</span> <span class="slot">______</span><span class="anno">（活动内容）</span>, <span class="w" data-w="which">which</span> <span class="w" data-w="we">we</span> <span class="w" data-w="believe">believe</span> <span class="w" data-w="will">will</span> <span class="w" data-w="be">be</span> <span class="slot">______</span><span class="anno">（interesting and rewarding）</span>.</span> <span class="sent" data-cn="如果|你|能|来，|我们|将|深感|荣幸。"><span class="w" data-w="we">We</span> <span class="w" data-w="would">would</span> <span class="w" data-w="feel">feel</span> <span class="w" data-w="much">much</span> <span class="w" data-w="honored">honored</span> <span class="w" data-w="if">if</span> <span class="w" data-w="you">you</span> <span class="w" data-w="could">could</span> <span class="w" data-w="come">come</span>.</span> <span class="sent" data-cn="期待|你的|回复。"><span class="w" data-w="looking">Looking</span> <span class="w" data-w="forward">forward</span> <span class="w" data-w="to">to</span> <span class="w" data-w="your">your</span> <span class="w" data-w="reply">reply</span>.</span><br class="lb"> <span class="sent" data-cn="此致|敬礼"><span class="w" data-w="yours">Yours</span> <span class="w" data-w="sincerely">sincerely</span>,</span><br class="lb"> <span class="sent" data-cn="李明|（署名）"><span class="w" data-w="li ming">Li Ming</span></span></p>
+        </div>
+        <div class="cn-block">
+          <div class="block-title">Reference Translation &middot; 参考译文</div>
+          <p class="cn-smooth">亲爱的××：我代表……写信邀请你……。活动将于……（日期）……（时间）在……（地点）举行，内容包括……，我们相信它会……。如果你能来，我们将深感荣幸。期待你的回复。此致敬礼，李明。</p>
+        </div>
+        <div class="callout callout-warning">
+          <div class="callout-title">易错提醒 &middot; 信息三件套</div>
+          <p>时间、地点、活动内容<strong>三件套一个都不能漏</strong>——这三点就是邀请信的采分点，题干给了就照抄。</p>
+        </div>
+      </section>
+
+      <!-- ───────────── 申请信 / 求职信 ───────────── -->
+      <section class="section" id="app-t5">
+        <div class="section-head">
+          <span class="section-num">LETTER 05</span>
+          <h2>申请信 / 求职信 <span class="letter-en">Application Letter</span>
+            <span class="sub">书信第 5 类 &middot; 约 75 词 &middot; 自我介绍 + 优势</span>
+          </h2>
+        </div>
+
+        <div class="en-block">
+          <div class="en-tools">
+            <span class="en-label">Original</span>
+            <span class="hint-chip">点击任意单词</span>
+            <button class="speak-btn" data-speak>朗读本段</button>
+          </div>
+          <div class="lit-toggle-row">
+            <button class="smooth-toggle" type="button" aria-expanded="false">
+              <span class="t-icon">+</span><span class="t-label">逐词直译</span>
+            </button>
+            <span class="lit-toggle-hint">点开后原文按句拆开</span>
+          </div>
+          <p class="en-line"><span class="sent" data-cn="亲爱的|……："><span class="w" data-w="dear">Dear</span> <span class="slot">______</span>,</span><br class="lb"> <span class="sent" data-cn="我|是|李明，|一名|大二学生，|主修|……，|在|……|大学。"><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="li ming">Li Ming</span>, <span class="w" data-w="a">a</span> <span class="w" data-w="sophomore">sophomore</span> <span class="w" data-w="majoring">majoring</span> <span class="w" data-w="in">in</span> <span class="slot">______</span> <span class="w" data-w="at">at</span> <span class="slot">______</span> <span class="w" data-w="university">University</span>.</span> <span class="sent" data-cn="我|写信|是为了|申请|……。"><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="writing">writing</span> <span class="w" data-w="to">to</span> <span class="w" data-w="apply">apply</span> <span class="w" data-w="for">for</span> <span class="slot">______</span><span class="anno">（the position of volunteer / a place in your program）</span>.</span> <span class="sent" data-cn="我的|资历|如下。"><span class="w" data-w="my">My</span> <span class="w" data-w="qualifications">qualifications</span> <span class="w" data-w="are">are</span> <span class="w" data-w="as">as</span> <span class="w" data-w="follows">follows</span>.</span> <span class="sent" data-cn="首先，|我|……。"><span class="w" data-w="first">First</span>, <span class="w" data-w="i">I</span> <span class="slot">______</span><span class="anno">（have passed CET-4 with a high score）</span>.</span> <span class="sent" data-cn="其次，|我|……。"><span class="w" data-w="second">Second</span>, <span class="w" data-w="i">I</span> <span class="slot">______</span><span class="anno">（have rich experience in …）</span>.</span> <span class="sent" data-cn="我|确信|我|是|这个|职位/名额|的|合适|人选。"><span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="confident">confident</span> <span class="w" data-w="that">that</span> <span class="w" data-w="i">I</span> <span class="w" data-w="am">am</span> <span class="w" data-w="a">a</span> <span class="w" data-w="suitable">suitable</span> <span class="w" data-w="candidate">candidate</span> <span class="w" data-w="for">for</span> <span class="w" data-w="it">it</span>.</span> <span class="sent" data-cn="如果|你|能|给|我|这个|机会，|我|将|不胜感激。"><span class="w" data-w="i">I</span> <span class="w" data-w="would">would</span> <span class="w" data-w="appreciate">appreciate</span> <span class="w" data-w="it">it</span> <span class="w" data-w="if">if</span> <span class="w" data-w="you">you</span> <span class="w" data-w="could">could</span> <span class="w" data-w="offer">offer</span> <span class="w" data-w="me">me</span> <span class="w" data-w="this">this</span> <span class="w" data-w="opportunity">opportunity</span>.</span> <span class="sent" data-cn="期待|你的|回复。"><span class="w" data-w="looking">Looking</span> <span class="w" data-w="forward">forward</span> <span class="w" data-w="to">to</span> <span class="w" data-w="your">your</span> <span class="w" data-w="reply">reply</span>.</span><br class="lb"> <span class="sent" data-cn="此致|敬礼"><span class="w" data-w="yours">Yours</span> <span class="w" data-w="sincerely">sincerely</span>,</span><br class="lb"> <span class="sent" data-cn="李明|（署名）"><span class="w" data-w="li ming">Li Ming</span></span></p>
+        </div>
+        <div class="cn-block">
+          <div class="block-title">Reference Translation &middot; 参考译文</div>
+          <p class="cn-smooth">亲爱的××：我是李明，……大学……专业的大二学生，写信是想申请……。我的资历如下：首先，我……；其次，我……。我确信自己是这个职位/名额的合适人选。如果你能给我这个机会，我将不胜感激。期待你的回复。此致敬礼，李明。</p>
+        </div>
+        <div class="callout callout-default">
+          <div class="callout-title">句式亮点 &middot; 优势排序</div>
+          <p>优势用 <b>First / Second</b> 排开，一条配一个具体事实（分数、经历、证书），别只写 I am excellent。</p>
+        </div>
+      </section>
+
+      <!-- ───────────── 通知 ───────────── -->
+      <section class="section" id="app-t6">
+        <div class="section-head">
+          <span class="section-num">LETTER 06</span>
+          <h2>通知 <span class="letter-en">Notice</span>
+            <span class="sub">应用文第 6 类 &middot; 约 65 词 &middot; 无称呼无敬语</span>
+          </h2>
+        </div>
+
+        <div class="en-block">
+          <div class="en-tools">
+            <span class="en-label">Original</span>
+            <span class="hint-chip">点击任意单词</span>
+            <button class="speak-btn" data-speak>朗读本段</button>
+          </div>
+          <div class="lit-toggle-row">
+            <button class="smooth-toggle" type="button" aria-expanded="false">
+              <span class="t-icon">+</span><span class="t-label">逐词直译</span>
+            </button>
+            <span class="lit-toggle-hint">点开后原文按句拆开</span>
+          </div>
+          <p class="en-line"><span class="sent" data-cn="通知|（标题）"><span class="w" data-w="notice">NOTICE</span></span><br class="lb"> <span class="sent" data-cn="一场|……|将|由|学生会|在|……（地点）|……（时间）|……（日期）|组织。"><span class="w" data-w="an">An</span> <span class="slot">______</span><span class="anno">（活动）</span> <span class="w" data-w="will">will</span> <span class="w" data-w="be">be</span> <span class="w" data-w="organized">organized</span> <span class="w" data-w="by">by</span> <span class="w" data-w="the">the</span> <span class="w" data-w="students">Students'</span> <span class="w" data-w="union">Union</span> <span class="w" data-w="in">in</span> <span class="slot">______</span><span class="anno">（地点）</span> <span class="w" data-w="at">at</span> <span class="slot">______</span><span class="anno">（时间）</span> <span class="w" data-w="on">on</span> <span class="slot">______</span><span class="anno">（日期）</span>.</span> <span class="sent" data-cn="活动|旨在|……，|并且|它|将|包括|……。"><span class="w" data-w="the">The</span> <span class="w" data-w="activity">activity</span> <span class="w" data-w="aims">aims</span> <span class="w" data-w="to">to</span> <span class="slot">______</span><span class="anno">（目的）</span>, <span class="w" data-w="and">and</span> <span class="w" data-w="it">it</span> <span class="w" data-w="will">will</span> <span class="w" data-w="include">include</span> <span class="slot">______</span><span class="anno">（a speech contest, an English corner and so on）</span>.</span> <span class="sent" data-cn="那些|感兴趣的|人|请|在|……|之前|……。"><span class="w" data-w="those">Those</span> <span class="w" data-w="who">who</span> <span class="w" data-w="are">are</span> <span class="w" data-w="interested">interested</span> <span class="w" data-w="please">please</span> <span class="slot">______</span><span class="anno">（sign up at the office of the Students' Union / send an email to …）</span> <span class="w" data-w="by">by</span> <span class="slot">______</span><span class="anno">（截止时间）</span>.</span> <span class="sent" data-cn="每个人|都|受欢迎。|来|加入|我们|吧！"><span class="w" data-w="everyone">Everyone</span> <span class="w" data-w="is">is</span> <span class="w" data-w="welcome">welcome</span>. <span class="w" data-w="come">Come</span> <span class="w" data-w="and">and</span> <span class="w" data-w="join">join</span> <span class="w" data-w="us">us</span>!</span><br class="lb"> <span class="sent" data-cn="学生会|（落款）"><span class="w" data-w="the">The</span> <span class="w" data-w="students">Students'</span> <span class="w" data-w="union">Union</span></span></p>
+        </div>
+        <div class="cn-block">
+          <div class="block-title">Reference Translation &middot; 参考译文</div>
+          <p class="cn-smooth">通知：学生会将于……（日期）……（时间）在……（地点）组织一场……（活动）。活动旨在……，内容包括……。感兴趣的同学请在……之前……（报名）。欢迎大家参加，快来加入我们！学生会</p>
+        </div>
+        <div class="callout callout-warning">
+          <div class="callout-title">易错提醒 &middot; 通知格式</div>
+          <p>通知格式与书信不同：<strong>没有称呼、没有 Yours sincerely</strong>，标题 NOTICE 单独一行、全部大写，落款写组织名称。</p>
         </div>
       </section>
 
@@ -2052,9 +1950,15 @@
     /* ═════════ 朗读整段 ═════════ */
     document.querySelectorAll('[data-speak]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        const block = btn.closest('.en-block');
-        const line = block.querySelector('.en-line');
-        let text = line.textContent.replace(/_+/g, ' blank ').replace(/\s+/g, ' ').trim();
+        const line = btn.closest('.en-block').querySelector('.en-line');
+        if (!line) return;
+        const clone = line.cloneNode(true);
+        clone.querySelectorAll('.anno, .sent-cn').forEach(function (el) { el.remove(); });
+        const text = clone.textContent
+          .replace(/_+/g, ' blank ')
+          .replace(/\s+/g, ' ')
+          .replace(/\s+([,.!?;:])/g, '$1')
+          .trim();
         speak(text);
       });
     });
@@ -2096,54 +2000,6 @@
           icon.textContent = '−';
           label.textContent = '收起逐词直译';
         }
-      });
-    });
-
-    /* ═════════ 应用文：逐句翻译 / 朗读 ═════════ */
-    document.querySelectorAll('.letter-card').forEach(function (card) {
-      const body = card.querySelector('.letter-body');
-      const btn = card.querySelector('[data-letter-toggle]');
-      if (!body || !btn) return;
-      const icon = btn.querySelector('.t-icon');
-      const label = btn.querySelector('.t-label');
-
-      btn.addEventListener('click', function () {
-        const open = body.classList.contains('is-expanded');
-        if (open) {
-          closePop();
-          body.classList.remove('is-expanded');
-          btn.setAttribute('aria-expanded', 'false');
-          icon.textContent = '+';
-          label.textContent = '逐句翻译';
-        } else {
-          body.classList.add('is-expanded');
-          btn.setAttribute('aria-expanded', 'true');
-          icon.textContent = '−';
-          label.textContent = '收起翻译';
-        }
-      });
-    });
-
-    function speakClean(node) {
-      const clone = node.cloneNode(true);
-      clone.querySelectorAll('.anno, .sent-cn, .letter-tools').forEach(function (el) { el.remove(); });
-      const text = clone.textContent.replace(/_+/g, ' blank ').replace(/\s+/g, ' ').replace(/\s+([,.!?;:])/g, '$1').trim();
-      speak(text);
-    }
-
-    document.querySelectorAll('[data-speak-letter]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        const body = btn.closest('.letter-card').querySelector('.letter-body');
-        if (body) speakClean(body);
-      });
-    });
-
-    document.querySelectorAll('[data-speak-q]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        const en = btn.closest('.quote-item').querySelector('.q-en');
-        if (en) speakClean(en);
       });
     });
 
