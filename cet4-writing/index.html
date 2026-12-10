@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="于丰源">
-  <meta name="description" content="CET-4 议论文通用模板 · 点词查义 · 逐词直译 · 背诵版">
+  <meta name="description" content="CET-4 作文通用模板：议论文三段式 + 应用文六类模板，支持点词查义与逐词直译">
   <link rel="canonical" href="https://final-review.pages.dev/cet4-writing/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="期末复习总结">
   <meta property="og:title" content="CET-4 作文通用模板 · 点词查义背诵版">
-  <meta property="og:description" content="CET-4 议论文通用模板，支持点词查义与逐词直译。">
+  <meta property="og:description" content="CET-4 作文通用模板：议论文三段式与应用文六类书信/通知模板，支持点词查义与逐词直译。">
   <meta property="og:url" content="https://final-review.pages.dev/cet4-writing/">
   <meta name="theme-color" content="#faf8f5">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -681,6 +681,169 @@
     .steps > li:last-child::after { display: none; }
     .steps > li b { color: var(--accent-deep); }
 
+    /* ═══════════════════════════ CHAPTER（分部标题） ═══════════════════════════ */
+    .chapter {
+      margin: 2.6rem 0 1.5rem;
+      padding-top: 1.8rem;
+      border-top: 2px solid var(--rule);
+    }
+    .chapter-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .chapter h2 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.35;
+      margin: 0.35rem 0 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .chapter p {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 46rem;
+    }
+
+    /* ═══════════════════════════ 侧栏分组 ═══════════════════════════ */
+    .sidebar-group {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #bcb2a8;
+      margin: 0.85rem 0 0.3rem 0.6rem;
+    }
+    .sidebar-nav > .sidebar-group:first-child { margin-top: 0.15rem; }
+
+    /* ═══════════════════════════ 万能句（开头 / 结尾） ═══════════════════════════ */
+    .quote-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin: 0.4rem 0 0.2rem;
+    }
+    .quote-item {
+      background: var(--bg-warm);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 0.7rem 0.95rem 0.75rem;
+    }
+    .q-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 0.08rem 0.42rem;
+      border-radius: 3px;
+      margin-bottom: 0.35rem;
+    }
+    .q-en {
+      font-family: Georgia, 'Times New Roman', 'Noto Serif SC', serif;
+      font-size: 1rem;
+      line-height: 1.95;
+      color: var(--ink);
+    }
+    .q-cn {
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ═══════════════════════════ 应用文模板卡 ═══════════════════════════ */
+    .letter-card {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem 1.2rem;
+      margin-bottom: 0.9rem;
+      background: var(--bg-card);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .letter-card:hover {
+      border-color: var(--rule-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .letter-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.7rem;
+      border-bottom: 1px dashed var(--rule);
+    }
+    .letter-no {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.12rem 0.4rem;
+      border-radius: 3px;
+    }
+    .letter-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .letter-en {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .letter-body p {
+      font-family: Georgia, 'Times New Roman', 'Noto Serif SC', serif;
+      font-size: 1rem;
+      line-height: 1.95;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+    .letter-body p.sign { color: var(--ink-secondary); margin-top: 0.35rem; }
+    .letter-body .notice-title {
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      margin-bottom: 0.35rem;
+    }
+    .slot {
+      display: inline-block;
+      min-width: 3.2em;
+      border-bottom: 1.5px solid var(--accent);
+      color: var(--accent);
+      text-align: center;
+      font-weight: 600;
+      padding: 0 0.1em;
+      letter-spacing: 0.02em;
+    }
+    .anno {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .letter-note {
+      margin-top: 0.75rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 0.78rem;
+      line-height: 1.7;
+    }
+
     /* ═══════════════════════════ POPOVER ═══════════════════════════ */
     .pop {
       position: fixed;
@@ -845,11 +1008,18 @@
     @media (prefers-reduced-motion: reduce) { .section { animation: none; } }
 
     /* ═══════════════════════════ RESPONSIVE ═══════════════════════════ */
+    @media (min-width: 901px) and (max-height: 860px) {
+      .sidebar { max-height: calc(100vh - 6rem); overflow-y: auto; padding-right: 0.3rem; }
+      .sidebar::-webkit-scrollbar { width: 4px; }
+      .sidebar::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 2px; }
+    }
+
     @media (max-width: 900px) {
       html { font-size: 15px; }
       .page-layout { grid-template-columns: 1fr; gap: 1.2rem; padding: 0 0.75rem 2.5rem; }
       .sidebar { position: static; display: flex; flex-direction: column; gap: 0.5rem; }
       .sidebar-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.3rem; }
+      .sidebar-group { grid-column: 1 / -1; margin: 0.5rem 0 0.05rem 0.35rem; }
       .sidebar-link { border-left: none; border-bottom: 1px solid transparent; font-size: 0.78rem; }
       .sidebar-link:hover { border-left: none; border-bottom-color: var(--accent); }
       .sidebar-tip { display: none; }
@@ -880,6 +1050,12 @@
       .en-line.is-expanded .sent::before { width: 1rem; height: 1rem; font-size: 0.55rem; top: 0.6rem; }
       .en-line.is-expanded .sent-cn { font-size: 0.9rem; line-height: 1.85; }
       .lit-toggle-hint { display: none; }
+      .chapter { margin: 2rem 0 1.2rem; padding-top: 1.4rem; }
+      .chapter h2 { font-size: 1.32rem; }
+      .chapter p { font-size: 0.82rem; }
+      .letter-card { padding: 0.95rem 1rem 1rem; }
+      .letter-body p { font-size: 0.94rem; line-height: 1.9; }
+      .slot { min-width: 2.6em; }
       .toolbar { padding: 0.6rem 0.7rem; }
       .toolbar-label { display: none; }
       .pop { max-width: calc(100vw - 20px); }
@@ -915,12 +1091,16 @@
   <!-- ═══════════════════════ HERO ═══════════════════════ -->
   <header class="hero">
     <div class="hero-eyebrow">CET-4 Writing Template</div>
-    <h1>CET-4 议论文通用模板</h1>
-    <p class="hero-subtitle">三段式骨架 &middot; 点击单词即查义 &middot; 逐词直译对照 &middot; 考前背诵版</p>
+    <h1>CET-4 作文通用模板</h1>
+    <p class="hero-subtitle">议论文三段式 + 应用文六类模板 &middot; 点词查义 &middot; 逐词直译 &middot; 考前速背</p>
     <div class="hero-meta">
       <div class="hero-meta-item">
         <span class="hero-meta-num">3</span>
         <span class="hero-meta-label">段落骨架</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-num">6</span>
+        <span class="hero-meta-label">应用文模板</span>
       </div>
       <div class="hero-meta-item">
         <span class="hero-meta-num">60</span>
@@ -943,12 +1123,17 @@
     <aside class="sidebar">
       <div class="sidebar-title">目录导航</div>
       <nav class="sidebar-nav">
+        <div class="sidebar-group">议论文</div>
         <a class="sidebar-link" href="#p1"><span class="num">01</span>首段 · 引入与立论</a>
         <a class="sidebar-link" href="#p3"><span class="num">02</span>主体段 · 三点论证</a>
         <a class="sidebar-link" href="#p2"><span class="num">03</span>结尾段 · 总结升华</a>
         <a class="sidebar-link" href="#conn"><span class="num">04</span>连接词替换表</a>
         <a class="sidebar-link" href="#bank"><span class="num">05</span>万能填空素材</a>
         <a class="sidebar-link" href="#plan"><span class="num">06</span>背诵与套用流程</a>
+        <div class="sidebar-group">应用文</div>
+        <a class="sidebar-link" href="#app-open"><span class="num">07</span>万能开头与结尾</a>
+        <a class="sidebar-link" href="#app-types"><span class="num">08</span>六类分型模板</a>
+        <a class="sidebar-link" href="#app-bank"><span class="num">09</span>保命句型库</a>
       </nav>
       <div class="sidebar-tip">
         <strong>小提示</strong>
@@ -1243,6 +1428,224 @@
         </ol>
 
   
+      </section>
+
+      <!-- ═══════════════════════ 应用文 · 分部 ═══════════════════════ -->
+      <div class="chapter">
+        <div class="chapter-kicker">Part Two</div>
+        <h2>应用文 · 书信与通知</h2>
+        <p>四级写作的另一半是应用文：格式固定、句式有限、套用空间最大。开头结尾各背一套，六类模板记住骨架，考场上只换话题词。</p>
+      </div>
+
+      <!-- ───────────── 万能开头结尾 ───────────── -->
+      <section class="section" id="app-open">
+        <div class="section-head">
+          <span class="section-num">OPEN</span>
+          <h2>万能开头与结尾 · 任何一封信用得上
+            <span class="sub">三句开头选一句、一句收尾定调，应用文先立骨架</span>
+          </h2>
+        </div>
+
+        <h3>一、万能开头（三选一）</h3>
+        <div class="quote-list">
+          <div class="quote-item">
+            <span class="q-tag">A · 直接说明目的</span>
+            <p class="q-en">I am writing to <span class="slot">______</span><span class="anno">（目的：express my thanks / make an apology / make a suggestion / invite you to …）</span>.</p>
+            <p class="q-cn">我写这封信是为了……（最通用，任何信都能用）</p>
+          </div>
+
+          <div class="quote-item">
+            <span class="q-tag">B · 先自我介绍</span>
+            <p class="q-en">I am <b>Li Ming</b>, a sophomore majoring in <span class="slot">______</span><span class="anno">（专业）</span> at <span class="slot">______</span><span class="anno">（学校）</span>. I am writing to …</p>
+            <p class="q-cn">我是李明，××大学××专业的大二学生。我写信是为了……（收信人不认识你时用）</p>
+          </div>
+
+          <div class="quote-item">
+            <span class="q-tag">C · 回复对方来信</span>
+            <p class="q-en">Thank you for your letter of <span class="slot">______</span><span class="anno">（日期）</span>. I am glad to …</p>
+            <p class="q-cn">感谢你××日的来信。我很高兴……（题干写明「回信」时用）</p>
+          </div>
+        </div>
+
+        <h3>二、万能结尾（背一句就够）</h3>
+        <div class="quote-list">
+          <div class="quote-item">
+            <span class="q-tag">END · 主推</span>
+            <p class="q-en">I would appreciate it if you could <span class="slot">______</span><span class="anno">（take my suggestion into consideration / reply at your earliest convenience）</span>. Looking forward to your reply.</p>
+            <p class="q-cn">如果你能……我将不胜感激。期待你的回复。</p>
+          </div>
+
+          <div class="quote-item">
+            <span class="q-tag">END · 备选</span>
+            <p class="q-en">Thank you again for <span class="slot">______</span><span class="anno">（感谢 / 理解）</span>. Best wishes!</p>
+            <p class="q-cn">再次感谢你的……。祝好！</p>
+          </div>
+        </div>
+
+        <div class="callout callout-default">
+          <div class="callout-title">落款只有两种</div>
+          <p>书信统一写 <code>Yours sincerely,</code> 换行 <code>Li Ming</code>；通知<strong>不写称呼、也不用 Yours sincerely</strong>，末尾直接署 <code>The Students' Union</code>。</p>
+        </div>
+      </section>
+
+      <!-- ───────────── 六类模板 ───────────── -->
+      <section class="section" id="app-types">
+        <div class="section-head">
+          <span class="section-num">TEMPLATE</span>
+          <h2>六类分型模板 · 换话题词就能用
+            <span class="sub">建议 / 感谢 / 道歉 / 邀请 / 申请 / 通知，横线处是填空位</span>
+          </h2>
+        </div>
+
+        <div class="letter-card">
+          <div class="letter-head">
+            <span class="letter-no">01</span>
+            <span class="letter-title">建议信</span>
+            <span class="letter-en">Suggestion Letter</span>
+          </div>
+          <div class="letter-body">
+            <p>Dear <span class="slot">______</span>,</p>
+            <p>I am writing to make some suggestions about <span class="slot">______</span><span class="anno">（话题）</span>.</p>
+            <p>First, it would be wise to <span class="slot">______</span>, because <span class="slot">______</span>.</p>
+            <p>In addition, you are supposed to <span class="slot">______</span>, which can help you <span class="slot">______</span>.</p>
+            <p>I hope these suggestions will be of great help to you.</p>
+            <p>I would appreciate it if you could take my suggestions into consideration. Looking forward to your reply.</p>
+            <p class="sign">Yours sincerely,<br>Li Ming</p>
+          </div>
+          <div class="letter-note">两条建议都要落到具体做法上，<b>because</b> 后面必须给理由，只提建议不给理由最容易被扣分。</div>
+        </div>
+
+        <div class="letter-card">
+          <div class="letter-head">
+            <span class="letter-no">02</span>
+            <span class="letter-title">感谢信</span>
+            <span class="letter-en">Thank-you Letter</span>
+          </div>
+          <div class="letter-body">
+            <p>Dear <span class="slot">______</span>,</p>
+            <p>I am writing to express my heartfelt thanks for <span class="slot">______</span><span class="anno">（your warm reception / your generous help）</span>.</p>
+            <p>Without your <span class="slot">______</span>, I could not have <span class="slot">______</span>.</p>
+            <p>What impressed me most was <span class="slot">______</span><span class="anno">（最难忘的细节）</span>.</p>
+            <p>Thank you again for your kindness. I hope I can do something for you in return someday.</p>
+            <p>Best wishes!</p>
+            <p class="sign">Yours sincerely,<br>Li Ming</p>
+          </div>
+          <div class="letter-note"><b>Without your …, I could not have …</b> 是虚拟语气，几乎是感谢信里最值钱的一句；细节写具体，感谢才不空。</div>
+        </div>
+
+        <div class="letter-card">
+          <div class="letter-head">
+            <span class="letter-no">03</span>
+            <span class="letter-title">道歉信</span>
+            <span class="letter-en">Apology Letter</span>
+          </div>
+          <div class="letter-body">
+            <p>Dear <span class="slot">______</span>,</p>
+            <p>I am writing to make a sincere apology for <span class="slot">______</span><span class="anno">（not being able to attend your party / losing the book you lent me）</span>.</p>
+            <p>The reason is that <span class="slot">______</span><span class="anno">（I was suddenly ill / I had an important exam）</span>.</p>
+            <p>To make up for it, I would like to <span class="slot">______</span><span class="anno">（invite you to dinner / buy you a new copy）</span>.</p>
+            <p>I hope you can accept my apology and forgive my carelessness.</p>
+            <p class="sign">Yours sincerely,<br>Li Ming</p>
+          </div>
+          <div class="letter-note">道歉三步走：<b>道歉 → 原因 → 补救</b>。少了补救措施，读起来就像找借口。</div>
+        </div>
+
+        <div class="letter-card">
+          <div class="letter-head">
+            <span class="letter-no">04</span>
+            <span class="letter-title">邀请信</span>
+            <span class="letter-en">Invitation Letter</span>
+          </div>
+          <div class="letter-body">
+            <p>Dear <span class="slot">______</span>,</p>
+            <p>On behalf of <span class="slot">______</span><span class="anno">（our class / the Students' Union）</span>, I am writing to invite you to <span class="slot">______</span><span class="anno">（attend our English Evening / be the judge of our speech contest）</span>.</p>
+            <p>The activity will be held in <span class="slot">______</span><span class="anno">（地点）</span> at <span class="slot">______</span><span class="anno">（时间）</span> on <span class="slot">______</span><span class="anno">（日期）</span>.</p>
+            <p>It will include <span class="slot">______</span><span class="anno">（活动内容）</span>, which we believe will be <span class="slot">______</span><span class="anno">（interesting and rewarding）</span>.</p>
+            <p>We would feel much honored if you could come. Looking forward to your reply.</p>
+            <p class="sign">Yours sincerely,<br>Li Ming</p>
+          </div>
+          <div class="letter-note">时间、地点、活动内容<strong>三件套一个都不能漏</strong>——这三点就是邀请信的采分点，题干给了就照抄。</div>
+        </div>
+
+        <div class="letter-card">
+          <div class="letter-head">
+            <span class="letter-no">05</span>
+            <span class="letter-title">申请信 / 求职信</span>
+            <span class="letter-en">Application Letter</span>
+          </div>
+          <div class="letter-body">
+            <p>Dear <span class="slot">______</span>,</p>
+            <p>I am Li Ming, a sophomore majoring in <span class="slot">______</span> at <span class="slot">______</span> University. I am writing to apply for <span class="slot">______</span><span class="anno">（the position of volunteer / a place in your program）</span>.</p>
+            <p>My qualifications are as follows. First, I <span class="slot">______</span><span class="anno">（have passed CET-4 with a high score）</span>. Second, I <span class="slot">______</span><span class="anno">（have rich experience in …）</span>.</p>
+            <p>I am confident that I am a suitable candidate for it.</p>
+            <p>I would appreciate it if you could offer me this opportunity. Looking forward to your reply.</p>
+            <p class="sign">Yours sincerely,<br>Li Ming</p>
+          </div>
+          <div class="letter-note">优势用 <b>First / Second</b> 排开，一条配一个具体事实（分数、经历、证书），别只写 I am excellent。</div>
+        </div>
+
+        <div class="letter-card">
+          <div class="letter-head">
+            <span class="letter-no">06</span>
+            <span class="letter-title">通知</span>
+            <span class="letter-en">Notice</span>
+          </div>
+          <div class="letter-body">
+            <p class="notice-title">NOTICE</p>
+            <p>An <span class="slot">______</span><span class="anno">（活动）</span> will be organized by the Students' Union in <span class="slot">______</span><span class="anno">（地点）</span> at <span class="slot">______</span><span class="anno">（时间）</span> on <span class="slot">______</span><span class="anno">（日期）</span>.</p>
+            <p>The activity aims to <span class="slot">______</span><span class="anno">（目的）</span>, and it will include <span class="slot">______</span><span class="anno">（a speech contest, an English corner and so on）</span>.</p>
+            <p>Those who are interested please <span class="slot">______</span><span class="anno">（sign up at the office of the Students' Union / send an email to …）</span> by <span class="slot">______</span><span class="anno">（截止时间）</span>.</p>
+            <p>Everyone is welcome. Come and join us!</p>
+            <p class="sign">The Students' Union</p>
+          </div>
+          <div class="letter-note">通知格式与书信不同：<strong>没有称呼、没有 Yours sincerely</strong>，标题 NOTICE 大写居中，落款写组织名称。</div>
+        </div>
+
+        <div class="callout callout-success">
+          <div class="callout-title">时间不够就优先背这两类</div>
+          <p><strong>建议信</strong>和<strong>邀请信</strong>出现频率最高；感谢信、道歉信记住「虚拟语气 + 三步道歉」两句即可；通知考得少，但格式分几乎是白给——标题、落款、无称呼记住就有分。</p>
+        </div>
+      </section>
+
+      <!-- ───────────── 保命句型库 ───────────── -->
+      <section class="section" id="app-bank">
+        <div class="section-head">
+          <span class="section-num">BANK</span>
+          <h2>保命句型库 · 哪里卡住填哪里
+            <span class="sub">左边想说什么，右边直接抄；写不出句子时就翻这一张</span>
+          </h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>中文意思</th><th>万能英文句</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>我写信是为了……</td><td class="en">I am writing to ...</td></tr>
+              <tr><td>首先……其次……</td><td class="en">First, ... In addition, ...</td></tr>
+              <tr><td>这将有助于……</td><td class="en">It can help you (to) ...</td></tr>
+              <tr><td>我相信……</td><td class="en">I am confident that ...</td></tr>
+              <tr><td>如果你能……我将不胜感激</td><td class="en">I would appreciate it if you could ...</td></tr>
+              <tr><td>期待你的回复</td><td class="en">Looking forward to your reply.</td></tr>
+              <tr><td>毫无疑问</td><td class="en">There is no doubt that ...</td></tr>
+              <tr><td>越来越多的人</td><td class="en">More and more people ...</td></tr>
+              <tr><td>就我而言</td><td class="en">As far as I am concerned, ...</td></tr>
+              <tr><td>……很重要</td><td class="en">... plays an important role in ...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">格式扣分点 &middot; 写之前先扫一眼</div>
+          <ul>
+            <li>称呼顶格写、后面用<strong>逗号</strong>（Dear Sir or Madam, / Dear Peter,），不要用冒号。</li>
+            <li>正文首行缩进两个字母，或每段都顶格——<strong>全文统一一种</strong>，别一段缩一段不缩。</li>
+            <li>落款分两行、靠右下：<code>Yours sincerely,</code> + 下一行 <code>Li Ming</code>，人名后不加句号。</li>
+            <li>题干给出的时间、地点、活动名<strong>照抄</strong>，不要自己改写或编造。</li>
+            <li>字数控制在 120 词上下、正文 2–3 段；只写四五行的信，内容分直接没了。</li>
+          </ul>
+        </div>
       </section>
 
     </main>
